@@ -575,6 +575,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "generative-media-studio"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "clap_complete",
+ "font8x8",
+ "gif",
+ "image",
+ "indexmap",
+ "rand_chacha",
+ "rand_core 0.10.1",
+ "ratatui",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "generic-array"
 version = "0.14.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1837,25 +1856,6 @@ name = "version_check"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
-
-[[package]]
-name = "vespera"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "clap",
- "clap_complete",
- "font8x8",
- "gif",
- "image",
- "indexmap",
- "rand_chacha",
- "rand_core 0.10.1",
- "ratatui",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
 
 [[package]]
 name = "vtparse"

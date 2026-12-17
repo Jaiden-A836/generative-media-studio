@@ -1,5 +1,5 @@
 [package]
-name = "vespera"
+name = "generative-media-studio"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.90"
@@ -11,11 +11,11 @@ keywords = ["music", "procedural", "tui", "cinema", "synthesis"]
 categories = ["command-line-utilities", "multimedia"]
 
 [[bin]]
-name = "vespera"
+name = "generative-media-studio"
 path = "src/main.rs"
 
 [lib]
-name = "vespera"
+name = "generative_media_studio"
 path = "src/lib.rs"
 
 [dependencies]
