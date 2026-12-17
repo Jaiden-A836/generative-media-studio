@@ -1,4 +1,4 @@
-//! `vespera cinema`
+//! `generative-media-studio cinema`
 
 use std::collections::HashMap;
 use std::fs;
@@ -66,7 +66,7 @@ pub fn run(args: CinemaArgs) -> Result<()> {
             .with_context(|| format!("cannot write {}", path.display()))?;
     }
 
-    println!("=== VESPERA CINEMA ===");
+    println!("=== STUDIO CINEMA ===");
     println!(
         "  SERIES   : {}  |  EPISODES: {}  |  SEED: {seed}",
         story.series_title.to_uppercase(),

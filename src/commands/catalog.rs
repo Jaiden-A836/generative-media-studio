@@ -1,4 +1,4 @@
-//! `vespera list`
+//! `generative-media-studio list`
 
 use anyhow::Result;
 use serde_json::{Value, json};

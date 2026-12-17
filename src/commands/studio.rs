@@ -1,4 +1,4 @@
-//! `vespera studio`
+//! `generative-media-studio studio`
 
 use std::collections::HashMap;
 use std::fs;
@@ -100,7 +100,7 @@ pub fn run(args: StudioArgs) -> Result<()> {
             .with_context(|| format!("cannot write {}", path.display()))?;
     }
 
-    println!("=== VESPERA STUDIO ===");
+    println!("=== STUDIO STUDIO ===");
     println!(
         "  SERIES   : {}  |  EPISODES: {}  |  SHOTS: {}  |  RUNTIME: {:.1}s  |  SEED: {}",
         story.series_title.to_uppercase(),

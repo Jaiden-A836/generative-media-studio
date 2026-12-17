@@ -1,4 +1,4 @@
-//! `vespera audio`
+//! `generative-media-studio audio`
 
 use std::collections::HashSet;
 use std::time::Duration;
@@ -83,7 +83,7 @@ pub fn run(args: AudioArgs) -> Result<()> {
     })?;
 
     let q = &reg.qualities[&quality];
-    println!("=== VESPERA AUDIO ===");
+    println!("=== STUDIO AUDIO ===");
     println!(
         "  FEELING: {}  |  THEME: {}  |  REGION: {}",
         feeling.to_uppercase(),
