@@ -1,0 +1,5092 @@
+{
+ "formats": {
+  "portal_sitcom": {
+   "name": "Portal Sitcom",
+   "tagline": "A genius, a nervous kid and a garage with too many doors.",
+   "description": "A dimension-hopping sci-fi sitcom: reckless inventions, literal-minded gadgets and cheerful nihilism.",
+   "art": "wobbly",
+   "palette": {
+    "sky": [
+     "#1d1b3a",
+     "#5b3f8c"
+    ],
+    "ground": "#2c2a44",
+    "ink": "#14122b",
+    "accent": "#7cff6b",
+    "title_bg": "#12102a",
+    "title_fg": "#b9ff7a",
+    "subtitle": "#ffffff"
+   },
+   "music": {
+    "feeling": "alien_weirdness",
+    "theme": "portal_test_chamber",
+    "region": "global",
+    "title_feeling": "whimsical_chaos",
+    "bpm": 118,
+    "sung_theme": true,
+    "gain": 0.5
+   },
+   "title_patterns": [
+    "{tw1} {tw2}",
+    "The {tw1} {tw2}",
+    "{tw1} & {tw2}"
+   ],
+   "title_words": {
+    "tw1": [
+     "Quantum",
+     "Dimension",
+     "Garage",
+     "Infinite",
+     "Cosmic",
+     "Wobbly",
+     "Spare",
+     "Paradox"
+    ],
+    "tw2": [
+     "Cousins",
+     "Tuesday",
+     "Handyman",
+     "Dinner",
+     "Doorways",
+     "Roommates",
+     "Mishap",
+     "Weekend"
+    ]
+   },
+   "episode_titles": [
+    "Don't Open The Fridge",
+    "Tuesday, Again, Again",
+    "Please Stop Touching The Walls"
+   ],
+   "roles": [
+    {
+     "role": "inventor",
+     "label": "Inventor",
+     "names": [
+      "Orlo",
+      "Vesper",
+      "Gramps Quill",
+      "Nana Zeph",
+      "Doc Marlowe",
+      "Bartleby"
+     ],
+     "species": [
+      "human"
+     ],
+     "voice": {
+      "base_hz": 128,
+      "formant_scale": 0.92,
+      "rate": 1.18,
+      "intonation": 5.5,
+      "nasal": 0.15,
+      "breath": 0.14,
+      "robot": false,
+      "jitter": 0.02,
+      "brightness": 0.6
+     },
+     "look": {
+      "skin": [
+       "#e9dcc0",
+       "#d8c6a2"
+      ],
+      "hair": [
+       "#d8d2ff",
+       "#cfe8d0",
+       "#ffe6a8"
+      ],
+      "hair_style": "wild",
+      "outfit": [
+       "#f4f4f0"
+      ],
+      "outfit_style": "labcoat",
+      "accessory": [
+       "goggles",
+       "none"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "oval",
+      "extra": []
+     },
+     "body": "lean",
+     "catchphrases": [
+      "Science is just being wrong on purpose.",
+      "Don't think about it, think about the thing after it."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "kid",
+     "label": "Nervous kid",
+     "names": [
+      "Pip",
+      "Milo",
+      "Dex",
+      "Wren",
+      "Tobin",
+      "Ozzie",
+      "Fitch"
+     ],
+     "species": [
+      "human"
+     ],
+     "voice": {
+      "base_hz": 215,
+      "formant_scale": 1.12,
+      "rate": 1.06,
+      "intonation": 4.0,
+      "nasal": 0.2,
+      "breath": 0.08,
+      "robot": false,
+      "jitter": 0.012,
+      "brightness": 0.45
+     },
+     "look": {
+      "skin": [
+       "#f0c9a0",
+       "#c68e5b",
+       "#8d5a3b"
+      ],
+      "hair": [
+       "#3a2a1a",
+       "#7b4a22",
+       "#1c1c28"
+      ],
+      "hair_style": "tuft",
+      "outfit": [
+       "#e6c74a",
+       "#5aa3d6",
+       "#c46b6b"
+      ],
+      "outfit_style": "hoodie",
+      "accessory": [
+       "none"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "small",
+     "catchphrases": [
+      "This is fine. This is fine. This is not fine."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "teen",
+     "label": "Dry older sibling",
+     "names": [
+      "Juno",
+      "Sloane",
+      "Maeve",
+      "Ruby Jo",
+      "Thea"
+     ],
+     "species": [
+      "human"
+     ],
+     "voice": {
+      "base_hz": 235,
+      "formant_scale": 1.14,
+      "rate": 0.95,
+      "intonation": 1.6,
+      "nasal": 0.08,
+      "breath": 0.06,
+      "robot": false,
+      "jitter": 0.006,
+      "brightness": 0.4
+     },
+     "look": {
+      "skin": [
+       "#f2d0b0",
+       "#a8714a",
+       "#6b4429"
+      ],
+      "hair": [
+       "#2b1d3a",
+       "#b44a7a",
+       "#2a2a2a"
+      ],
+      "hair_style": "bob",
+      "outfit": [
+       "#6b3fa0",
+       "#2b2b2b"
+      ],
+      "outfit_style": "jacket",
+      "accessory": [
+       "headphones",
+       "none"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "mid",
+     "catchphrases": [
+      "Cool. Cool cool cool."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "parent",
+     "label": "Hopeful parent",
+     "names": [
+      "Dale",
+      "Greta",
+      "Marlene",
+      "Hector",
+      "Pauline"
+     ],
+     "species": [
+      "human"
+     ],
+     "voice": {
+      "base_hz": 165,
+      "formant_scale": 1.04,
+      "rate": 1.0,
+      "intonation": 3.8,
+      "nasal": 0.05,
+      "breath": 0.05,
+      "robot": false,
+      "jitter": 0.007,
+      "brightness": 0.5
+     },
+     "look": {
+      "skin": [
+       "#f3d2b3",
+       "#b97b52"
+      ],
+      "hair": [
+       "#6b4a2a",
+       "#c9a24a",
+       "#3a3a3a"
+      ],
+      "hair_style": "short",
+      "outfit": [
+       "#4f8f6f",
+       "#c58a3a"
+      ],
+      "outfit_style": "sweater",
+      "accessory": [
+       "none"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "wide",
+     "catchphrases": [
+      "I'm sure there's a reasonable explanation."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "alien",
+     "label": "Guest alien",
+     "names": [
+      "Glorp",
+      "Xylo",
+      "Brindle",
+      "Mr. Fwoop",
+      "Captain Nib",
+      "Zazu-Zee"
+     ],
+     "species": [
+      "alien"
+     ],
+     "voice": {
+      "base_hz": 95,
+      "formant_scale": 0.78,
+      "rate": 0.95,
+      "intonation": 6.5,
+      "nasal": 0.55,
+      "breath": 0.1,
+      "robot": true,
+      "jitter": 0.01,
+      "brightness": 0.7
+     },
+     "look": {
+      "skin": [
+       "#7fd36b",
+       "#b58cf2",
+       "#f09a5a"
+      ],
+      "hair": [
+       "#2d2d5a"
+      ],
+      "hair_style": "none",
+      "outfit": [
+       "#3b3b6b",
+       "#8a3b6b"
+      ],
+      "outfit_style": "robe",
+      "accessory": [
+       "antenna",
+       "third_eye",
+       "none"
+      ],
+      "ears": "antenna",
+      "eyes": 3,
+      "head": "bean",
+      "extra": []
+     },
+     "body": "blob",
+     "catchphrases": [
+      "On my planet, this is a tax."
+     ],
+     "traits": [],
+     "guest": true
+    }
+   ],
+   "slots": {
+    "gadget": [
+     "quantum toaster",
+     "emotion dial",
+     "reverse-gravity umbrella",
+     "pocket black hole",
+     "size-swap goggles",
+     "time-loop remote",
+     "duplicating copier",
+     "truth-telling hat",
+     "portable weather",
+     "anti-chair"
+    ],
+    "planet": [
+     "Blorbo Prime",
+     "the Cheese Moon",
+     "Planet Tuesday",
+     "Glimmerax Nine",
+     "the Sentient Swamp",
+     "Dimension 4-B"
+    ],
+    "snack": [
+     "cereal",
+     "pickle",
+     "lasagna",
+     "space jerky",
+     "gas-station sushi"
+    ],
+    "monster": [
+     "a gelatin sheriff",
+     "a giant polite moth",
+     "the Council of Mildly Angry Clouds",
+     "a tax-collecting dragon",
+     "eleven tiny wizards in one trench coat"
+    ],
+    "monster_short": [
+     "Sheriff",
+     "Moth",
+     "Clouds",
+     "Dragon",
+     "Wizards"
+    ]
+   },
+   "sets": [
+    "garage_lab",
+    "kitchen",
+    "living_room",
+    "street",
+    "alien_planet",
+    "alien_city",
+    "spaceship",
+    "void",
+    "backyard"
+   ],
+   "cold_opens": [
+    {
+     "set": "kitchen",
+     "mood": "silly",
+     "lines": [
+      "inventor|smug: Eat up, {kid}. The cereal is only slightly alive.",
+      "kid|worried: Slightly?",
+      "@sfx squeak",
+      "inventor|deadpan: It has opinions about milk. Just don't argue.",
+      "kid|scared: It's looking at me.",
+      "teen|deadpan: It's cereal. Everybody's looking at you."
+     ]
+    },
+    {
+     "set": "garage_lab",
+     "mood": "silly",
+     "lines": [
+      "inventor|excited: {kid}! Hold this wire and tell me if you feel anything.",
+      "kid|worried: Like what?",
+      "@sfx zap",
+      "@fx sparkle",
+      "kid|shocked: Everything! I feel everything!",
+      "inventor|proud: Wonderful. Write that down."
+     ]
+    },
+    {
+     "set": "living_room",
+     "mood": "silly",
+     "lines": [
+      "parent|happy: Family movie night! Nobody open any doors.",
+      "@sfx door",
+      "@enter alien right",
+      "alien|neutral: Is this the {planet} embassy?",
+      "parent|neutral: ...It's the couch.",
+      "alien|proud: Excellent embassy."
+     ]
+    },
+    {
+     "set": "backyard",
+     "mood": "calm",
+     "lines": [
+      "kid|happy: Finally. A normal day, in a normal yard, with normal grass.",
+      "@sfx boing",
+      "@fx stars",
+      "inventor|neutral: Grass is just a very slow green fire. You're welcome.",
+      "kid|deadpan: I'm going back inside."
+     ]
+    },
+    {
+     "set": "garage_lab",
+     "mood": "silly",
+     "lines": [
+      "teen|deadpan: Why is there a portal in the fridge?",
+      "inventor|neutral: Ice maker. Next question.",
+      "teen|confused: Why is something in it waving?",
+      "inventor|worried: ...Don't wave back.",
+      "@sfx pop"
+     ]
+    },
+    {
+     "set": "street",
+     "mood": "calm",
+     "lines": [
+      "@caption A quiet suburban street. Something is about to ruin it.",
+      "kid|neutral: Nice weather.",
+      "@sfx whoosh",
+      "@fx shake",
+      "kid|deadpan: And there it goes."
+     ]
+    }
+   ],
+   "banter": [
+    {
+     "set": "kitchen",
+     "mood": "silly",
+     "lines": [
+      "parent|worried: Dad's invention is in the toaster again.",
+      "teen|deadpan: He lives in the toaster now.",
+      "inventor|neutral: I'm fine. It's warm."
+     ]
+    },
+    {
+     "set": "living_room",
+     "mood": "silly",
+     "lines": [
+      "teen|deadpan: Is it normal that the couch is humming?",
+      "kid|worried: It started when Grandpa fixed it.",
+      "inventor|proud: Fixed is a strong word. Improved! It sings."
+     ]
+    },
+    {
+     "set": "garage_lab",
+     "mood": "silly",
+     "lines": [
+      "inventor|neutral: Rule one of science: never ask what a button does.",
+      "kid|worried: Then why is it labelled?",
+      "inventor|smug: Because rule two is I do what I want."
+     ]
+    },
+    {
+     "set": "backyard",
+     "mood": "calm",
+     "lines": [
+      "kid|sad: Does anything I do matter?",
+      "inventor|neutral: Not in an infinite universe, no.",
+      "kid|sad: Thanks.",
+      "inventor|happy: Isn't it freeing?"
+     ]
+    },
+    {
+     "set": "kitchen",
+     "mood": "silly",
+     "lines": [
+      "parent|happy: Who wants pancakes?",
+      "@sfx pop",
+      "alien|confused: What is pancake? Is it a weapon?",
+      "parent|proud: Only to diets."
+     ]
+    },
+    {
+     "set": "street",
+     "mood": "calm",
+     "lines": [
+      "teen|deadpan: Everyone in this town is normal except us.",
+      "kid|neutral: And the mailman.",
+      "teen|neutral: And the mailman."
+     ]
+    }
+   ],
+   "gags": [
+    {
+     "name": "the mug",
+     "setup": {
+      "set": "kitchen",
+      "mood": "calm",
+      "lines": [
+       "kid|neutral: Nobody touch my mug. It's the one normal thing I own."
+      ]
+     },
+     "callbacks": [
+      {
+       "set": "garage_lab",
+       "mood": "silly",
+       "lines": [
+        "@sfx pop",
+        "inventor|neutral: Relax. Your mug is perfectly safe.",
+        "kid|worried: Why do you say it like that?"
+       ]
+      },
+      {
+       "set": "alien_planet",
+       "mood": "tense",
+       "lines": [
+        "@sfx boing",
+        "kid|shocked: That alien is holding my mug!",
+        "alien|proud: It is now our mug. It is a gift."
+       ]
+      }
+     ],
+     "payoff": {
+      "set": "kitchen",
+      "mood": "calm",
+      "lines": [
+       "@sfx ding",
+       "kid|deadpan: My mug came back. It's wearing a crown.",
+       "inventor|proud: It's a king now. Be respectful."
+      ]
+     }
+    },
+    {
+     "name": "the count",
+     "setup": {
+      "set": "living_room",
+      "mood": "calm",
+      "lines": [
+       "parent|happy: We've had no portal accidents for four days!",
+       "teen|deadpan: Don't say it. Don't say it."
+      ]
+     },
+     "callbacks": [
+      {
+       "set": "kitchen",
+       "mood": "silly",
+       "lines": [
+        "parent|neutral: Day four, still going strong.",
+        "@sfx whoosh",
+        "parent|worried: Day four. Still. Strong."
+       ]
+      },
+      {
+       "set": "street",
+       "mood": "tense",
+       "lines": [
+        "parent|scared: It's still day four! Technically!",
+        "teen|deadpan: Technically is doing a lot of work."
+       ]
+      }
+     ],
+     "payoff": {
+      "set": "living_room",
+      "mood": "calm",
+      "lines": [
+       "parent|proud: Day one. We start fresh.",
+       "teen|deadpan: Day one. Bold."
+      ]
+     }
+    },
+    {
+     "name": "the snack",
+     "setup": {
+      "set": "garage_lab",
+      "mood": "calm",
+      "lines": [
+       "inventor|neutral: Whatever you do, don't eat the {snack}. It isn't from here."
+      ]
+     },
+     "callbacks": [
+      {
+       "set": "spaceship",
+       "mood": "tense",
+       "lines": [
+        "kid|worried: I'm so hungry.",
+        "inventor|neutral: You know the rule. Hungry is temporary. Regret is forever."
+       ]
+      },
+      {
+       "set": "alien_city",
+       "mood": "tense",
+       "lines": [
+        "alien|happy: Welcome. Please. Eat the {snack}.",
+        "kid|scared: Everyone keeps saying that."
+       ]
+      }
+     ],
+     "payoff": {
+      "set": "kitchen",
+      "mood": "silly",
+      "lines": [
+       "kid|happy: I ate the {snack}. It was delicious.",
+       "@sfx boing",
+       "kid|shocked: Why am I a lamp?"
+      ]
+     }
+    }
+   ],
+   "tags": [
+    {
+     "set": "living_room",
+     "mood": "calm",
+     "lines": [
+      "parent|happy: So, did everyone learn something?",
+      "inventor|neutral: Yes. Never trust anything I build.",
+      "kid|deadpan: You built everything in this house.",
+      "inventor|proud: And I stand by my warning."
+     ]
+    },
+    {
+     "set": "kitchen",
+     "mood": "calm",
+     "lines": [
+      "teen|neutral: Another day, another dimension.",
+      "kid|tired: Can we just have dinner?",
+      "@sfx door",
+      "alien|happy: I brought {snack}.",
+      "@sfx pop"
+     ]
+    },
+    {
+     "set": "garage_lab",
+     "mood": "calm",
+     "lines": [
+      "inventor|neutral: Remember, {kid}. The universe is vast and meaningless.",
+      "kid|sad: That's your lesson?",
+      "inventor|happy: And there's pie. Come on."
+     ]
+    },
+    {
+     "set": "backyard",
+     "mood": "calm",
+     "lines": [
+      "@caption Meanwhile, in a dimension very close by...",
+      "@sfx pop",
+      "kid|neutral: Is that me?",
+      "kid|smug: Hi. I'm cooler.",
+      "kid|deadpan: Great."
+     ]
+    }
+   ],
+   "plots_a": [
+    {
+     "id": "literal_wish",
+     "title": "The {device} Wishes",
+     "slots": {
+      "device": [
+       "Wish-o-Matic",
+       "Genie Toaster",
+       "Literal Lamp",
+       "Dream Dispenser"
+      ],
+      "wish": [
+       {
+        "what": "a quiet weekend",
+        "result": "everyone in town has gone silent and is staring at us",
+        "worse": "the birds are mouthing songs and it is deeply unsettling"
+       },
+       {
+        "what": "a perfect grade",
+        "result": "the teacher is a giant letter A chasing the bus",
+        "worse": "every test in town is alive and wants a hug"
+       },
+       {
+        "what": "free pizza forever",
+        "result": "a pizza is following us home like a puppy",
+        "worse": "the pizza called its family and there are four hundred of them"
+       },
+       {
+        "what": "to be taller",
+        "result": "I'm two stories tall and the ceiling is a hat",
+        "worse": "the whole town is tall now and the sky is getting crowded"
+       },
+       {
+        "what": "more time",
+        "result": "every clock in the house is stuck on bedtime",
+        "worse": "it's bedtime in every dimension at once"
+       }
+      ]
+     },
+     "roles": [
+      "inventor",
+      "kid",
+      "teen",
+      "parent"
+     ],
+     "setup": [
+      {
+       "set": "garage_lab",
+       "mood": "silly",
+       "lines": [
+        "inventor|smug: Behold, {kid}. The {device}. It grants any wish, taken completely literally.",
+        "kid|worried: Literally? How literally?",
+        "inventor|deadpan: Like a lawyer who hates you. Try something small.",
+        "kid|excited: Okay. I wish for {wish.what}.",
+        "@sfx zap",
+        "@fx sparkle",
+        "inventor|shocked: Oh. Oh, that's not good."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "living_room",
+       "mood": "silly",
+       "lines": [
+        "teen|confused: Why is it that {wish.result}?",
+        "kid|embarrassed: That's a side effect.",
+        "parent|worried: Nobody panic. Everybody panic quietly.",
+        "inventor|smug: Technically, this is the {device} working perfectly."
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "street",
+       "mood": "tense",
+       "lines": [
+        "@fx shake",
+        "kid|scared: It's getting worse! Now {wish.worse}!",
+        "inventor|angry: Stop wishing, {kid}! Every wish makes it weirder!",
+        "kid|scared: I'm not wishing! I'm panicking! The panic is wishing!",
+        "@sfx boom"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "garage_lab",
+       "mood": "triumph",
+       "lines": [
+        "inventor|proud: Only one way out. Wish for the {device} to stop working.",
+        "kid|confused: That's it?",
+        "inventor|deadpan: It'll be literal. It will stop. Forever. Mostly.",
+        "@sfx pop",
+        "@fx sparkle",
+        "kid|happy: Everything's normal.",
+        "teen|deadpan: Define normal."
+       ]
+      }
+     ],
+     "twists": [
+      {
+       "set": "street",
+       "mood": "silly",
+       "lines": [
+        "teen|deadpan: Okay, the mailman is also a wish now.",
+        "parent|worried: He was already a little bit of a wish."
+       ]
+      }
+     ],
+     "song": null
+    },
+    {
+     "id": "wrong_dimension",
+     "title": "{dim.name} Dimension",
+     "slots": {
+      "dim": [
+       {
+        "name": "Dog-Run",
+        "what": "dogs run everything and people are pets",
+        "rule": "nobody may say the word fetch",
+        "tell": "the mayor, a golden retriever in a tiny hat",
+        "souvenir": "a ceremonial tennis ball"
+       },
+       {
+        "name": "Cheese",
+        "what": "everything is made of cheese",
+        "rule": "it is illegal to be lactose intolerant",
+        "tell": "the police, who are wheels of brie",
+        "souvenir": "a badge made of mild cheddar"
+       },
+       {
+        "name": "Rhyme-Time",
+        "what": "everyone must speak in rhyme",
+        "rule": "breaking a rhyme is a crime",
+        "tell": "a sheriff who yells 'Halt, you vault!'",
+        "souvenir": "a tiny scroll of good rhymes"
+       },
+       {
+        "name": "Low-Gravity",
+        "what": "gravity is just a suggestion",
+        "rule": "falling is considered very rude",
+        "tell": "a mayor floating by the ceiling",
+        "souvenir": "a hat that refuses to stay down"
+       }
+      ]
+     },
+     "roles": [
+      "inventor",
+      "kid",
+      "teen",
+      "alien"
+     ],
+     "setup": [
+      {
+       "set": "garage_lab",
+       "mood": "silly",
+       "lines": [
+        "inventor|excited: {kid}! I need a rare mineral from another dimension. Put on shoes.",
+        "kid|worried: Why me?",
+        "inventor|neutral: You're the only one who panics at the right pitch.",
+        "@sfx portal",
+        "@fx portal",
+        "teen|deadpan: Have fun dying."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "alien_planet",
+       "mood": "silly",
+       "lines": [
+        "kid|confused: Where are we?",
+        "inventor|proud: {dim.name}. The dimension where {dim.what}.",
+        "kid|shocked: Wait, that's the whole premise?",
+        "inventor|neutral: Rule number one: {dim.rule}.",
+        "kid|nervous: Got it. Easy. I would never...",
+        "@sfx boing",
+        "kid|embarrassed: Oh no, I said it."
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "alien_city",
+       "mood": "tense",
+       "lines": [
+        "@fx shake",
+        "alien|angry: You are under arrest, by order of {dim.tell}.",
+        "kid|scared: This is all your fault!",
+        "inventor|smug: Yes. And I regret nothing. Run!",
+        "@sfx zap",
+        "@sfx whoosh"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "garage_lab",
+       "mood": "triumph",
+       "lines": [
+        "kid|tired: We got out. And we got {dim.souvenir}.",
+        "inventor|proud: See? Nothing bad ever happens in {dim.name}.",
+        "teen|confused: Why is there a mayor on the porch?",
+        "inventor|worried: ...Don't make eye contact."
+       ]
+      }
+     ],
+     "twists": [
+      {
+       "set": "alien_planet",
+       "mood": "silly",
+       "lines": [
+        "alien|neutral: Another visitor. How do you like our world?",
+        "kid|worried: It's fine. Mostly the arrests."
+       ]
+      }
+     ],
+     "song": null
+    },
+    {
+     "id": "alien_guest",
+     "title": "The {alien} Problem",
+     "slots": {
+      "demand": [
+       {
+        "what": "borrow some sugar",
+        "real": "conquer the planet, but only after sugar"
+       },
+       {
+        "what": "be taken to our leader",
+        "real": "challenge the family to a dance contest"
+       },
+       {
+        "what": "see the cable box",
+        "real": "retrieve a lost anniversary gift"
+       }
+      ]
+     },
+     "roles": [
+      "inventor",
+      "kid",
+      "parent",
+      "alien"
+     ],
+     "setup": [
+      {
+       "set": "living_room",
+       "mood": "silly",
+       "lines": [
+        "@sfx door",
+        "@enter alien right",
+        "alien|proud: Humans. I come to {demand.what}.",
+        "parent|nervous: Of course! Come in, we have snacks.",
+        "kid|whisper: Mom, he is visibly an alien.",
+        "parent|happy: Everyone's welcome in this house!"
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "kitchen",
+       "mood": "silly",
+       "lines": [
+        "inventor|suspicious: His real plan is to {demand.real}.",
+        "kid|worried: How do you know?",
+        "inventor|smug: I read his ship's browser history.",
+        "alien|shocked: This is a violation of treaty!",
+        "@sfx boing"
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "street",
+       "mood": "tense",
+       "lines": [
+        "@fx shake",
+        "alien|angry: Enough talk! I shall now {demand.real}!",
+        "@sfx boom",
+        "kid|scared: Do something!",
+        "inventor|neutral: I am. I'm panicking. Want to join?"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "kitchen",
+       "mood": "triumph",
+       "lines": [
+        "parent|happy: Let's all sit down and talk. Pie?",
+        "alien|confused: What is pie?",
+        "@sfx ding",
+        "alien|proud: I surrender to the pie.",
+        "kid|deadpan: Pie solves everything."
+       ]
+      }
+     ],
+     "twists": [
+      {
+       "set": "living_room",
+       "mood": "silly",
+       "lines": [
+        "alien|neutral: Your television is suspiciously small.",
+        "teen|deadpan: Tell me about it."
+       ]
+      }
+     ],
+     "song": null
+    }
+   ],
+   "plots_b": [
+    {
+     "id": "mom_book_club",
+     "title": "Book Club",
+     "slots": {
+      "book": [
+       "The Secret Life of Moss",
+       "Murder at the Casserole",
+       "How to Win at Everything"
+      ]
+     },
+     "roles": [
+      "parent",
+      "teen"
+     ],
+     "setup": [
+      {
+       "set": "kitchen",
+       "mood": "silly",
+       "lines": [
+        "parent|excited: I'm hosting book club! Please keep the weirdness to a minimum.",
+        "teen|deadpan: I'll try. I can't speak for the walls."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "living_room",
+       "mood": "silly",
+       "lines": [
+        "parent|nervous: So! {book}. Thoughts?",
+        "@sfx pop",
+        "teen|deadpan: Mom, the chairs are discussing it too."
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "living_room",
+       "mood": "tense",
+       "lines": [
+        "parent|scared: The chairs are leaving!",
+        "teen|neutral: That's the first honest review.",
+        "@sfx door"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "kitchen",
+       "mood": "triumph",
+       "lines": [
+        "parent|proud: Best club ever. The chairs gave it five stars.",
+        "teen|deadpan: A rave from the furniture."
+       ]
+      }
+     ],
+     "twists": [],
+     "song": null
+    },
+    {
+     "id": "teen_phone",
+     "title": "The Haunted Phone",
+     "slots": {
+      "app": [
+       "Selfie Ghost",
+       "Horoscope Plus",
+       "Weather Wizard"
+      ]
+     },
+     "roles": [
+      "teen",
+      "kid"
+     ],
+     "setup": [
+      {
+       "set": "living_room",
+       "mood": "silly",
+       "lines": [
+        "teen|deadpan: I downloaded {app}. It's free.",
+        "kid|worried: Nothing's free.",
+        "teen|neutral: It only wants my soul. That's a normal price."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "kitchen",
+       "mood": "silly",
+       "lines": [
+        "teen|confused: It just texted my toast.",
+        "kid|nervous: Why is the toast replying?",
+        "@sfx squeak"
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "living_room",
+       "mood": "tense",
+       "lines": [
+        "teen|scared: It wants to be my best friend forever!",
+        "kid|worried: That sounds worse than a ghost."
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "kitchen",
+       "mood": "triumph",
+       "lines": [
+        "teen|deadpan: I deleted it. It's in the cloud now.",
+        "kid|neutral: That's where the cloud keeps ghosts?",
+        "teen|neutral: Don't ask."
+       ]
+      }
+     ],
+     "twists": [],
+     "song": null
+    }
+   ],
+   "theme_song": [
+    "wake up the garage and open the door",
+    "every day is stranger than the day before",
+    "nothing makes sense and that is fine",
+    "step through the doorway and follow the line"
+   ]
+  },
+  "paper_town": {
+   "name": "Paper Town",
+   "tagline": "Four kids, one snowy town and a grown-up panic every week.",
+   "description": "A paper-cutout small-town satire: the adults overreact, the kids explain, somebody learns something.",
+   "art": "cutout",
+   "palette": {
+    "sky": [
+     "#a8d4f2",
+     "#e8f4ff"
+    ],
+    "ground": "#f4f6fb",
+    "ink": "#2a2a33",
+    "accent": "#ff7a3c",
+    "title_bg": "#2d6fb4",
+    "title_fg": "#ffffff",
+    "subtitle": "#ffffff"
+   },
+   "music": {
+    "feeling": "mischief",
+    "theme": "undertale_quirky",
+    "region": "appalachia",
+    "title_feeling": "playful",
+    "bpm": 126,
+    "sung_theme": true,
+    "gain": 0.5
+   },
+   "title_patterns": [
+    "{tw1} {tw2}",
+    "{tw1} {tw2}",
+    "The {tw1} {tw2}"
+   ],
+   "title_words": {
+    "tw1": [
+     "Snowdrift",
+     "Pinecone",
+     "Cardboard",
+     "Frostbite",
+     "Little",
+     "Hollow",
+     "Mittens"
+    ],
+    "tw2": [
+     "Falls",
+     "Gulch",
+     "Heights",
+     "Elementary",
+     "Kids",
+     "Crossing",
+     "Hollow"
+    ]
+   },
+   "episode_titles": [
+    "Assembly Required",
+    "Somebody Call A Meeting"
+   ],
+   "roles": [
+    {
+     "role": "loud",
+     "label": "Loud leader",
+     "names": [
+      "Casper",
+      "Duke",
+      "Jaxon",
+      "Mack",
+      "Rory"
+     ],
+     "species": [
+      "kid"
+     ],
+     "voice": {
+      "base_hz": 255,
+      "formant_scale": 1.2,
+      "rate": 1.12,
+      "intonation": 5.0,
+      "nasal": 0.55,
+      "breath": 0.08,
+      "robot": false,
+      "jitter": 0.014,
+      "brightness": 0.7
+     },
+     "look": {
+      "skin": [
+       "#f2cfae",
+       "#c9946a"
+      ],
+      "hair": [
+       "#3b2a1a"
+      ],
+      "hair_style": "none",
+      "outfit": [
+       "#e0562b"
+      ],
+      "outfit_style": "parka",
+      "accessory": [
+       "beanie_red",
+       "beanie_blue"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "small",
+     "catchphrases": [
+      "Oh, come on!",
+      "This is the worst thing ever!"
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "worrier",
+     "label": "Anxious friend",
+     "names": [
+      "Stuart",
+      "Kip",
+      "Barnaby",
+      "Mort",
+      "Lenny"
+     ],
+     "species": [
+      "kid"
+     ],
+     "voice": {
+      "base_hz": 235,
+      "formant_scale": 1.18,
+      "rate": 1.0,
+      "intonation": 6.0,
+      "nasal": 0.4,
+      "breath": 0.1,
+      "robot": false,
+      "jitter": 0.016,
+      "brightness": 0.45
+     },
+     "look": {
+      "skin": [
+       "#f6d6b6",
+       "#b57f55"
+      ],
+      "hair": [
+       "#7a4a22"
+      ],
+      "hair_style": "none",
+      "outfit": [
+       "#3f7ac4"
+      ],
+      "outfit_style": "parka",
+      "accessory": [
+       "beanie_green",
+       "beanie_yellow"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "small",
+     "catchphrases": [
+      "Oh, no, no, no."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "brain",
+     "label": "Cool know-it-all",
+     "names": [
+      "Wes",
+      "Dewey",
+      "Theo",
+      "Nolan",
+      "Fenn"
+     ],
+     "species": [
+      "kid"
+     ],
+     "voice": {
+      "base_hz": 225,
+      "formant_scale": 1.15,
+      "rate": 1.03,
+      "intonation": 3.0,
+      "nasal": 0.45,
+      "breath": 0.06,
+      "robot": false,
+      "jitter": 0.01,
+      "brightness": 0.5
+     },
+     "look": {
+      "skin": [
+       "#f2cfae"
+      ],
+      "hair": [
+       "#c24a2a",
+       "#6b3b1a"
+      ],
+      "hair_style": "none",
+      "outfit": [
+       "#2b8f6b"
+      ],
+      "outfit_style": "parka",
+      "accessory": [
+       "hat_green",
+       "beanie_purple"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "small",
+     "catchphrases": [
+      "Dude, that's not how this works."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "quiet",
+     "label": "Mumbling friend",
+     "names": [
+      "Tobin",
+      "Mumbles",
+      "Pip",
+      "Tess"
+     ],
+     "species": [
+      "kid"
+     ],
+     "voice": {
+      "base_hz": 205,
+      "formant_scale": 1.1,
+      "rate": 0.88,
+      "intonation": 1.2,
+      "nasal": 0.2,
+      "breath": 0.2,
+      "robot": false,
+      "jitter": 0.01,
+      "brightness": 0.25
+     },
+     "look": {
+      "skin": [
+       "#f2cfae"
+      ],
+      "hair": [
+       "#caa24a"
+      ],
+      "hair_style": "none",
+      "outfit": [
+       "#e8943a"
+      ],
+      "outfit_style": "parka",
+      "accessory": [
+       "hood_up"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "small",
+     "catchphrases": [
+      "Mmhm mmm mm."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "mayor",
+     "label": "Overconfident mayor",
+     "names": [
+      "Mayor McBarrow",
+      "Mayor Pennyfeather",
+      "Mayor Tuttle"
+     ],
+     "species": [
+      "adult"
+     ],
+     "voice": {
+      "base_hz": 125,
+      "formant_scale": 0.96,
+      "rate": 1.05,
+      "intonation": 4.2,
+      "nasal": 0.35,
+      "breath": 0.08,
+      "robot": false,
+      "jitter": 0.01,
+      "brightness": 0.6
+     },
+     "look": {
+      "skin": [
+       "#f4d8b8"
+      ],
+      "hair": [
+       "#cfcfcf"
+      ],
+      "hair_style": "comb",
+      "outfit": [
+       "#2b2b44"
+      ],
+      "outfit_style": "suit",
+      "accessory": [
+       "sash",
+       "tie"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "wide",
+     "catchphrases": [
+      "We must act decisively. By forming a committee."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "teacher",
+     "label": "Weary teacher",
+     "names": [
+      "Ms. Pickett",
+      "Mr. Flannery",
+      "Ms. Birdwhistle"
+     ],
+     "species": [
+      "adult"
+     ],
+     "voice": {
+      "base_hz": 188,
+      "formant_scale": 1.08,
+      "rate": 0.96,
+      "intonation": 2.4,
+      "nasal": 0.3,
+      "breath": 0.07,
+      "robot": false,
+      "jitter": 0.008,
+      "brightness": 0.45
+     },
+     "look": {
+      "skin": [
+       "#f2cfae",
+       "#a8714a"
+      ],
+      "hair": [
+       "#7a5a3a"
+      ],
+      "hair_style": "bun",
+      "outfit": [
+       "#8a5a9a"
+      ],
+      "outfit_style": "cardigan",
+      "accessory": [
+       "glasses"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "mid",
+     "catchphrases": [
+      "I'm not mad. I'm just recalculating."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "dad",
+     "label": "Overinvolved dad",
+     "names": [
+      "Randy",
+      "Gary",
+      "Walt Jr.",
+      "Howie"
+     ],
+     "species": [
+      "adult"
+     ],
+     "voice": {
+      "base_hz": 118,
+      "formant_scale": 0.93,
+      "rate": 1.0,
+      "intonation": 4.0,
+      "nasal": 0.4,
+      "breath": 0.06,
+      "robot": false,
+      "jitter": 0.012,
+      "brightness": 0.55
+     },
+     "look": {
+      "skin": [
+       "#f0c9a0"
+      ],
+      "hair": [
+       "#4a3a2a"
+      ],
+      "hair_style": "none",
+      "outfit": [
+       "#6b6b3f"
+      ],
+      "outfit_style": "vest",
+      "accessory": [
+       "cap"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "wide",
+     "catchphrases": [
+      "Okay, I did a thing."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "guest",
+     "label": "Visiting expert",
+     "names": [
+      "Dr. Voss",
+      "Chef Alan",
+      "Commissioner Doyle"
+     ],
+     "species": [
+      "adult"
+     ],
+     "voice": {
+      "base_hz": 140,
+      "formant_scale": 1.0,
+      "rate": 1.1,
+      "intonation": 5.0,
+      "nasal": 0.25,
+      "breath": 0.05,
+      "robot": false,
+      "jitter": 0.008,
+      "brightness": 0.6
+     },
+     "look": {
+      "skin": [
+       "#e8c9a0",
+       "#9a6a46"
+      ],
+      "hair": [
+       "#2a2a2a"
+      ],
+      "hair_style": "slick",
+      "outfit": [
+       "#2a3a5a"
+      ],
+      "outfit_style": "suit",
+      "accessory": [
+       "sunglasses"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "mid",
+     "catchphrases": [
+      "Trust me. I'm on television."
+     ],
+     "traits": [],
+     "guest": true
+    }
+   ],
+   "slots": {
+    "prize": [
+     "Golden Spatula",
+     "Giant Pumpkin Trophy",
+     "Mayor's Chair",
+     "Town Cup"
+    ],
+    "item": [
+     "Sandwiches",
+     "Pencils",
+     "Snowballs",
+     "Backpacks",
+     "Recess"
+    ],
+    "fad": [
+     {
+      "name": "Sticky Notes",
+      "absurd": "all the adults talk only in notes",
+      "result": "the mayor outlawed speaking"
+     },
+     {
+      "name": "Kale Chips",
+      "absurd": "every meal must be kale",
+      "result": "the school cafeteria turned green"
+     },
+     {
+      "name": "Mood Rings",
+      "absurd": "everyone dresses to match their ring",
+      "result": "a very angry man is shouting red"
+     },
+     {
+      "name": "Pet Rocks",
+      "absurd": "rocks have been given voting rights",
+      "result": "the town has a new rock mayor"
+     }
+    ]
+   },
+   "sets": [
+    "bus_stop",
+    "town_square",
+    "classroom",
+    "street",
+    "diner",
+    "mountain_road",
+    "playground",
+    "living_room",
+    "school_hall"
+   ],
+   "cold_opens": [
+    {
+     "set": "bus_stop",
+     "mood": "silly",
+     "lines": [
+      "@caption Early morning, the bus stop, cold enough to hurt.",
+      "loud|angry: I can't feel my face!",
+      "worrier|scared: Is that a bad sign?",
+      "brain|deadpan: It means your face is working. The cold is just negotiating.",
+      "quiet|neutral: Mmm mhm mm."
+     ]
+    },
+    {
+     "set": "playground",
+     "mood": "silly",
+     "lines": [
+      "loud|excited: Dude, I found a snowball that looks like the mayor!",
+      "brain|neutral: That's just the mayor.",
+      "@fx stars",
+      "worrier|scared: He's buried to the neck!",
+      "mayor|angry: I'm doing a trust exercise!"
+     ]
+    },
+    {
+     "set": "diner",
+     "mood": "silly",
+     "lines": [
+      "loud|neutral: I'll have the pancakes.",
+      "worrier|worried: The pancakes are looking at you.",
+      "brain|deadpan: They're not looking. They're breakfast.",
+      "quiet|neutral: Mm mmm mmm?"
+     ]
+    },
+    {
+     "set": "street",
+     "mood": "silly",
+     "lines": [
+      "@caption Meanwhile, at an unrelated moment of calm.",
+      "brain|neutral: Quiet day.",
+      "@sfx boom",
+      "loud|excited: Something's on fire!",
+      "worrier|scared: That's the town hall!",
+      "brain|deadpan: Of course it is."
+     ]
+    },
+    {
+     "set": "classroom",
+     "mood": "silly",
+     "lines": [
+      "teacher|neutral: Class, today we're learning about {item}.",
+      "loud|confused: We already did {item}.",
+      "teacher|tired: We're doing it again. Slower.",
+      "worrier|worried: What if I can't go slower?"
+     ]
+    }
+   ],
+   "banter": [
+    {
+     "set": "bus_stop",
+     "mood": "silly",
+     "lines": [
+      "loud|happy: Dude, did you hear about the new thing?",
+      "brain|deadpan: There's always a new thing.",
+      "worrier|scared: Is the new thing dangerous?",
+      "brain|neutral: Only to the people who care."
+     ]
+    },
+    {
+     "set": "diner",
+     "mood": "silly",
+     "lines": [
+      "dad|happy: Boys, I discovered a hobby!",
+      "loud|worried: Dad, no.",
+      "dad|proud: It's competitive birdwatching!"
+     ]
+    },
+    {
+     "set": "classroom",
+     "mood": "silly",
+     "lines": [
+      "teacher|tired: Has anyone seen the attendance sheet?",
+      "quiet|neutral: Mm mm mm.",
+      "teacher|neutral: Why is it in the fish tank?"
+     ]
+    },
+    {
+     "set": "town_square",
+     "mood": "silly",
+     "lines": [
+      "mayor|proud: Citizens! I have formed a committee.",
+      "loud|confused: What does it do?",
+      "mayor|neutral: It forms more committees."
+     ]
+    },
+    {
+     "set": "street",
+     "mood": "calm",
+     "lines": [
+      "worrier|sad: Do you ever feel like nobody listens?",
+      "loud|neutral: What?",
+      "worrier|sad: Never mind."
+     ]
+    }
+   ],
+   "gags": [
+    {
+     "name": "the bus",
+     "setup": {
+      "set": "bus_stop",
+      "mood": "calm",
+      "lines": [
+       "brain|neutral: The bus is late again."
+      ]
+     },
+     "callbacks": [
+      {
+       "set": "street",
+       "mood": "silly",
+       "lines": [
+        "@sfx whoosh",
+        "worrier|worried: Was that the bus?",
+        "brain|deadpan: It was a deer."
+       ]
+      },
+      {
+       "set": "town_square",
+       "mood": "tense",
+       "lines": [
+        "loud|angry: Where is the bus?!",
+        "brain|neutral: Somewhere pretending we don't exist."
+       ]
+      }
+     ],
+     "payoff": {
+      "set": "bus_stop",
+      "mood": "calm",
+      "lines": [
+       "@sfx honk",
+       "worrier|shocked: The bus came!",
+       "loud|angry: It's driving away!"
+      ]
+     }
+    },
+    {
+     "name": "the mumble",
+     "setup": {
+      "set": "classroom",
+      "mood": "calm",
+      "lines": [
+       "quiet|neutral: Mm mmm mm mm.",
+       "teacher|confused: Could you repeat that?"
+      ]
+     },
+     "callbacks": [
+      {
+       "set": "diner",
+       "mood": "silly",
+       "lines": [
+        "quiet|neutral: Mmm mm mmm.",
+        "loud|shocked: Wait, what?!",
+        "brain|neutral: He says the pie is poisoned."
+       ]
+      },
+      {
+       "set": "town_square",
+       "mood": "tense",
+       "lines": [
+        "quiet|neutral: Mmm mm mm mm mm.",
+        "worrier|scared: He says we're running out of time!"
+       ]
+      }
+     ],
+     "payoff": {
+      "set": "bus_stop",
+      "mood": "calm",
+      "lines": [
+       "quiet|happy: I told you so, loudly and clearly.",
+       "loud|shocked: He can speak?!"
+      ]
+     }
+    },
+    {
+     "name": "the note",
+     "setup": {
+      "set": "school_hall",
+      "mood": "calm",
+      "lines": [
+       "worrier|worried: What if I forget my permission slip?"
+      ]
+     },
+     "callbacks": [
+      {
+       "set": "classroom",
+       "mood": "silly",
+       "lines": [
+        "worrier|scared: I forgot my permission slip!",
+        "teacher|tired: For what?",
+        "worrier|nervous: I don't know. For everything."
+       ]
+      },
+      {
+       "set": "town_square",
+       "mood": "tense",
+       "lines": [
+        "worrier|scared: I forgot it AGAIN!",
+        "mayor|confused: Nobody asked you for one."
+       ]
+      }
+     ],
+     "payoff": {
+      "set": "school_hall",
+      "mood": "calm",
+      "lines": [
+       "worrier|proud: I brought a permission slip!",
+       "teacher|neutral: It's for last year's field trip."
+      ]
+     }
+    }
+   ],
+   "tags": [
+    {
+     "set": "bus_stop",
+     "mood": "calm",
+     "lines": [
+      "loud|proud: I learned something today.",
+      "brain|deadpan: No, you didn't.",
+      "loud|neutral: ...Yeah, okay. I didn't."
+     ]
+    },
+    {
+     "set": "town_square",
+     "mood": "calm",
+     "lines": [
+      "mayor|proud: So the town is saved, and my committee is a hero.",
+      "brain|neutral: The committee had nothing to do with it.",
+      "mayor|proud: Which proves how well it worked."
+     ]
+    },
+    {
+     "set": "diner",
+     "mood": "calm",
+     "lines": [
+      "teacher|neutral: Did anyone really learn anything?",
+      "worrier|sad: I learned I'm sad.",
+      "quiet|neutral: Mm mmm mm.",
+      "brain|neutral: He says same."
+     ]
+    }
+   ],
+   "plots_a": [
+    {
+     "id": "town_panic",
+     "title": "The Great {fad.name} Panic",
+     "slots": {
+      "cause": [
+       "a rumor",
+       "a pamphlet",
+       "a very upsetting casserole",
+       "a poster of a man with a mustache"
+      ]
+     },
+     "roles": [
+      "loud",
+      "worrier",
+      "brain",
+      "quiet",
+      "mayor",
+      "teacher"
+     ],
+     "setup": [
+      {
+       "set": "town_square",
+       "mood": "silly",
+       "lines": [
+        "mayor|excited: Citizens! The town has discovered {fad.name}!",
+        "loud|confused: What are those?",
+        "mayor|proud: Nobody knows. That's why it's essential!",
+        "brain|deadpan: It's {cause}. People are doing the thing again."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "school_hall",
+       "mood": "silly",
+       "lines": [
+        "teacher|worried: The adults have gone mad. {fad.absurd}.",
+        "worrier|scared: Is that bad?",
+        "brain|neutral: Only if you can see it.",
+        "@sfx boom",
+        "loud|angry: Now {fad.result}!"
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "town_square",
+       "mood": "tense",
+       "lines": [
+        "@fx shake",
+        "mayor|angry: Silence! By decree, {fad.name} is mandatory!",
+        "loud|angry: This is going too far!",
+        "worrier|scared: We have to stop them before they do something permanent!",
+        "brain|deadpan: I think it's already on the website."
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "town_square",
+       "mood": "triumph",
+       "lines": [
+        "brain|neutral: Everyone. Think. Why are we doing this?",
+        "mayor|confused: ...I do not remember.",
+        "@sfx ding",
+        "loud|proud: See? Sometimes you just ask a dumb question.",
+        "brain|deadpan: And sometimes it works."
+       ]
+      }
+     ],
+     "twists": [
+      {
+       "set": "diner",
+       "mood": "silly",
+       "lines": [
+        "dad|happy: I bought a hundred {fad.name}. They're an investment!",
+        "loud|confused: In what?",
+        "dad|neutral: In whatever we do next."
+       ]
+      }
+     ],
+     "song": null
+    },
+    {
+     "id": "school_ban",
+     "title": "No More {item}",
+     "slots": {
+      "reason": [
+       "safety",
+       "a bad feeling the principal had",
+       "a vote with only one voter",
+       "science"
+      ]
+     },
+     "roles": [
+      "loud",
+      "worrier",
+      "brain",
+      "teacher",
+      "mayor"
+     ],
+     "setup": [
+      {
+       "set": "classroom",
+       "mood": "silly",
+       "lines": [
+        "teacher|tired: By order of the town, {item} are now banned.",
+        "loud|shocked: What?! Why?!",
+        "teacher|neutral: For {reason}.",
+        "brain|deadpan: That's not a reason. That's a mood."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "playground",
+       "mood": "silly",
+       "lines": [
+        "worrier|nervous: I have a secret stash of {item}.",
+        "loud|excited: We should sell them!",
+        "brain|neutral: We're opening a black market for {item}.",
+        "@sfx cash",
+        "worrier|worried: Is that legal?",
+        "brain|smug: It's now very profitable."
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "school_hall",
+       "mood": "tense",
+       "lines": [
+        "@sfx boom",
+        "mayor|angry: Which one of you is selling {item}?",
+        "loud|scared: Not me!",
+        "worrier|scared: It was me! I'm sorry! I'm so sorry!",
+        "brain|neutral: And that's why you don't commit crimes with him."
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "classroom",
+       "mood": "triumph",
+       "lines": [
+        "mayor|tired: Fine. {item} are legal. But only on Tuesdays.",
+        "teacher|neutral: It's Tuesday.",
+        "loud|happy: Best day ever!",
+        "@sfx ding"
+       ]
+      }
+     ],
+     "twists": [],
+     "song": null
+    },
+    {
+     "id": "contest",
+     "title": "Who Wants The {prize}",
+     "slots": {
+      "rival": [
+       "the neighboring town",
+       "the rich kids across the river",
+       "a very smug tourist"
+      ]
+     },
+     "roles": [
+      "loud",
+      "worrier",
+      "brain",
+      "mayor",
+      "guest"
+     ],
+     "setup": [
+      {
+       "set": "town_square",
+       "mood": "silly",
+       "lines": [
+        "mayor|excited: Our town will compete for the {prize}! Against {rival}!",
+        "loud|excited: We're gonna win it!",
+        "brain|deadpan: We can't even win a raffle.",
+        "worrier|scared: What if we lose?"
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "playground",
+       "mood": "silly",
+       "lines": [
+        "loud|smug: I have a plan. We cheat.",
+        "worrier|shocked: We can't cheat!",
+        "brain|neutral: Technically we can. We just can't get caught.",
+        "@sfx whoosh"
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "town_square",
+       "mood": "tense",
+       "lines": [
+        "guest|angry: You're all disqualified! This is outrageous!",
+        "@sfx boom",
+        "loud|scared: It was {brain}'s idea!",
+        "brain|deadpan: It was not my idea. It was exactly your idea."
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "town_square",
+       "mood": "triumph",
+       "lines": [
+        "guest|neutral: Fine. Nobody wins. Everyone gets a participation sticker.",
+        "loud|happy: Best prize ever!",
+        "@sfx ding",
+        "worrier|proud: We learned something today. Mostly stickers."
+       ]
+      }
+     ],
+     "twists": [],
+     "song": null
+    }
+   ],
+   "plots_b": [
+    {
+     "id": "dad_hobby",
+     "title": "Dad's New Hobby",
+     "slots": {
+      "hobby": [
+       "competitive birdwatching",
+       "extreme gardening",
+       "a podcast about lawn care",
+       "medieval cooking"
+      ]
+     },
+     "roles": [
+      "dad",
+      "loud"
+     ],
+     "setup": [
+      {
+       "set": "living_room",
+       "mood": "silly",
+       "lines": [
+        "dad|excited: Son, I've started {hobby}!",
+        "loud|worried: Oh no."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "living_room",
+       "mood": "silly",
+       "lines": [
+        "dad|proud: I've spent my entire savings on {hobby}!",
+        "loud|angry: Mom is going to kill you!",
+        "@sfx boing"
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "living_room",
+       "mood": "tense",
+       "lines": [
+        "dad|scared: She found the receipts!",
+        "loud|scared: Now you're in trouble!"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "living_room",
+       "mood": "triumph",
+       "lines": [
+        "dad|sad: I've decided to retire from {hobby}.",
+        "loud|neutral: What's next?",
+        "dad|excited: Cheese!"
+       ]
+      }
+     ],
+     "twists": [],
+     "song": null
+    },
+    {
+     "id": "quiet_secret",
+     "title": "The Mumble",
+     "slots": {
+      "secret": [
+       "a treasure map",
+       "a secret passage",
+       "a long lost uncle",
+       "a very rare spoon"
+      ]
+     },
+     "roles": [
+      "quiet",
+      "worrier"
+     ],
+     "setup": [
+      {
+       "set": "school_hall",
+       "mood": "silly",
+       "lines": [
+        "quiet|neutral: Mmm mm mmm {secret}.",
+        "worrier|confused: Wait, what did you say?"
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "playground",
+       "mood": "silly",
+       "lines": [
+        "quiet|neutral: Mm mmm mmmmm.",
+        "worrier|shocked: You've been hiding {secret} this whole time?!"
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "classroom",
+       "mood": "tense",
+       "lines": [
+        "quiet|neutral: Mmmm!",
+        "worrier|scared: He says we have to hurry!"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "school_hall",
+       "mood": "triumph",
+       "lines": [
+        "worrier|proud: We found {secret}! It was in his pocket.",
+        "quiet|happy: Mmm mm mm."
+       ]
+      }
+     ],
+     "twists": [],
+     "song": null
+    }
+   ],
+   "theme_song": [
+    "snow in the morning and trouble by noon",
+    "somebody panics and we're all in tune",
+    "a town full of grown ups who should know better",
+    "four little kids in a paper weather"
+   ]
+  },
+  "tiny_friends": {
+   "name": "Tiny Friends",
+   "tagline": "Five small friends and one big idea each day.",
+   "description": "A gentle preschool musical: counting, colors, sharing and feelings, with songs and moments to answer back.",
+   "art": "soft",
+   "palette": {
+    "sky": [
+     "#8fd8ff",
+     "#e8f8ff"
+    ],
+    "ground": "#9fe08a",
+    "ink": "#4a3a5a",
+    "accent": "#ffb347",
+    "title_bg": "#ffe08a",
+    "title_fg": "#ff6b8a",
+    "subtitle": "#ffffff"
+   },
+   "music": {
+    "feeling": "innocence",
+    "theme": "animal_crossing_breeze",
+    "region": "global",
+    "title_feeling": "overworld_whimsy",
+    "bpm": 108,
+    "sung_theme": true,
+    "gain": 0.45
+   },
+   "title_patterns": [
+    "{tw1} {tw2}",
+    "{tw1} {tw2}"
+   ],
+   "title_words": {
+    "tw1": [
+     "Tiny",
+     "Little",
+     "Sunny",
+     "Happy",
+     "Cozy",
+     "Bubbly"
+    ],
+    "tw2": [
+     "Friends",
+     "Meadow",
+     "Pals",
+     "Pond",
+     "Hollow",
+     "Garden"
+    ]
+   },
+   "episode_titles": [
+    "A Sunny Day In The Meadow"
+   ],
+   "roles": [
+    {
+     "role": "leader",
+     "label": "Kind leader",
+     "names": [
+      "Bibi",
+      "Bear Bear",
+      "Honey",
+      "Momo"
+     ],
+     "species": [
+      "bear",
+      "bunny"
+     ],
+     "voice": {
+      "base_hz": 235,
+      "formant_scale": 1.28,
+      "rate": 0.85,
+      "intonation": 4.5,
+      "nasal": 0.05,
+      "breath": 0.1,
+      "robot": false,
+      "jitter": 0.006,
+      "brightness": 0.4
+     },
+     "look": {
+      "skin": [
+       "#e2b783",
+       "#f2d6c0",
+       "#d9c6a0"
+      ],
+      "hair": [
+       "#8a5a3a"
+      ],
+      "hair_style": "none",
+      "outfit": [
+       "#ff7a8a",
+       "#6bbef2"
+      ],
+      "outfit_style": "dress",
+      "accessory": [
+       "bow",
+       "scarf"
+      ],
+      "ears": "round",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "round",
+     "catchphrases": [
+      "Let's think about it together."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "bouncy",
+     "label": "Bouncy friend",
+     "names": [
+      "Pom",
+      "Tuffy",
+      "Zippy",
+      "Hop"
+     ],
+     "species": [
+      "bunny",
+      "fox"
+     ],
+     "voice": {
+      "base_hz": 285,
+      "formant_scale": 1.35,
+      "rate": 1.05,
+      "intonation": 6.5,
+      "nasal": 0.1,
+      "breath": 0.06,
+      "robot": false,
+      "jitter": 0.008,
+      "brightness": 0.6
+     },
+     "look": {
+      "skin": [
+       "#f5f5f5",
+       "#ffd9a8",
+       "#f3a56f"
+      ],
+      "hair": [
+       "#ffffff"
+      ],
+      "hair_style": "none",
+      "outfit": [
+       "#ffd94a",
+       "#7fd3a0"
+      ],
+      "outfit_style": "overalls",
+      "accessory": [
+       "none"
+      ],
+      "ears": "long",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "small",
+     "catchphrases": [
+      "Boing boing boing!"
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "silly",
+     "label": "Silly friend",
+     "names": [
+      "Quackers",
+      "Dudu",
+      "Waddle",
+      "Fizz"
+     ],
+     "species": [
+      "duck",
+      "frog"
+     ],
+     "voice": {
+      "base_hz": 260,
+      "formant_scale": 1.3,
+      "rate": 1.0,
+      "intonation": 7.5,
+      "nasal": 0.5,
+      "breath": 0.08,
+      "robot": false,
+      "jitter": 0.012,
+      "brightness": 0.65
+     },
+     "look": {
+      "skin": [
+       "#ffe14a",
+       "#8ee06b"
+      ],
+      "hair": [
+       "#ffffff"
+      ],
+      "hair_style": "none",
+      "outfit": [
+       "#6bbef2"
+      ],
+      "outfit_style": "vest",
+      "accessory": [
+       "hat_tiny",
+       "none"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "round",
+     "catchphrases": [
+      "Hee hee hee!"
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "shy",
+     "label": "Shy friend",
+     "names": [
+      "Nini",
+      "Mimi",
+      "Pip",
+      "Lulu"
+     ],
+     "species": [
+      "mouse",
+      "frog"
+     ],
+     "voice": {
+      "base_hz": 300,
+      "formant_scale": 1.4,
+      "rate": 0.88,
+      "intonation": 3.5,
+      "nasal": 0.1,
+      "breath": 0.18,
+      "robot": false,
+      "jitter": 0.014,
+      "brightness": 0.35
+     },
+     "look": {
+      "skin": [
+       "#d9d0e8",
+       "#bfe8c9"
+      ],
+      "hair": [
+       "#ffffff"
+      ],
+      "hair_style": "none",
+      "outfit": [
+       "#c9a0f2"
+      ],
+      "outfit_style": "dress",
+      "accessory": [
+       "flower"
+      ],
+      "ears": "round",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "small",
+     "catchphrases": [
+      "Um... maybe?"
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "wise",
+     "label": "Gentle wise friend",
+     "names": [
+      "Hoot",
+      "Granny Tuck",
+      "Oakley",
+      "Maple"
+     ],
+     "species": [
+      "owl",
+      "turtle"
+     ],
+     "voice": {
+      "base_hz": 180,
+      "formant_scale": 1.12,
+      "rate": 0.78,
+      "intonation": 3.2,
+      "nasal": 0.1,
+      "breath": 0.18,
+      "robot": false,
+      "jitter": 0.012,
+      "brightness": 0.3
+     },
+     "look": {
+      "skin": [
+       "#b89a78",
+       "#7fb38a"
+      ],
+      "hair": [
+       "#ffffff"
+      ],
+      "hair_style": "none",
+      "outfit": [
+       "#c98a4a"
+      ],
+      "outfit_style": "shawl",
+      "accessory": [
+       "glasses"
+      ],
+      "ears": "round",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "wide",
+     "catchphrases": [
+      "Slowly, slowly. We have all day."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "narrator",
+     "label": "Narrator",
+     "names": [
+      "Narrator"
+     ],
+     "species": [
+      "voice"
+     ],
+     "voice": {
+      "base_hz": 205,
+      "formant_scale": 1.18,
+      "rate": 0.82,
+      "intonation": 4.0,
+      "nasal": 0.05,
+      "breath": 0.12,
+      "robot": false,
+      "jitter": 0.006,
+      "brightness": 0.4
+     },
+     "look": {
+      "skin": [
+       "#ffffff"
+      ],
+      "hair": [
+       "#ffffff"
+      ],
+      "hair_style": "none",
+      "outfit": [
+       "#ffffff"
+      ],
+      "outfit_style": "none",
+      "accessory": [
+       "none"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "none",
+     "catchphrases": [],
+     "traits": [],
+     "guest": false
+    }
+   ],
+   "slots": {
+    "toy": [
+     "red ball",
+     "kite",
+     "teddy",
+     "drum",
+     "paint set",
+     "bucket"
+    ],
+    "item": [
+     {
+      "name": "Apples",
+      "one": "apple",
+      "song": "apples in a basket"
+     },
+     {
+      "name": "Ducklings",
+      "one": "duckling",
+      "song": "ducklings on the pond"
+     },
+     {
+      "name": "Stars",
+      "one": "star",
+      "song": "stars up above"
+     },
+     {
+      "name": "Bubbles",
+      "one": "bubble",
+      "song": "bubbles in the air"
+     }
+    ]
+   },
+   "sets": [
+    "meadow",
+    "pond",
+    "treehouse",
+    "bakery",
+    "forest",
+    "playground"
+   ],
+   "cold_opens": [
+    {
+     "set": "meadow",
+     "mood": "calm",
+     "lines": [
+      "narrator|happy: Good morning, little friends! It's a sunny day in the meadow.",
+      "@sfx ding",
+      "leader|happy: Good morning! Can you wave hello?",
+      "@pause 1.2",
+      "leader|excited: Hello! Hello! I see you!"
+     ]
+    },
+    {
+     "set": "meadow",
+     "mood": "calm",
+     "lines": [
+      "bouncy|excited: Boing! Boing! Look how high I can jump!",
+      "@sfx boing",
+      "silly|happy: Hee hee! My turn! Watch me!",
+      "@sfx splash",
+      "silly|excited: Whoops! Splash!"
+     ]
+    },
+    {
+     "set": "treehouse",
+     "mood": "calm",
+     "lines": [
+      "narrator|calm: In the treehouse, everyone is waking up.",
+      "shy|sleepy: Good morning...",
+      "wise|happy: Good morning, sleepy one. Shall we start the day?",
+      "shy|happy: Yes please."
+     ]
+    }
+   ],
+   "banter": [
+    {
+     "set": "meadow",
+     "mood": "calm",
+     "lines": [
+      "leader|happy: Look at this beautiful flower! What color is it?",
+      "@pause 1.2",
+      "bouncy|excited: Yellow! It's yellow!"
+     ]
+    },
+    {
+     "set": "pond",
+     "mood": "calm",
+     "lines": [
+      "silly|happy: Ribbit! Ribbit! Can you ribbit too?",
+      "@pause 1.2",
+      "silly|excited: Great ribbiting!"
+     ]
+    },
+    {
+     "set": "forest",
+     "mood": "calm",
+     "lines": [
+      "wise|happy: The forest is full of sounds. Close your eyes and listen.",
+      "@pause 1.5",
+      "wise|calm: Can you hear the little birds?"
+     ]
+    }
+   ],
+   "gags": [
+    {
+     "name": "boing",
+     "setup": {
+      "set": "meadow",
+      "mood": "calm",
+      "lines": [
+       "bouncy|excited: Watch me jump over the log!",
+       "@sfx boing"
+      ]
+     },
+     "callbacks": [
+      {
+       "set": "pond",
+       "mood": "calm",
+       "lines": [
+        "bouncy|excited: Jump! Jump! Jump!",
+        "@sfx boing",
+        "bouncy|worried: Oops, too high!"
+       ]
+      },
+      {
+       "set": "forest",
+       "mood": "calm",
+       "lines": [
+        "@sfx boing",
+        "bouncy|excited: Hello from the treetop!"
+       ]
+      }
+     ],
+     "payoff": {
+      "set": "meadow",
+      "mood": "calm",
+      "lines": [
+       "@sfx boing",
+       "bouncy|proud: I jumped over the moon!",
+       "wise|happy: Well done, little one."
+      ]
+     }
+    },
+    {
+     "name": "the sleepy owl",
+     "setup": {
+      "set": "treehouse",
+      "mood": "calm",
+      "lines": [
+       "wise|sleepy: Just a tiny nap. Wake me when the bell rings."
+      ]
+     },
+     "callbacks": [
+      {
+       "set": "meadow",
+       "mood": "calm",
+       "lines": [
+        "@sfx ding",
+        "wise|sleepy: Is that the bell?",
+        "silly|happy: Nope! Just my hiccup!"
+       ]
+      },
+      {
+       "set": "pond",
+       "mood": "calm",
+       "lines": [
+        "wise|sleepy: ...Zzz.",
+        "leader|happy: Shhh. We'll let Hoot sleep."
+       ]
+      }
+     ],
+     "payoff": {
+      "set": "treehouse",
+      "mood": "calm",
+      "lines": [
+       "@sfx ding",
+       "wise|excited: The bell! I'm awake! Did I miss anything?",
+       "leader|happy: Just everything."
+      ]
+     }
+    }
+   ],
+   "tags": [
+    {
+     "set": "meadow",
+     "mood": "calm",
+     "lines": [
+      "narrator|happy: What a lovely day we had.",
+      "leader|happy: We learned something new, together.",
+      "bouncy|excited: And we had fun!",
+      "silly|happy: Bye bye, friends! See you next time!",
+      "@pause 1.2",
+      "narrator|calm: Can you wave goodbye?"
+     ]
+    },
+    {
+     "set": "treehouse",
+     "mood": "calm",
+     "lines": [
+      "narrator|calm: The sun is going down, and the little friends are sleepy.",
+      "shy|sleepy: Goodnight, everyone.",
+      "leader|happy: Goodnight, little ones. Sleep tight.",
+      "@sfx ding"
+     ]
+    }
+   ],
+   "plots_a": [
+    {
+     "id": "counting_picnic",
+     "title": "Counting {item.name}",
+     "slots": {},
+     "roles": [
+      "leader",
+      "bouncy",
+      "silly",
+      "narrator"
+     ],
+     "setup": [
+      {
+       "set": "meadow",
+       "mood": "calm",
+       "lines": [
+        "leader|happy: Today we're having a picnic. We need five {item.name}.",
+        "bouncy|excited: I'll find them! Can you help me count?",
+        "@pause 1.0",
+        "bouncy|happy: One. Two. Three.",
+        "@sfx ding",
+        "bouncy|worried: Oh. I only found three!"
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "forest",
+       "mood": "calm",
+       "lines": [
+        "silly|happy: I'll help! I found one more!",
+        "@sfx pop",
+        "silly|excited: One... two... three... four!",
+        "@pause 1.0",
+        "bouncy|worried: Just one more to go."
+       ]
+      }
+     ],
+     "song": {
+      "set": "forest",
+      "mood": "calm",
+      "lines": [
+       "~one two three four five",
+       "~{item.song} come alive",
+       "~count them one by one",
+       "~now our picnic has begun"
+      ]
+     },
+     "crisis": [
+      {
+       "set": "pond",
+       "mood": "silly",
+       "lines": [
+        "silly|scared: Oh no! A splash! One floated away!",
+        "@sfx splash",
+        "leader|calm: Don't worry. Let's count again, slowly.",
+        "@pause 1.2",
+        "leader|happy: One, two, three, four. And five!"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "meadow",
+       "mood": "triumph",
+       "lines": [
+        "leader|happy: Five {item.name}! We did it!",
+        "@sfx ding",
+        "bouncy|excited: Hooray! Let's eat!",
+        "narrator|happy: And that's how we count to five."
+       ]
+      }
+     ],
+     "twists": []
+    },
+    {
+     "id": "rainbow",
+     "title": "The Big Rainbow Day",
+     "slots": {
+      "color": [
+       {
+        "a": "red",
+        "b": "yellow",
+        "c": "blue"
+       },
+       {
+        "a": "orange",
+        "b": "green",
+        "c": "purple"
+       }
+      ]
+     },
+     "roles": [
+      "leader",
+      "bouncy",
+      "shy",
+      "silly",
+      "wise",
+      "narrator"
+     ],
+     "setup": [
+      {
+       "set": "meadow",
+       "mood": "calm",
+       "lines": [
+        "narrator|happy: After the rain, the friends see something strange in the sky.",
+        "wise|happy: A rainbow needs many colors. Who can find some?",
+        "bouncy|excited: I'll find {color.a}!",
+        "silly|excited: I'll find {color.b}!",
+        "shy|nervous: Um... I'll find {color.c}?"
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "forest",
+       "mood": "calm",
+       "lines": [
+        "shy|worried: I can't find {color.c} anywhere.",
+        "leader|happy: What color is the sky?",
+        "@pause 1.0",
+        "shy|happy: Blue. Oh, blue is {color.c}!"
+       ]
+      }
+     ],
+     "song": {
+      "set": "meadow",
+      "mood": "calm",
+      "lines": [
+       "~{color.a} and {color.b} and {color.c} too",
+       "~rainbow colors just for you",
+       "~paint the sky with every hue",
+       "~sing along and so can you"
+      ]
+     },
+     "crisis": [
+      {
+       "set": "pond",
+       "mood": "calm",
+       "lines": [
+        "bouncy|worried: The rainbow is fading!",
+        "wise|calm: Hold hands, little friends. Every color counts.",
+        "@sfx sparkle",
+        "@fx sparkle"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "meadow",
+       "mood": "triumph",
+       "lines": [
+        "@fx sparkle",
+        "leader|excited: Look! A rainbow!",
+        "narrator|happy: Every color is special. And so are you."
+       ]
+      }
+     ],
+     "twists": []
+    },
+    {
+     "id": "sharing",
+     "title": "We Share Our {toy}",
+     "slots": {},
+     "roles": [
+      "leader",
+      "bouncy",
+      "silly",
+      "shy"
+     ],
+     "setup": [
+      {
+       "set": "playground",
+       "mood": "calm",
+       "lines": [
+        "bouncy|excited: Look! A shiny {toy}! Mine!",
+        "silly|angry: No! Mine!",
+        "@sfx squeak",
+        "leader|worried: Oh dear."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "playground",
+       "mood": "silly",
+       "lines": [
+        "bouncy|sad: Now nobody can play.",
+        "silly|sad: This isn't fun anymore.",
+        "leader|happy: What if we take turns?"
+       ]
+      }
+     ],
+     "song": {
+      "set": "playground",
+      "mood": "calm",
+      "lines": [
+       "~one for me and one for you",
+       "~sharing is the thing to do",
+       "~take a turn and pass it on",
+       "~now we all can play along"
+      ]
+     },
+     "crisis": [
+      {
+       "set": "playground",
+       "mood": "calm",
+       "lines": [
+        "shy|nervous: Can I... have a turn too?",
+        "bouncy|happy: Of course! Here you go!"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "playground",
+       "mood": "triumph",
+       "lines": [
+        "silly|happy: Sharing is so much fun!",
+        "@sfx ding",
+        "leader|proud: Good friends share. And take turns."
+       ]
+      }
+     ],
+     "twists": []
+    },
+    {
+     "id": "feelings",
+     "title": "{shy} Is Nervous",
+     "slots": {
+      "event": [
+       "the big show",
+       "the first swim",
+       "the new game"
+      ]
+     },
+     "roles": [
+      "leader",
+      "shy",
+      "wise",
+      "bouncy"
+     ],
+     "setup": [
+      {
+       "set": "treehouse",
+       "mood": "calm",
+       "lines": [
+        "shy|worried: I don't want to do {event}.",
+        "leader|calm: What are you feeling?",
+        "shy|sad: My tummy feels fluttery.",
+        "wise|happy: That's a nervous feeling. Everybody has it."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "meadow",
+       "mood": "calm",
+       "lines": [
+        "wise|happy: Let's take a deep breath together. Breathe in.",
+        "@pause 1.5",
+        "wise|calm: And out.",
+        "@pause 1.5",
+        "shy|happy: That felt better."
+       ]
+      }
+     ],
+     "song": {
+      "set": "meadow",
+      "mood": "calm",
+      "lines": [
+       "~breathe in slow and breathe out too",
+       "~big and brave is what you do",
+       "~butterflies will fly away",
+       "~we are with you every day"
+      ]
+     },
+     "crisis": [
+      {
+       "set": "meadow",
+       "mood": "calm",
+       "lines": [
+        "bouncy|happy: I'll hold your hand!",
+        "leader|happy: And I'll hold the other one.",
+        "shy|nervous: Okay. Here I go."
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "meadow",
+       "mood": "triumph",
+       "lines": [
+        "shy|excited: I did it! I did {event}!",
+        "@sfx ding",
+        "leader|proud: We're so proud of you."
+       ]
+      }
+     ],
+     "twists": []
+    }
+   ],
+   "plots_b": [
+    {
+     "id": "lost_mitten",
+     "title": "The Missing Mitten",
+     "slots": {},
+     "roles": [
+      "silly",
+      "wise"
+     ],
+     "setup": [
+      {
+       "set": "forest",
+       "mood": "calm",
+       "lines": [
+        "silly|sad: I lost my mitten.",
+        "wise|happy: Let's look together."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "pond",
+       "mood": "calm",
+       "lines": [
+        "silly|happy: Is it in the pond? Splash!",
+        "@sfx splash"
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "forest",
+       "mood": "calm",
+       "lines": [
+        "wise|calm: Look closely. What's on your other hand?"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "meadow",
+       "mood": "triumph",
+       "lines": [
+        "silly|excited: It's on my hand! Hee hee hee!"
+       ]
+      }
+     ],
+     "twists": [],
+     "song": null
+    },
+    {
+     "id": "puddle",
+     "title": "Puddle Day",
+     "slots": {},
+     "roles": [
+      "bouncy",
+      "silly"
+     ],
+     "setup": [
+      {
+       "set": "forest",
+       "mood": "calm",
+       "lines": [
+        "bouncy|excited: A puddle! Let's jump!"
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "forest",
+       "mood": "calm",
+       "lines": [
+        "@sfx splash",
+        "silly|happy: Splish splash!"
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "forest",
+       "mood": "calm",
+       "lines": [
+        "bouncy|worried: Oh my, now we're all wet."
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "meadow",
+       "mood": "triumph",
+       "lines": [
+        "silly|happy: Wet is just extra fun!",
+        "@sfx boing"
+       ]
+      }
+     ],
+     "twists": [],
+     "song": null
+    }
+   ],
+   "theme_song": [
+    "good morning little friends",
+    "come and play with me",
+    "one two three together",
+    "friends are here today"
+   ]
+  },
+  "family_sitcom": {
+   "name": "Hearthside",
+   "tagline": "A suburban household, one plan too many.",
+   "description": "A warm family sitcom: a doomed scheme, a school crisis, a feud with the neighbor and a hug by the end.",
+   "art": "bold",
+   "palette": {
+    "sky": [
+     "#79c7ff",
+     "#d8f0ff"
+    ],
+    "ground": "#7ed06a",
+    "ink": "#1d1a26",
+    "accent": "#ff5a4e",
+    "title_bg": "#ffcf3f",
+    "title_fg": "#c2331f",
+    "subtitle": "#ffffff"
+   },
+   "music": {
+    "feeling": "tenderness",
+    "theme": "retro_commercial_jingle",
+    "region": "america",
+    "title_feeling": "playful",
+    "bpm": 124,
+    "sung_theme": true,
+    "gain": 0.5
+   },
+   "title_patterns": [
+    "The {tw1}s",
+    "{tw1} {tw2}",
+    "{tw1} House"
+   ],
+   "title_words": {
+    "tw1": [
+     "Hartley",
+     "Pickens",
+     "Bumble",
+     "Okafor-Lane",
+     "Dunmore",
+     "Fiddle"
+    ],
+    "tw2": [
+     "Family",
+     "Street",
+     "Lane",
+     "Place",
+     "Court"
+    ]
+   },
+   "episode_titles": [
+    "Everybody In The Car",
+    "Dinner Is Served, Mostly"
+   ],
+   "roles": [
+    {
+     "role": "dad",
+     "label": "Well-meaning dad",
+     "names": [
+      "Hank",
+      "Gus",
+      "Wendell",
+      "Dewey",
+      "Marcus"
+     ],
+     "species": [
+      "human"
+     ],
+     "voice": {
+      "base_hz": 112,
+      "formant_scale": 0.92,
+      "rate": 1.0,
+      "intonation": 4.5,
+      "nasal": 0.2,
+      "breath": 0.06,
+      "robot": false,
+      "jitter": 0.012,
+      "brightness": 0.55
+     },
+     "look": {
+      "skin": [
+       "#f3c98a",
+       "#d49a62",
+       "#8a5a3a"
+      ],
+      "hair": [
+       "#4a2f1a",
+       "#2b2b2b"
+      ],
+      "hair_style": "short",
+      "outfit": [
+       "#3f7fa8",
+       "#c0402a"
+      ],
+      "outfit_style": "shirt",
+      "accessory": [
+       "tie",
+       "apron"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "wide",
+     "catchphrases": [
+      "It's not a mistake if you commit to it!",
+      "Hold my coffee."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "mom",
+     "label": "Practical mom",
+     "names": [
+      "Maura",
+      "Priya",
+      "Lorraine",
+      "Dana",
+      "Rosa"
+     ],
+     "species": [
+      "human"
+     ],
+     "voice": {
+      "base_hz": 188,
+      "formant_scale": 1.08,
+      "rate": 1.0,
+      "intonation": 3.2,
+      "nasal": 0.1,
+      "breath": 0.06,
+      "robot": false,
+      "jitter": 0.008,
+      "brightness": 0.45
+     },
+     "look": {
+      "skin": [
+       "#f3c98a",
+       "#c68e5b",
+       "#7a4a2a"
+      ],
+      "hair": [
+       "#7a3a2a",
+       "#2b2b2b",
+       "#e0c48a"
+      ],
+      "hair_style": "bun",
+      "outfit": [
+       "#c85a8a",
+       "#3a8f8f"
+      ],
+      "outfit_style": "blouse",
+      "accessory": [
+       "pearls"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "mid",
+     "catchphrases": [
+      "I'm not angry. I'm calculating.",
+      "Honey. No."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "teen",
+     "label": "Snarky teen",
+     "names": [
+      "Bree",
+      "Tyler",
+      "Skye",
+      "Jordan",
+      "Cleo"
+     ],
+     "species": [
+      "human"
+     ],
+     "voice": {
+      "base_hz": 220,
+      "formant_scale": 1.12,
+      "rate": 1.05,
+      "intonation": 2.0,
+      "nasal": 0.15,
+      "breath": 0.06,
+      "robot": false,
+      "jitter": 0.008,
+      "brightness": 0.5
+     },
+     "look": {
+      "skin": [
+       "#f3c98a",
+       "#c68e5b"
+      ],
+      "hair": [
+       "#2b2b2b",
+       "#8a2a8a"
+      ],
+      "hair_style": "side",
+      "outfit": [
+       "#6b3fa0",
+       "#2b2b2b"
+      ],
+      "outfit_style": "hoodie",
+      "accessory": [
+       "earbuds",
+       "none"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "mid",
+     "catchphrases": [
+      "Literally why."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "kid",
+     "label": "Earnest kid",
+     "names": [
+      "Ollie",
+      "Mina",
+      "Benny",
+      "Poppy",
+      "Rex"
+     ],
+     "species": [
+      "human"
+     ],
+     "voice": {
+      "base_hz": 285,
+      "formant_scale": 1.3,
+      "rate": 1.1,
+      "intonation": 5.5,
+      "nasal": 0.3,
+      "breath": 0.06,
+      "robot": false,
+      "jitter": 0.012,
+      "brightness": 0.55
+     },
+     "look": {
+      "skin": [
+       "#f3c98a",
+       "#a8714a"
+      ],
+      "hair": [
+       "#c24a2a",
+       "#4a2f1a"
+      ],
+      "hair_style": "tuft",
+      "outfit": [
+       "#ffd23f",
+       "#3ab07a"
+      ],
+      "outfit_style": "tee",
+      "accessory": [
+       "backpack",
+       "none"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "small",
+     "catchphrases": [
+      "Wait, can I say something?"
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "grandpa",
+     "label": "Grumpy grandparent",
+     "names": [
+      "Pops",
+      "Granny Fern",
+      "Gramps",
+      "Nonna Lu"
+     ],
+     "species": [
+      "human"
+     ],
+     "voice": {
+      "base_hz": 105,
+      "formant_scale": 0.9,
+      "rate": 0.9,
+      "intonation": 3.0,
+      "nasal": 0.4,
+      "breath": 0.2,
+      "robot": false,
+      "jitter": 0.02,
+      "brightness": 0.35
+     },
+     "look": {
+      "skin": [
+       "#e8c9a0"
+      ],
+      "hair": [
+       "#d9d9d9"
+      ],
+      "hair_style": "bald",
+      "outfit": [
+       "#6b7a4a"
+      ],
+      "outfit_style": "cardigan",
+      "accessory": [
+       "cane",
+       "glasses"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "mid",
+     "catchphrases": [
+      "Back in my day, we had one TV and it was a window."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "neighbor",
+     "label": "Rival neighbor",
+     "names": [
+      "Mr. Pettibone",
+      "Ms. Vandersloot",
+      "Chuck Brannigan",
+      "Mrs. Abernathy"
+     ],
+     "species": [
+      "human"
+     ],
+     "voice": {
+      "base_hz": 140,
+      "formant_scale": 1.0,
+      "rate": 1.1,
+      "intonation": 5.5,
+      "nasal": 0.35,
+      "breath": 0.08,
+      "robot": false,
+      "jitter": 0.012,
+      "brightness": 0.7
+     },
+     "look": {
+      "skin": [
+       "#f2d3ae"
+      ],
+      "hair": [
+       "#8a8a8a"
+      ],
+      "hair_style": "comb",
+      "outfit": [
+       "#aa5a2a"
+      ],
+      "outfit_style": "polo",
+      "accessory": [
+       "visor",
+       "sunglasses"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "wide",
+     "catchphrases": [
+      "Well, well, well."
+     ],
+     "traits": [],
+     "guest": true
+    }
+   ],
+   "slots": {
+    "thing": [
+     "Lawn Gnome",
+     "Trash Can",
+     "Hedge",
+     "Mailbox",
+     "Holiday Lights"
+    ],
+    "holiday": [
+     "Birthday",
+     "Fourth of July",
+     "Thanksgiving",
+     "Pie Day"
+    ],
+    "scheme": [
+     {
+      "name": "Lemonade Empire",
+      "what": "a lemonade stand that sells lemonade for twenty dollars",
+      "flaw": "nobody is that thirsty"
+     },
+     {
+      "name": "Treasure Hunt",
+      "what": "a metal detector business",
+      "flaw": "everyone's yard is full of old spoons"
+     },
+     {
+      "name": "Garage Concert",
+      "what": "a garage concert with a very loud band",
+      "flaw": "the band is two cats and a tuba"
+     },
+     {
+      "name": "Pool Party",
+      "what": "a pool party for the whole street",
+      "flaw": "we don't have a pool"
+     }
+    ]
+   },
+   "sets": [
+    "living_room",
+    "kitchen",
+    "backyard",
+    "street",
+    "school_hall",
+    "classroom",
+    "office",
+    "diner"
+   ],
+   "cold_opens": [
+    {
+     "set": "living_room",
+     "mood": "silly",
+     "lines": [
+      "@caption The Hartley living room. Everyone sits down for the couch gag.",
+      "@sfx boing",
+      "@fx stars",
+      "dad|shocked: The couch is on the ceiling!",
+      "mom|deadpan: It's a normal Tuesday."
+     ]
+    },
+    {
+     "set": "kitchen",
+     "mood": "silly",
+     "lines": [
+      "dad|happy: Good morning, family! Who wants pancakes?",
+      "kid|excited: Me!",
+      "dad|proud: Too bad! I made waffles and they're a mistake!",
+      "@sfx squeak"
+     ]
+    },
+    {
+     "set": "living_room",
+     "mood": "silly",
+     "lines": [
+      "@sfx door",
+      "teen|deadpan: Why is the front yard on fire?",
+      "dad|worried: It's a sign of a good barbecue.",
+      "mom|angry: We don't own a barbecue."
+     ]
+    }
+   ],
+   "banter": [
+    {
+     "set": "kitchen",
+     "mood": "silly",
+     "lines": [
+      "mom|tired: Who left the milk out?",
+      "dad|neutral: The milk left itself.",
+      "mom|deadpan: The milk has no legs."
+     ]
+    },
+    {
+     "set": "living_room",
+     "mood": "silly",
+     "lines": [
+      "teen|neutral: Can I borrow the car?",
+      "dad|neutral: Sure, if you can find it.",
+      "mom|worried: Why can't we find the car?"
+     ]
+    },
+    {
+     "set": "backyard",
+     "mood": "calm",
+     "lines": [
+      "kid|happy: Dad, why is the sky blue?",
+      "dad|neutral: Because the other colors are on vacation.",
+      "kid|proud: That's the best answer ever."
+     ]
+    },
+    {
+     "set": "kitchen",
+     "mood": "calm",
+     "lines": [
+      "grandpa|neutral: Back in my day, dinner was a rumor.",
+      "mom|tired: Dad, please."
+     ]
+    }
+   ],
+   "gags": [
+    {
+     "name": "the squirrel",
+     "setup": {
+      "set": "backyard",
+      "mood": "calm",
+      "lines": [
+       "dad|neutral: That squirrel is staring at me again."
+      ]
+     },
+     "callbacks": [
+      {
+       "set": "kitchen",
+       "mood": "silly",
+       "lines": [
+        "dad|worried: The squirrel is in the kitchen.",
+        "mom|neutral: Honey, that's the cat."
+       ]
+      },
+      {
+       "set": "street",
+       "mood": "tense",
+       "lines": [
+        "dad|scared: The squirrel has a hat!",
+        "teen|deadpan: Dad, that's the mailman."
+       ]
+      }
+     ],
+     "payoff": {
+      "set": "backyard",
+      "mood": "calm",
+      "lines": [
+       "dad|proud: The squirrel and I have made peace.",
+       "@sfx squeak",
+       "dad|scared: It just took my wallet."
+      ]
+     }
+    },
+    {
+     "name": "the remote",
+     "setup": {
+      "set": "living_room",
+      "mood": "calm",
+      "lines": [
+       "dad|neutral: Nobody touch the remote. It's perfectly placed."
+      ]
+     },
+     "callbacks": [
+      {
+       "set": "living_room",
+       "mood": "silly",
+       "lines": [
+        "kid|worried: Dad, I moved the remote.",
+        "dad|shocked: You what?!"
+       ]
+      },
+      {
+       "set": "kitchen",
+       "mood": "tense",
+       "lines": [
+        "dad|scared: Where's the remote?!",
+        "mom|deadpan: In your hand, honey."
+       ]
+      }
+     ],
+     "payoff": {
+      "set": "living_room",
+      "mood": "calm",
+      "lines": [
+       "mom|neutral: Found the remote.",
+       "dad|happy: Wonderful! Now what was I watching?"
+      ]
+     }
+    }
+   ],
+   "tags": [
+    {
+     "set": "living_room",
+     "mood": "calm",
+     "lines": [
+      "mom|happy: Well, that turned out okay.",
+      "dad|proud: I told you it would work out!",
+      "teen|deadpan: It worked out because of Mom.",
+      "dad|neutral: Which is also me, in spirit."
+     ]
+    },
+    {
+     "set": "kitchen",
+     "mood": "calm",
+     "lines": [
+      "kid|happy: I learned something today.",
+      "dad|proud: What did you learn?",
+      "kid|neutral: Never trust Dad's plans.",
+      "dad|neutral: That's fair."
+     ]
+    },
+    {
+     "set": "living_room",
+     "mood": "calm",
+     "lines": [
+      "grandpa|neutral: In my day, we didn't have schemes.",
+      "mom|neutral: What did you have?",
+      "grandpa|happy: Better schemes."
+     ]
+    }
+   ],
+   "plots_a": [
+    {
+     "id": "dad_scheme",
+     "title": "Dad's Big {scheme.name}",
+     "slots": {
+      "profit": [
+       "fifty dollars",
+       "ten million dollars",
+       "one used boat",
+       "a sandwich"
+      ]
+     },
+     "roles": [
+      "dad",
+      "mom",
+      "teen",
+      "kid"
+     ],
+     "setup": [
+      {
+       "set": "kitchen",
+       "mood": "silly",
+       "lines": [
+        "dad|excited: Family meeting! I've got a plan: {scheme.what}.",
+        "mom|worried: Why do I feel dread?",
+        "dad|proud: It'll make us {profit}!",
+        "teen|deadpan: The dread was correct."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "backyard",
+       "mood": "silly",
+       "lines": [
+        "dad|excited: Step right up! Welcome to the {scheme.name}!",
+        "kid|happy: Dad, nobody's here.",
+        "dad|neutral: They're coming. I put up a sign.",
+        "@sfx honk",
+        "teen|confused: The sign says 'Free Money.'"
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "street",
+       "mood": "tense",
+       "lines": [
+        "@fx shake",
+        "mom|shocked: Honey, {scheme.flaw}!",
+        "dad|scared: I know! That's the problem!",
+        "@sfx boom",
+        "kid|scared: Everyone's coming! And they're angry!"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "living_room",
+       "mood": "triumph",
+       "lines": [
+        "mom|proud: We fixed it. And for the record, I did.",
+        "dad|sad: I'm sorry. I should've listened.",
+        "kid|happy: It's okay, Dad. You tried.",
+        "dad|proud: Next time, we try something safe. Like skydiving."
+       ]
+      }
+     ],
+     "twists": [
+      {
+       "set": "backyard",
+       "mood": "silly",
+       "lines": [
+        "grandpa|happy: In my day, we sold sand to a beach.",
+        "dad|excited: That's brilliant!",
+        "mom|tired: Stop. Both of you."
+       ]
+      }
+     ],
+     "song": null
+    },
+    {
+     "id": "school_play",
+     "title": "Opening Night",
+     "slots": {
+      "play": [
+       "The Tale of Sir Cheese",
+       "Oklahoma, But With Frogs",
+       "A Very Tall Tree",
+       "The Moon and Everything"
+      ]
+     },
+     "roles": [
+      "kid",
+      "dad",
+      "mom",
+      "teen"
+     ],
+     "setup": [
+      {
+       "set": "classroom",
+       "mood": "silly",
+       "lines": [
+        "kid|excited: I got the lead in {play}!",
+        "dad|proud: That's my boy! I mean, my kid!",
+        "mom|happy: We'll all be there.",
+        "teen|neutral: Do I have to?",
+        "mom|neutral: Yes."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "kitchen",
+       "mood": "silly",
+       "lines": [
+        "dad|excited: I've made you a costume!",
+        "kid|worried: Dad, that's a cardboard box.",
+        "dad|proud: It's a very good cardboard box.",
+        "@sfx honk"
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "school_hall",
+       "mood": "tense",
+       "lines": [
+        "@sfx boom",
+        "kid|scared: The set fell down! Everyone's staring!",
+        "mom|worried: What do we do?",
+        "dad|scared: I'll... do my best impression of a tree!"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "school_hall",
+       "mood": "triumph",
+       "lines": [
+        "dad|proud: I improvised!",
+        "@sfx ding",
+        "kid|happy: Dad was the best tree ever.",
+        "mom|deadpan: He was the only tree."
+       ]
+      }
+     ],
+     "twists": [],
+     "song": null
+    },
+    {
+     "id": "neighbor_feud",
+     "title": "The {thing} War",
+     "slots": {},
+     "roles": [
+      "dad",
+      "neighbor",
+      "mom",
+      "kid"
+     ],
+     "setup": [
+      {
+       "set": "street",
+       "mood": "silly",
+       "lines": [
+        "neighbor|smug: Well, well, well. Nice {thing}, {dad}.",
+        "dad|angry: Mine is nicer than yours.",
+        "neighbor|smug: Is that a challenge?",
+        "mom|tired: Here we go."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "backyard",
+       "mood": "silly",
+       "lines": [
+        "dad|excited: I've upgraded my {thing}! With lasers!",
+        "neighbor|angry: Oh, it's on!",
+        "@sfx zap",
+        "kid|worried: Dad, you shouldn't have lasers."
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "street",
+       "mood": "tense",
+       "lines": [
+        "@fx shake",
+        "@sfx boom",
+        "mom|scared: Both {thing}s are on fire!",
+        "dad|scared: It's a shared tragedy!",
+        "neighbor|scared: We should stop!"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "backyard",
+       "mood": "triumph",
+       "lines": [
+        "neighbor|neutral: Truce?",
+        "dad|neutral: Truce.",
+        "@sfx ding",
+        "mom|deadpan: For about a week."
+       ]
+      }
+     ],
+     "twists": [],
+     "song": null
+    }
+   ],
+   "plots_b": [
+    {
+     "id": "teen_curfew",
+     "title": "Curfew",
+     "slots": {},
+     "roles": [
+      "teen",
+      "mom"
+     ],
+     "setup": [
+      {
+       "set": "living_room",
+       "mood": "silly",
+       "lines": [
+        "teen|neutral: I'm going out. Back by midnight.",
+        "mom|neutral: Back by nine.",
+        "teen|neutral: Ten.",
+        "mom|neutral: Nine fifteen."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "kitchen",
+       "mood": "silly",
+       "lines": [
+        "teen|worried: It's nine fourteen and I'm still at the door.",
+        "mom|smug: A good deal for both of us."
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "living_room",
+       "mood": "tense",
+       "lines": [
+        "mom|worried: It's nine thirty.",
+        "teen|scared: I got lost in the neighbor's hedge!"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "living_room",
+       "mood": "triumph",
+       "lines": [
+        "mom|proud: Well, you're home. I'm calling it nine fifteen.",
+        "teen|deadpan: Fair."
+       ]
+      }
+     ],
+     "twists": [],
+     "song": null
+    },
+    {
+     "id": "grandpa_story",
+     "title": "Back In My Day",
+     "slots": {},
+     "roles": [
+      "grandpa",
+      "kid"
+     ],
+     "setup": [
+      {
+       "set": "living_room",
+       "mood": "silly",
+       "lines": [
+        "grandpa|neutral: Back in my day, we walked uphill both ways.",
+        "kid|confused: How's that possible?",
+        "grandpa|neutral: It was a very tall hill."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "kitchen",
+       "mood": "silly",
+       "lines": [
+        "kid|excited: Tell me another story!",
+        "grandpa|happy: Once I fought a bear with a spoon."
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "living_room",
+       "mood": "tense",
+       "lines": [
+        "kid|worried: Grandpa, the bear is in the yard.",
+        "grandpa|shocked: Get the spoon!"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "backyard",
+       "mood": "triumph",
+       "lines": [
+        "grandpa|proud: He's friendly. Nice bear.",
+        "kid|happy: Best story ever."
+       ]
+      }
+     ],
+     "twists": [],
+     "song": null
+    }
+   ],
+   "theme_song": [
+    "ring the bell and open up the door",
+    "there is always one more problem to explore",
+    "a house full of trouble and a table full of love",
+    "something burning and somebody to hug"
+   ]
+  },
+  "hero_academy": {
+   "name": "Hero Academy",
+   "tagline": "Four trainees, one very bad villain, no real training.",
+   "description": "A Saturday-morning action comedy: a villain of the week, a team that argues, a power-up and a lesson about teamwork.",
+   "art": "heroic",
+   "palette": {
+    "sky": [
+     "#ff9a3c",
+     "#ffd86b"
+    ],
+    "ground": "#4a4a6b",
+    "ink": "#14142b",
+    "accent": "#35d0ff",
+    "title_bg": "#14142b",
+    "title_fg": "#ffd23f",
+    "subtitle": "#ffffff"
+   },
+   "music": {
+    "feeling": "vanguard_march",
+    "theme": "mega_man_nes",
+    "region": "global",
+    "title_feeling": "heroic",
+    "bpm": 148,
+    "sung_theme": true,
+    "gain": 0.55
+   },
+   "title_patterns": [
+    "{tw1} {tw2}",
+    "{tw1} {tw2}",
+    "Team {tw1}"
+   ],
+   "title_words": {
+    "tw1": [
+     "Nova",
+     "Thunder",
+     "Ember",
+     "Comet",
+     "Vanguard",
+     "Rocket",
+     "Bolt"
+    ],
+    "tw2": [
+     "Academy",
+     "Squad",
+     "Force",
+     "Rangers",
+     "Cadets",
+     "Corps"
+    ]
+   },
+   "episode_titles": [
+    "Training Day",
+    "Capes Are Not Optional"
+   ],
+   "roles": [
+    {
+     "role": "hero",
+     "label": "Earnest hero",
+     "names": [
+      "Blaze",
+      "Nova",
+      "Ember",
+      "Comet",
+      "Rocket"
+     ],
+     "species": [
+      "human"
+     ],
+     "voice": {
+      "base_hz": 165,
+      "formant_scale": 1.0,
+      "rate": 1.1,
+      "intonation": 5.5,
+      "nasal": 0.1,
+      "breath": 0.05,
+      "robot": false,
+      "jitter": 0.008,
+      "brightness": 0.7
+     },
+     "look": {
+      "skin": [
+       "#f2c49a",
+       "#c68e5b",
+       "#8d5a3b"
+      ],
+      "hair": [
+       "#e0562b",
+       "#2b2b2b",
+       "#ffd23f"
+      ],
+      "hair_style": "spiky",
+      "outfit": [
+       "#e03c3c",
+       "#2b6bd0"
+      ],
+      "outfit_style": "suit",
+      "accessory": [
+       "mask",
+       "cape"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "mid",
+     "catchphrases": [
+      "Teamwork makes the dream work!",
+      "Heroes don't quit!"
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "sidekick",
+     "label": "Nervous sidekick",
+     "names": [
+      "Pixel",
+      "Bolt",
+      "Dash",
+      "Fumble",
+      "Sparks"
+     ],
+     "species": [
+      "human"
+     ],
+     "voice": {
+      "base_hz": 245,
+      "formant_scale": 1.2,
+      "rate": 1.1,
+      "intonation": 5.5,
+      "nasal": 0.15,
+      "breath": 0.08,
+      "robot": false,
+      "jitter": 0.012,
+      "brightness": 0.5
+     },
+     "look": {
+      "skin": [
+       "#f6d6b6",
+       "#b57f55"
+      ],
+      "hair": [
+       "#4a2a1a",
+       "#2a5aaa"
+      ],
+      "hair_style": "bowl",
+      "outfit": [
+       "#5adf8a",
+       "#f0b83a"
+      ],
+      "outfit_style": "suit",
+      "accessory": [
+       "goggles",
+       "cape"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "small",
+     "catchphrases": [
+      "I have a bad feeling about this!"
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "brain",
+     "label": "Gadget genius",
+     "names": [
+      "Gizmo",
+      "Cog",
+      "Nexus",
+      "Flux",
+      "Volt"
+     ],
+     "species": [
+      "human"
+     ],
+     "voice": {
+      "base_hz": 205,
+      "formant_scale": 1.1,
+      "rate": 1.18,
+      "intonation": 3.5,
+      "nasal": 0.3,
+      "breath": 0.05,
+      "robot": false,
+      "jitter": 0.007,
+      "brightness": 0.65
+     },
+     "look": {
+      "skin": [
+       "#e8c9a0",
+       "#a8714a"
+      ],
+      "hair": [
+       "#1a1a1a",
+       "#8a2a8a"
+      ],
+      "hair_style": "bob",
+      "outfit": [
+       "#8a4bd0",
+       "#2bb0a0"
+      ],
+      "outfit_style": "suit",
+      "accessory": [
+       "glasses",
+       "visor"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "mid",
+     "catchphrases": [
+      "Technically, that's impossible."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "captain",
+     "label": "Gruff mentor",
+     "names": [
+      "Captain Granite",
+      "Coach Steel",
+      "Major Vigor"
+     ],
+     "species": [
+      "human"
+     ],
+     "voice": {
+      "base_hz": 100,
+      "formant_scale": 0.88,
+      "rate": 0.92,
+      "intonation": 3.0,
+      "nasal": 0.15,
+      "breath": 0.08,
+      "robot": false,
+      "jitter": 0.01,
+      "brightness": 0.55
+     },
+     "look": {
+      "skin": [
+       "#e8c9a0",
+       "#8a5a3a"
+      ],
+      "hair": [
+       "#cfcfcf",
+       "#4a4a4a"
+      ],
+      "hair_style": "crew",
+      "outfit": [
+       "#5a6a7a"
+      ],
+      "outfit_style": "uniform",
+      "accessory": [
+       "eyepatch",
+       "cap"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "square",
+      "extra": []
+     },
+     "body": "wide",
+     "catchphrases": [
+      "Again. Do it again."
+     ],
+     "traits": [],
+     "guest": false
+    },
+    {
+     "role": "villain",
+     "label": "Dramatic villain",
+     "names": [
+      "Dr. Doomsby",
+      "Lady Malice",
+      "Baron von Boom",
+      "The Shadow Moth"
+     ],
+     "species": [
+      "human"
+     ],
+     "voice": {
+      "base_hz": 105,
+      "formant_scale": 0.84,
+      "rate": 1.08,
+      "intonation": 7.5,
+      "nasal": 0.45,
+      "breath": 0.1,
+      "robot": false,
+      "jitter": 0.016,
+      "brightness": 0.8
+     },
+     "look": {
+      "skin": [
+       "#d8d0e8",
+       "#9ac08a"
+      ],
+      "hair": [
+       "#1a0a2a"
+      ],
+      "hair_style": "slick",
+      "outfit": [
+       "#3a1a5a",
+       "#1a1a1a"
+      ],
+      "outfit_style": "cloak",
+      "accessory": [
+       "horns",
+       "monocle"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "oval",
+      "extra": []
+     },
+     "body": "lean",
+     "catchphrases": [
+      "Foolish heroes! Behold my masterpiece!"
+     ],
+     "traits": [],
+     "guest": true
+    },
+    {
+     "role": "rival",
+     "label": "Smug rival",
+     "names": [
+      "Ace",
+      "Valor",
+      "Prime",
+      "Jett"
+     ],
+     "species": [
+      "human"
+     ],
+     "voice": {
+      "base_hz": 180,
+      "formant_scale": 1.0,
+      "rate": 1.05,
+      "intonation": 4.0,
+      "nasal": 0.2,
+      "breath": 0.05,
+      "robot": false,
+      "jitter": 0.007,
+      "brightness": 0.7
+     },
+     "look": {
+      "skin": [
+       "#f3c98a"
+      ],
+      "hair": [
+       "#f0f0f0",
+       "#ffd23f"
+      ],
+      "hair_style": "slick",
+      "outfit": [
+       "#d0d0d0"
+      ],
+      "outfit_style": "suit",
+      "accessory": [
+       "mask"
+      ],
+      "ears": "none",
+      "eyes": 2,
+      "head": "round",
+      "extra": []
+     },
+     "body": "mid",
+     "catchphrases": [
+      "Try to keep up."
+     ],
+     "traits": [],
+     "guest": false
+    }
+   ],
+   "slots": {
+    "villain": [
+     {
+      "name": "Dr. Doomsby",
+      "scheme": "to replace every sunrise with a billboard",
+      "weak": "a bad sense of humor",
+      "gadget": "the Billboard Beam"
+     },
+     {
+      "name": "Baron Boom",
+      "scheme": "to turn the whole city into a bouncy castle",
+      "weak": "he's afraid of pins",
+      "gadget": "the Bouncinator"
+     },
+     {
+      "name": "Lady Malice",
+      "scheme": "to freeze the city's clocks at midnight",
+      "weak": "she hates being rushed",
+      "gadget": "the Chrono Clamp"
+     },
+     {
+      "name": "The Shadow Moth",
+      "scheme": "to turn off every light in town",
+      "weak": "he's attracted to lamps",
+      "gadget": "the Great Lamp"
+     }
+    ],
+    "mission": [
+     {
+      "name": "Rescue",
+      "prize": "a runaway kitten"
+     },
+     {
+      "name": "Cleanup",
+      "prize": "the city park"
+     },
+     {
+      "name": "Relay",
+      "prize": "the golden baton"
+     }
+    ]
+   },
+   "sets": [
+    "academy_hall",
+    "training_room",
+    "skyline",
+    "rooftop",
+    "villain_lair",
+    "street",
+    "town_square"
+   ],
+   "cold_opens": [
+    {
+     "set": "skyline",
+     "mood": "tense",
+     "lines": [
+      "@caption Meanwhile, high above the city.",
+      "villain|angry: Behold! {villain.gadget}! Soon, {villain.scheme}!",
+      "@sfx boom",
+      "@fx explosion",
+      "hero|excited: Not on our watch!",
+      "sidekick|scared: Whose watch? I left mine at home."
+     ]
+    },
+    {
+     "set": "training_room",
+     "mood": "silly",
+     "lines": [
+      "captain|angry: Again!",
+      "sidekick|scared: Captain, my arms are noodles!",
+      "captain|neutral: Then use your noodle arms!",
+      "@sfx whoosh",
+      "brain|deadpan: That's not how physics works."
+     ]
+    },
+    {
+     "set": "academy_hall",
+     "mood": "silly",
+     "lines": [
+      "rival|smug: Nice cape, trainee. Is it a tablecloth?",
+      "hero|angry: It's regulation!",
+      "@sfx boing",
+      "sidekick|worried: It's a little bit a tablecloth."
+     ]
+    }
+   ],
+   "banter": [
+    {
+     "set": "training_room",
+     "mood": "silly",
+     "lines": [
+      "hero|excited: I'll go first! Hyaaa!",
+      "@sfx boom",
+      "hero|sad: I broke the wall.",
+      "captain|angry: That's the third wall!"
+     ]
+    },
+    {
+     "set": "academy_hall",
+     "mood": "silly",
+     "lines": [
+      "brain|neutral: I've invented a new ray.",
+      "sidekick|worried: What does it do?",
+      "brain|proud: I'm not sure. But it's very shiny."
+     ]
+    },
+    {
+     "set": "rooftop",
+     "mood": "calm",
+     "lines": [
+      "hero|calm: Sometimes I wonder if we're really heroes.",
+      "sidekick|neutral: We have capes.",
+      "hero|happy: Good enough."
+     ]
+    }
+   ],
+   "gags": [
+    {
+     "name": "the cape",
+     "setup": {
+      "set": "academy_hall",
+      "mood": "calm",
+      "lines": [
+       "sidekick|worried: My cape keeps getting caught in doors."
+      ]
+     },
+     "callbacks": [
+      {
+       "set": "training_room",
+       "mood": "silly",
+       "lines": [
+        "@sfx squeak",
+        "sidekick|scared: It happened again.",
+        "captain|tired: Take it off."
+       ]
+      },
+      {
+       "set": "skyline",
+       "mood": "tense",
+       "lines": [
+        "sidekick|scared: My cape is caught on the villain's ship!",
+        "hero|shocked: Let go!"
+       ]
+      }
+     ],
+     "payoff": {
+      "set": "rooftop",
+      "mood": "triumph",
+      "lines": [
+       "@sfx whoosh",
+       "sidekick|happy: My cape saved the day!",
+       "brain|deadpan: It was an accident."
+      ]
+     }
+    },
+    {
+     "name": "the gadget",
+     "setup": {
+      "set": "academy_hall",
+      "mood": "calm",
+      "lines": [
+       "brain|proud: Behold, my newest invention. Don't touch the red button."
+      ]
+     },
+     "callbacks": [
+      {
+       "set": "training_room",
+       "mood": "silly",
+       "lines": [
+        "sidekick|scared: I touched the red button.",
+        "@sfx boom",
+        "brain|angry: I said don't!"
+       ]
+      },
+      {
+       "set": "street",
+       "mood": "tense",
+       "lines": [
+        "hero|excited: Use the red button!",
+        "brain|worried: Last resort!"
+       ]
+      }
+     ],
+     "payoff": {
+      "set": "skyline",
+      "mood": "triumph",
+      "lines": [
+       "@sfx zap",
+       "brain|proud: The red button worked!",
+       "@fx sparkle",
+       "sidekick|shocked: What did it do?",
+       "brain|neutral: I'm not sure yet."
+      ]
+     }
+    }
+   ],
+   "tags": [
+    {
+     "set": "academy_hall",
+     "mood": "calm",
+     "lines": [
+      "captain|neutral: Good work today, team.",
+      "hero|proud: We did it together.",
+      "captain|neutral: Don't let it go to your head.",
+      "sidekick|happy: Too late."
+     ]
+    },
+    {
+     "set": "rooftop",
+     "mood": "calm",
+     "lines": [
+      "hero|proud: Another day saved.",
+      "brain|deadpan: We broke four buildings.",
+      "hero|proud: Saved-ish."
+     ]
+    },
+    {
+     "set": "training_room",
+     "mood": "calm",
+     "lines": [
+      "rival|neutral: Not bad. For rookies.",
+      "hero|smug: High praise, coming from a tablecloth.",
+      "sidekick|happy: Hee hee."
+     ]
+    }
+   ],
+   "plots_a": [
+    {
+     "id": "villain_of_the_week",
+     "title": "{villain.name} Strikes!",
+     "slots": {
+      "obstacle": [
+       "a laser maze",
+       "a very long staircase",
+       "a moat full of jelly",
+       "a force field made of fog"
+      ]
+     },
+     "roles": [
+      "hero",
+      "sidekick",
+      "brain",
+      "captain",
+      "villain"
+     ],
+     "setup": [
+      {
+       "set": "academy_hall",
+       "mood": "tense",
+       "lines": [
+        "captain|angry: Trainees! {villain.name} is back!",
+        "hero|excited: What's the plan?",
+        "captain|neutral: He wants {villain.scheme}.",
+        "sidekick|scared: That's... a lot to want.",
+        "brain|neutral: I'll get the maps."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "street",
+       "mood": "tense",
+       "lines": [
+        "@fx shake",
+        "villain|angry: Ha ha ha! You'll never get past {obstacle}!",
+        "hero|angry: Watch me!",
+        "@sfx boom",
+        "sidekick|scared: We watched. It didn't go well."
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "villain_lair",
+       "mood": "tense",
+       "lines": [
+        "villain|smug: My plan is perfect! {villain.gadget} is unstoppable!",
+        "brain|neutral: Hero, his weakness: {villain.weak}!",
+        "hero|excited: That's it!",
+        "@sfx zap"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "rooftop",
+       "mood": "triumph",
+       "lines": [
+        "@fx explosion",
+        "@sfx boom",
+        "hero|proud: We did it! Together!",
+        "villain|sad: Curse you, heroes and your teamwork!",
+        "captain|proud: Good work, trainees."
+       ]
+      }
+     ],
+     "twists": [
+      {
+       "set": "street",
+       "mood": "silly",
+       "lines": [
+        "villain|smug: I've added another trap!",
+        "brain|deadpan: It's a banana peel.",
+        "@sfx boing"
+       ]
+      }
+     ],
+     "song": null
+    },
+    {
+     "id": "rival_trial",
+     "title": "The Great {mission.name}",
+     "slots": {},
+     "roles": [
+      "hero",
+      "sidekick",
+      "rival",
+      "captain",
+      "brain"
+     ],
+     "setup": [
+      {
+       "set": "training_room",
+       "mood": "silly",
+       "lines": [
+        "captain|neutral: Today's trial: the {mission.name}. The winner gets {mission.prize}.",
+        "rival|smug: I'll win easily.",
+        "hero|angry: Not if we win first!"
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "street",
+       "mood": "tense",
+       "lines": [
+        "rival|smug: Too slow, trainee!",
+        "hero|angry: I'm trying!",
+        "brain|neutral: Don't race. Think.",
+        "@sfx whoosh"
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "rooftop",
+       "mood": "tense",
+       "lines": [
+        "@fx shake",
+        "rival|scared: Help! I'm stuck!",
+        "hero|worried: What do we do?",
+        "sidekick|brave: We help him."
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "academy_hall",
+       "mood": "triumph",
+       "lines": [
+        "captain|proud: Nobody won. Everybody helped.",
+        "rival|neutral: ...Thanks.",
+        "hero|happy: Teamwork!",
+        "@sfx ding"
+       ]
+      }
+     ],
+     "twists": [],
+     "song": null
+    },
+    {
+     "id": "power_surge",
+     "title": "Power Surge",
+     "slots": {
+      "power": [
+       "super speed",
+       "super strength",
+       "flight",
+       "invisibility"
+      ]
+     },
+     "roles": [
+      "hero",
+      "sidekick",
+      "brain",
+      "captain"
+     ],
+     "setup": [
+      {
+       "set": "academy_hall",
+       "mood": "silly",
+       "lines": [
+        "hero|excited: I got {power}!",
+        "sidekick|worried: How?",
+        "hero|happy: I ate a mysterious berry.",
+        "brain|neutral: That's not how powers work."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "training_room",
+       "mood": "silly",
+       "lines": [
+        "@sfx whoosh",
+        "hero|shocked: I can't control it!",
+        "@sfx boom",
+        "captain|angry: Stop breaking things!"
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "skyline",
+       "mood": "tense",
+       "lines": [
+        "@fx shake",
+        "hero|scared: I'm going to blow up the city!",
+        "brain|scared: Calm down!",
+        "sidekick|brave: You can do it! Breathe!"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "rooftop",
+       "mood": "triumph",
+       "lines": [
+        "@fx sparkle",
+        "hero|proud: I'm in control!",
+        "captain|neutral: Good. Now fix the wall."
+       ]
+      }
+     ],
+     "twists": [],
+     "song": null
+    }
+   ],
+   "plots_b": [
+    {
+     "id": "sidekick_lunch",
+     "title": "The Lost Lunch",
+     "slots": {
+      "lunch": [
+       "sandwich",
+       "burrito",
+       "noodle bowl"
+      ]
+     },
+     "roles": [
+      "sidekick",
+      "rival"
+     ],
+     "setup": [
+      {
+       "set": "academy_hall",
+       "mood": "silly",
+       "lines": [
+        "sidekick|worried: Someone took my {lunch}!",
+        "rival|neutral: I did not take your {lunch}."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "training_room",
+       "mood": "silly",
+       "lines": [
+        "sidekick|angry: I have a lead! Crumbs!",
+        "rival|worried: That's... my cape."
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "academy_hall",
+       "mood": "tense",
+       "lines": [
+        "sidekick|shocked: You did take it!",
+        "rival|scared: It looked lonely!"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "rooftop",
+       "mood": "triumph",
+       "lines": [
+        "rival|sad: Here. I'm sorry.",
+        "sidekick|happy: You owe me dessert."
+       ]
+      }
+     ],
+     "twists": [],
+     "song": null
+    },
+    {
+     "id": "brain_gadget",
+     "title": "The Gadget",
+     "slots": {},
+     "roles": [
+      "brain",
+      "captain"
+     ],
+     "setup": [
+      {
+       "set": "training_room",
+       "mood": "silly",
+       "lines": [
+        "brain|proud: Captain, I've built a hover boot.",
+        "captain|neutral: Does it work?",
+        "brain|worried: Define work."
+       ]
+      }
+     ],
+     "escalate": [
+      {
+       "set": "training_room",
+       "mood": "silly",
+       "lines": [
+        "@sfx whoosh",
+        "captain|shocked: I'm on the ceiling!",
+        "brain|neutral: That's within tolerance."
+       ]
+      }
+     ],
+     "crisis": [
+      {
+       "set": "academy_hall",
+       "mood": "tense",
+       "lines": [
+        "captain|angry: Get me down!",
+        "brain|scared: I'm calculating!"
+       ]
+      }
+     ],
+     "resolve": [
+      {
+       "set": "academy_hall",
+       "mood": "triumph",
+       "lines": [
+        "captain|neutral: Don't build that again.",
+        "brain|proud: I built a better one."
+       ]
+      }
+     ],
+     "twists": [],
+     "song": null
+    }
+   ],
+   "theme_song": [
+    "suit up and rise up and answer the call",
+    "four brave trainees with no clue at all",
+    "when the world needs saving we will be late",
+    "but we always show up and we always save the day"
+   ]
+  }
+ }
+}

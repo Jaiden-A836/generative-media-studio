@@ -1,0 +1,1117 @@
+{
+ "flavors": {
+  "epic": {
+   "nouns": [
+    "crown",
+    "sword",
+    "storm",
+    "flame",
+    "glory",
+    "legend",
+    "thunder",
+    "kingdom",
+    "dawn",
+    "banner",
+    "iron",
+    "throne",
+    "shield",
+    "empire",
+    "fate",
+    "army",
+    "hero",
+    "fortress",
+    "oath",
+    "gold"
+   ],
+   "adjs": [
+    "golden",
+    "burning",
+    "rising",
+    "fearless",
+    "endless",
+    "mighty",
+    "wild",
+    "bright",
+    "ancient",
+    "broken",
+    "silent",
+    "proud"
+   ],
+   "verbs": [
+    "rise",
+    "fight",
+    "stand",
+    "burn",
+    "fly",
+    "break",
+    "shine",
+    "run",
+    "hold",
+    "call",
+    "win",
+    "ride",
+    "march"
+   ],
+   "ings": [
+    "rising",
+    "burning",
+    "falling",
+    "marching",
+    "chasing",
+    "riding",
+    "standing",
+    "calling"
+   ],
+   "places": [
+    "mountain",
+    "valley",
+    "kingdom",
+    "battlefield",
+    "horizon",
+    "castle",
+    "city"
+   ]
+  },
+  "dark": {
+   "nouns": [
+    "shadow",
+    "grave",
+    "ghost",
+    "darkness",
+    "nightmare",
+    "chain",
+    "ash",
+    "void",
+    "blood",
+    "ruin",
+    "curse",
+    "silence",
+    "bones",
+    "demon",
+    "grave",
+    "fog",
+    "hunger",
+    "mask"
+   ],
+   "adjs": [
+    "cold",
+    "hollow",
+    "silent",
+    "broken",
+    "dying",
+    "lost",
+    "twisted",
+    "black",
+    "empty",
+    "bitter",
+    "frozen",
+    "crooked"
+   ],
+   "verbs": [
+    "fall",
+    "hide",
+    "crawl",
+    "bleed",
+    "burn",
+    "drown",
+    "break",
+    "fade",
+    "haunt",
+    "sink",
+    "scream",
+    "wait"
+   ],
+   "ings": [
+    "falling",
+    "crawling",
+    "burning",
+    "fading",
+    "bleeding",
+    "drowning",
+    "hiding",
+    "waiting"
+   ],
+   "places": [
+    "graveyard",
+    "cellar",
+    "forest",
+    "tunnel",
+    "darkness",
+    "river",
+    "mirror"
+   ]
+  },
+  "sorrow": {
+   "nouns": [
+    "rain",
+    "tear",
+    "letter",
+    "memory",
+    "winter",
+    "goodbye",
+    "window",
+    "ocean",
+    "silence",
+    "ghost",
+    "river",
+    "morning",
+    "photograph",
+    "candle",
+    "story",
+    "heart"
+   ],
+   "adjs": [
+    "quiet",
+    "lonely",
+    "fading",
+    "gentle",
+    "empty",
+    "distant",
+    "faded",
+    "lost",
+    "tired",
+    "pale",
+    "soft"
+   ],
+   "verbs": [
+    "cry",
+    "fall",
+    "fade",
+    "drift",
+    "wait",
+    "wonder",
+    "remember",
+    "forget",
+    "break",
+    "hold",
+    "leave",
+    "stay"
+   ],
+   "ings": [
+    "falling",
+    "fading",
+    "drifting",
+    "waiting",
+    "wondering",
+    "crying",
+    "leaving",
+    "dreaming"
+   ],
+   "places": [
+    "window",
+    "river",
+    "station",
+    "garden",
+    "harbor",
+    "highway",
+    "doorway"
+   ]
+  },
+  "love": {
+   "nouns": [
+    "heart",
+    "love",
+    "light",
+    "promise",
+    "kiss",
+    "home",
+    "feeling",
+    "angel",
+    "summer",
+    "moment",
+    "melody",
+    "lullaby",
+    "arms",
+    "dance",
+    "smile",
+    "wish"
+   ],
+   "adjs": [
+    "gentle",
+    "golden",
+    "tender",
+    "warm",
+    "sweet",
+    "perfect",
+    "endless",
+    "shining",
+    "soft",
+    "faithful",
+    "lovely"
+   ],
+   "verbs": [
+    "love",
+    "hold",
+    "stay",
+    "dance",
+    "dream",
+    "shine",
+    "kiss",
+    "give",
+    "need",
+    "trust",
+    "feel",
+    "believe"
+   ],
+   "ings": [
+    "dancing",
+    "dreaming",
+    "holding",
+    "shining",
+    "loving",
+    "falling",
+    "floating",
+    "singing"
+   ],
+   "places": [
+    "garden",
+    "morning",
+    "kitchen",
+    "meadow",
+    "harbor",
+    "doorway",
+    "moonlight"
+   ]
+  },
+  "playful": {
+   "nouns": [
+    "party",
+    "bubble",
+    "rocket",
+    "jelly",
+    "parade",
+    "cookie",
+    "balloon",
+    "monkey",
+    "circus",
+    "puddle",
+    "sparkle",
+    "jungle",
+    "pizza",
+    "robot",
+    "wiggle",
+    "magic"
+   ],
+   "adjs": [
+    "silly",
+    "bouncy",
+    "tiny",
+    "funny",
+    "sparkly",
+    "giant",
+    "crazy",
+    "happy",
+    "goofy",
+    "jolly",
+    "wobbly"
+   ],
+   "verbs": [
+    "jump",
+    "dance",
+    "wiggle",
+    "spin",
+    "giggle",
+    "bounce",
+    "clap",
+    "sing",
+    "play",
+    "shout",
+    "roll",
+    "hop"
+   ],
+   "ings": [
+    "jumping",
+    "dancing",
+    "wiggling",
+    "spinning",
+    "giggling",
+    "bouncing",
+    "clapping",
+    "singing"
+   ],
+   "places": [
+    "playground",
+    "carnival",
+    "kitchen",
+    "jungle",
+    "treehouse",
+    "parade",
+    "garden"
+   ]
+  },
+  "nature": {
+   "nouns": [
+    "river",
+    "mountain",
+    "forest",
+    "meadow",
+    "autumn",
+    "eagle",
+    "ocean",
+    "breeze",
+    "canyon",
+    "harvest",
+    "lantern",
+    "valley",
+    "willow",
+    "thunder",
+    "morning",
+    "lake"
+   ],
+   "adjs": [
+    "green",
+    "wild",
+    "golden",
+    "gentle",
+    "windy",
+    "frozen",
+    "open",
+    "ancient",
+    "quiet",
+    "deep",
+    "rolling"
+   ],
+   "verbs": [
+    "wander",
+    "climb",
+    "bloom",
+    "flow",
+    "grow",
+    "drift",
+    "rest",
+    "wake",
+    "sail",
+    "ride",
+    "follow",
+    "fly"
+   ],
+   "ings": [
+    "wandering",
+    "climbing",
+    "flowing",
+    "growing",
+    "drifting",
+    "blooming",
+    "sailing",
+    "following"
+   ],
+   "places": [
+    "valley",
+    "meadow",
+    "mountain",
+    "harbor",
+    "forest",
+    "canyon",
+    "island"
+   ]
+  },
+  "space": {
+   "nouns": [
+    "star",
+    "planet",
+    "orbit",
+    "comet",
+    "signal",
+    "galaxy",
+    "rocket",
+    "engine",
+    "moon",
+    "silence",
+    "horizon",
+    "nebula",
+    "echo",
+    "gravity",
+    "future",
+    "light"
+   ],
+   "adjs": [
+    "distant",
+    "silent",
+    "endless",
+    "cosmic",
+    "burning",
+    "frozen",
+    "golden",
+    "hollow",
+    "electric",
+    "weightless",
+    "ancient"
+   ],
+   "verbs": [
+    "fly",
+    "drift",
+    "fall",
+    "orbit",
+    "glow",
+    "wander",
+    "burn",
+    "dream",
+    "shine",
+    "travel",
+    "wake",
+    "float"
+   ],
+   "ings": [
+    "drifting",
+    "falling",
+    "floating",
+    "burning",
+    "wandering",
+    "glowing",
+    "dreaming",
+    "flying"
+   ],
+   "places": [
+    "orbit",
+    "galaxy",
+    "horizon",
+    "station",
+    "darkness",
+    "starlight",
+    "planet"
+   ]
+  },
+  "road": {
+   "nouns": [
+    "highway",
+    "engine",
+    "thunder",
+    "neon",
+    "wheel",
+    "city",
+    "midnight",
+    "sirens",
+    "fuel",
+    "headlight",
+    "engine",
+    "freedom",
+    "speed",
+    "stranger",
+    "mile",
+    "smoke"
+   ],
+   "adjs": [
+    "fast",
+    "reckless",
+    "burning",
+    "endless",
+    "restless",
+    "electric",
+    "wild",
+    "dangerous",
+    "midnight",
+    "open",
+    "loud"
+   ],
+   "verbs": [
+    "run",
+    "drive",
+    "ride",
+    "chase",
+    "burn",
+    "race",
+    "fly",
+    "leave",
+    "move",
+    "break",
+    "go",
+    "fight"
+   ],
+   "ings": [
+    "running",
+    "driving",
+    "racing",
+    "chasing",
+    "burning",
+    "flying",
+    "leaving",
+    "moving"
+   ],
+   "places": [
+    "highway",
+    "city",
+    "junction",
+    "tunnel",
+    "border",
+    "downtown",
+    "desert"
+   ]
+  },
+  "dream": {
+   "nouns": [
+    "dream",
+    "mirror",
+    "ocean",
+    "echo",
+    "whisper",
+    "cloud",
+    "feather",
+    "lantern",
+    "moonlight",
+    "river",
+    "secret",
+    "silver",
+    "memory",
+    "shadow",
+    "wonder",
+    "music"
+   ],
+   "adjs": [
+    "silver",
+    "gentle",
+    "floating",
+    "hidden",
+    "endless",
+    "golden",
+    "quiet",
+    "strange",
+    "shimmering",
+    "hazy",
+    "soft"
+   ],
+   "verbs": [
+    "float",
+    "dream",
+    "drift",
+    "glow",
+    "wander",
+    "wake",
+    "fall",
+    "sleep",
+    "fade",
+    "listen",
+    "sing",
+    "see"
+   ],
+   "ings": [
+    "floating",
+    "dreaming",
+    "drifting",
+    "glowing",
+    "wandering",
+    "sleeping",
+    "singing",
+    "falling"
+   ],
+   "places": [
+    "moonlight",
+    "ocean",
+    "garden",
+    "mirror",
+    "cloud",
+    "river",
+    "island"
+   ]
+  },
+  "tech": {
+   "nouns": [
+    "circuit",
+    "signal",
+    "neon",
+    "engine",
+    "wire",
+    "pixel",
+    "machine",
+    "program",
+    "static",
+    "system",
+    "network",
+    "data",
+    "code",
+    "battery",
+    "screen",
+    "robot"
+   ],
+   "adjs": [
+    "electric",
+    "digital",
+    "silent",
+    "neon",
+    "broken",
+    "chrome",
+    "cold",
+    "endless",
+    "frozen",
+    "hollow",
+    "silver"
+   ],
+   "verbs": [
+    "run",
+    "load",
+    "burn",
+    "sync",
+    "break",
+    "wake",
+    "glow",
+    "fall",
+    "move",
+    "stream",
+    "reset",
+    "fly"
+   ],
+   "ings": [
+    "running",
+    "loading",
+    "burning",
+    "streaming",
+    "falling",
+    "glowing",
+    "moving",
+    "waking"
+   ],
+   "places": [
+    "network",
+    "city",
+    "system",
+    "tower",
+    "tunnel",
+    "station",
+    "highway"
+   ]
+  },
+  "mystic": {
+   "nouns": [
+    "secret",
+    "ritual",
+    "prophecy",
+    "candle",
+    "mirror",
+    "symbol",
+    "shadow",
+    "temple",
+    "ember",
+    "oracle",
+    "riddle",
+    "spirit",
+    "stone",
+    "whisper",
+    "key",
+    "moon"
+   ],
+   "adjs": [
+    "ancient",
+    "hidden",
+    "sacred",
+    "silent",
+    "ghostly",
+    "silver",
+    "forgotten",
+    "secret",
+    "golden",
+    "strange",
+    "old"
+   ],
+   "verbs": [
+    "call",
+    "wake",
+    "seek",
+    "burn",
+    "whisper",
+    "follow",
+    "hide",
+    "find",
+    "see",
+    "wait",
+    "rise",
+    "fade"
+   ],
+   "ings": [
+    "calling",
+    "waking",
+    "seeking",
+    "burning",
+    "whispering",
+    "waiting",
+    "rising",
+    "fading"
+   ],
+   "places": [
+    "temple",
+    "forest",
+    "mountain",
+    "mirror",
+    "island",
+    "doorway",
+    "ruins"
+   ]
+  }
+ },
+ "rhymes": [
+  [
+   "night:n",
+   "light:n",
+   "sight:n",
+   "flight:n",
+   "tonight:n",
+   "fight:v",
+   "bright:a",
+   "right:a"
+  ],
+  [
+   "fire:n",
+   "desire:n",
+   "higher:a"
+  ],
+  [
+   "day:n",
+   "way:n",
+   "stay:v",
+   "play:v",
+   "away:a",
+   "say:v",
+   "gray:a"
+  ],
+  [
+   "sound:n",
+   "ground:n",
+   "round:a",
+   "found:v",
+   "bound:a",
+   "crown:n",
+   "down:a"
+  ],
+  [
+   "glow:v",
+   "show:v",
+   "know:v",
+   "go:v",
+   "flow:v",
+   "grow:v",
+   "slow:a",
+   "snow:n",
+   "low:a"
+  ],
+  [
+   "free:a",
+   "sea:n",
+   "me:n",
+   "see:v",
+   "be:v",
+   "tree:n",
+   "key:n"
+  ],
+  [
+   "rain:n",
+   "pain:n",
+   "chain:n",
+   "name:n",
+   "flame:n",
+   "same:a",
+   "change:n"
+  ],
+  [
+   "above:a",
+   "love:n",
+   "dove:n"
+  ],
+  [
+   "stars:n",
+   "scars:n",
+   "far:a",
+   "are:v"
+  ],
+  [
+   "dream:n",
+   "stream:n",
+   "seem:v",
+   "gleam:v",
+   "scream:v"
+  ],
+  [
+   "gold:n",
+   "cold:a",
+   "old:a",
+   "hold:v",
+   "told:v",
+   "bold:a",
+   "soul:n"
+  ],
+  [
+   "mind:n",
+   "find:v",
+   "behind:a",
+   "kind:a",
+   "blind:a"
+  ],
+  [
+   "here:a",
+   "clear:a",
+   "near:a",
+   "fear:n",
+   "tear:n",
+   "year:n"
+  ],
+  [
+   "alone:a",
+   "stone:n",
+   "home:n",
+   "own:a",
+   "bone:n",
+   "known:a"
+  ],
+  [
+   "brave:a",
+   "wave:n",
+   "grave:n",
+   "save:v",
+   "slave:n"
+  ],
+  [
+   "more:a",
+   "door:n",
+   "shore:n",
+   "war:n",
+   "floor:n",
+   "before:a",
+   "roar:v"
+  ],
+  [
+   "sun:n",
+   "run:v",
+   "one:n",
+   "done:a",
+   "begun:a"
+  ],
+  [
+   "feel:v",
+   "real:a",
+   "heal:v",
+   "steel:n",
+   "wheel:n",
+   "deal:n"
+  ],
+  [
+   "still:a",
+   "hill:n",
+   "will:n",
+   "chill:n",
+   "fill:v",
+   "kill:v"
+  ],
+  [
+   "break:v",
+   "wake:v",
+   "take:v",
+   "make:v",
+   "shake:v",
+   "lake:n",
+   "ache:n",
+   "mistake:n"
+  ],
+  [
+   "time:n",
+   "climb:v",
+   "rhyme:n",
+   "chime:n",
+   "mine:a"
+  ],
+  [
+   "heart:n",
+   "apart:a",
+   "start:v",
+   "art:n",
+   "dark:a",
+   "spark:n"
+  ],
+  [
+   "sky:n",
+   "fly:v",
+   "high:a",
+   "die:v",
+   "cry:v",
+   "why:n",
+   "eye:n",
+   "goodbye:n"
+  ],
+  [
+   "storm:n",
+   "warm:a",
+   "form:v",
+   "born:a",
+   "morn:n"
+  ],
+  [
+   "shine:v",
+   "line:n",
+   "sign:n",
+   "fine:a",
+   "divine:a",
+   "mine:a"
+  ],
+  [
+   "call:v",
+   "fall:v",
+   "wall:n",
+   "all:a",
+   "tall:a",
+   "small:a"
+  ],
+  [
+   "sing:v",
+   "ring:n",
+   "wing:n",
+   "bring:v",
+   "spring:n",
+   "king:n",
+   "thing:n"
+  ],
+  [
+   "soul:n",
+   "whole:a",
+   "roll:v",
+   "control:n",
+   "goal:n"
+  ],
+  [
+   "true:a",
+   "blue:a",
+   "new:a",
+   "through:a",
+   "you:n",
+   "too:a",
+   "view:n"
+  ],
+  [
+   "hand:n",
+   "land:n",
+   "stand:v",
+   "sand:n",
+   "band:n",
+   "command:n"
+  ],
+  [
+   "hear:v",
+   "year:n",
+   "appear:v",
+   "disappear:v",
+   "sincere:a"
+  ],
+  [
+   "move:v",
+   "groove:n",
+   "prove:v",
+   "lose:v"
+  ],
+  [
+   "end:n",
+   "friend:n",
+   "bend:v",
+   "send:v",
+   "defend:v"
+  ]
+ ],
+ "end_templates": {
+  "n": [
+   "we are the {A} {N} of the {R}",
+   "{A} {N} in the {R}",
+   "I can see the {R}",
+   "lost in the {R}",
+   "take me to the {R}",
+   "feel the {N} of the {R}",
+   "under the {A} {R}",
+   "chasing the {R}",
+   "waiting for the {R}",
+   "you are my {R}",
+   "carry me to the {R}",
+   "the {A} {N} and the {R}",
+   "I will follow the {R}",
+   "nothing but the {R}",
+   "give me the {R}",
+   "all we ever had was {R}",
+   "dancing with the {R}",
+   "the {N} is my {R}",
+   "through the {A} {N} and {R}",
+   "where the {N} meets the {R}"
+  ],
+  "v": [
+   "I will never {R}",
+   "we {V} so we can {R}",
+   "nothing can make us {R}",
+   "the {N} will {R}",
+   "let the {N} {R}",
+   "watch the {N} {R}",
+   "dare to {R}",
+   "born to {R}",
+   "we {V} and we {R}",
+   "I only want to {R}",
+   "don't you ever {R}",
+   "just let me {R}",
+   "when the {N} comes, we {R}",
+   "you and I will {R}",
+   "everybody {R}",
+   "the {A} {N} will {R}"
+  ],
+  "a": [
+   "the {N} is {R}",
+   "we are {R}",
+   "my {N} is {R}",
+   "so {R}",
+   "forever {R}",
+   "the {A} {N} burns {R}",
+   "all of the {N} is {R}",
+   "everything is {R}",
+   "I feel so {R}",
+   "you make me {R}",
+   "the {A} {N} is {R}",
+   "now we are {R}"
+  ]
+ },
+ "openers": [
+  "{G} through the {A} {N}",
+  "in the {N} we {V}",
+  "I {V} for the {N}",
+  "the {N} is {G}",
+  "we {V} like the {A} {N}",
+  "all the {N} will {V}",
+  "don't you {V} the {A} {N}",
+  "{A} {N} and {A} {N}",
+  "never let the {N} {V}",
+  "hold on to the {N}",
+  "I see the {A} {N} {G}",
+  "listen to the {N}",
+  "we are {G} in the {N}",
+  "the {A} {N} calls my name",
+  "cross the {A} {N}",
+  "wake up the {N}",
+  "when the {N} {V}s, we {V}",
+  "somewhere in the {N}",
+  "take the {N}, take the {N}",
+  "across the {N} and the {N}",
+  "feel the {N} in your {N}",
+  "stay with me in the {N}"
+ ],
+ "fillers": {
+  "1": [
+   "oh",
+   "yeah",
+   "and",
+   "now",
+   "hey",
+   "so",
+   "ah"
+  ],
+  "2": [
+   "oh oh",
+   "oh yeah",
+   "ooh ah",
+   "hey now",
+   "yeah yeah"
+  ],
+  "3": [
+   "oh oh oh",
+   "yeah yeah yeah",
+   "hey oh yeah",
+   "ooh ooh ooh"
+  ]
+ },
+ "titles": [
+  "{A} {N}",
+  "{N} of the {N}",
+  "the {A} {N}",
+  "{G} {N}",
+  "{N} and {N}",
+  "last {N}",
+  "no more {N}",
+  "{A} {N} {N}"
+ ]
+}

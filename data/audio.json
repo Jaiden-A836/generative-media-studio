@@ -9020,7 +9020,9 @@
    "groove_bias": null,
    "swing_offset": 0.0,
    "pluck_damping": 0.993,
-   "vowels": null
+   "vowels": null,
+   "lead": null,
+   "kit": null
   },
   "america": {
    "description": "American cinematic jazz-blues, brass fanfare & roots swing",
@@ -9032,7 +9034,9 @@
     "OH",
     "AH",
     "EH"
-   ]
+   ],
+   "lead": null,
+   "kit": null
   },
   "china": {
    "description": "Traditional Chinese Gong pentatonic, guzheng plucks & erhu-like strings",
@@ -9044,7 +9048,9 @@
     "AH",
     "OO",
     "EE"
-   ]
+   ],
+   "lead": "flute",
+   "kit": null
   },
   "korea": {
    "description": "Korean Minyo pentatonic, gayageum resonance & janggu gallop rhythms",
@@ -9056,7 +9062,9 @@
     "EO",
     "AH",
     "OO"
-   ]
+   ],
+   "lead": "pluck",
+   "kit": "tribal"
   },
   "japan": {
    "description": "Japanese Hirajoshi/Insen modes, koto plucks & taiko percussion",
@@ -9068,7 +9076,9 @@
     "AH",
     "EE",
     "OO"
-   ]
+   ],
+   "lead": "pluck",
+   "kit": "tribal"
   },
   "middle_east": {
    "description": "Middle Eastern Hijaz / Double Harmonic oud plucks & darbuka drive",
@@ -9080,7 +9090,9 @@
     "AH",
     "EH",
     "OH"
-   ]
+   ],
+   "lead": "flute",
+   "kit": "tribal"
   },
   "nordic": {
    "description": "Scandinavian Dorian/Lydian wardrums, bowed tagelharpa & cold choir",
@@ -9092,7 +9104,9 @@
     "OO",
     "OH",
     "AH"
-   ]
+   ],
+   "lead": "harp",
+   "kit": "tribal"
   },
   "celtic": {
    "description": "Celtic Mixolydian harp arpeggios & lively bodhran pulse",
@@ -9104,7 +9118,9 @@
     "AH",
     "EE",
     "EH"
-   ]
+   ],
+   "lead": "flute",
+   "kit": null
   },
   "india": {
    "description": "North Indian Raga Bhairav sitar-like sympathetic plucks & tala pulse",
@@ -9116,7 +9132,9 @@
     "AH",
     "EE",
     "OH"
-   ]
+   ],
+   "lead": "pluck",
+   "kit": "tribal"
   },
   "latin": {
    "description": "Latin Phrygian Dominant syncopation & energetic percussion",
@@ -9128,7 +9146,9 @@
     "AH",
     "EH",
     "OH"
-   ]
+   ],
+   "lead": "marimba",
+   "kit": "tribal"
   },
   "balkans": {
    "description": "Eastern European Hungarian Minor dramatic strings & brass",
@@ -9140,7 +9160,9 @@
     "OH",
     "AH",
     "EH"
-   ]
+   ],
+   "lead": "organ",
+   "kit": null
   },
   "west_africa": {
    "description": "West African polyrhythmic percussion & bright pentatonic kora plucks",
@@ -9152,7 +9174,9 @@
     "AH",
     "EH",
     "OO"
-   ]
+   ],
+   "lead": "kalimba",
+   "kit": "tribal"
   },
   "indonesia": {
    "description": "Javanese & Balinese Pelog interlocking metallophone gamelan cycles",
@@ -9164,7 +9188,9 @@
     "AH",
     "OH",
     "OO"
-   ]
+   ],
+   "lead": "marimba",
+   "kit": "tribal"
   },
   "mongolia": {
    "description": "Mongolian steppe pentatonic horse-head fiddle & galloping hoof rhythms",
@@ -9176,7 +9202,9 @@
     "OO",
     "OH",
     "AH"
-   ]
+   ],
+   "lead": "flute",
+   "kit": "tribal"
   },
   "tibet": {
    "description": "Himalayan monastic deep throat choir, singing bowls & temple bells",
@@ -9188,7 +9216,9 @@
     "OM",
     "OO",
     "OH"
-   ]
+   ],
+   "lead": "flute",
+   "kit": "orchestral"
   },
   "vietnam": {
    "description": "Vietnamese Ritsu pentatonic dan tranh zither bends & bamboo percussion",
@@ -9200,7 +9230,9 @@
     "AH",
     "EE",
     "OO"
-   ]
+   ],
+   "lead": "pluck",
+   "kit": null
   },
   "thailand": {
    "description": "Thai Piphat xylophone shimmer & classical pentatonic court ensemble",
@@ -9212,7 +9244,9 @@
     "AH",
     "EH",
     "OO"
-   ]
+   ],
+   "lead": "marimba",
+   "kit": null
   },
   "philippines": {
    "description": "Mindanao Kulintang brass gong chimes & rondalla plucked strings",
@@ -9224,7 +9258,9 @@
     "AH",
     "EH",
     "OH"
-   ]
+   ],
+   "lead": "pluck",
+   "kit": "tribal"
   },
   "polynesia": {
    "description": "Polynesian log-drum toere polyrhythms & warm island vocal harmonies",
@@ -9236,7 +9272,9 @@
     "AH",
     "OH",
     "OO"
-   ]
+   ],
+   "lead": "marimba",
+   "kit": "tribal"
   },
   "okinawa": {
    "description": "Ryukyuan major-seventh sanshin plucks & festive island taiko",
@@ -9248,7 +9286,9 @@
     "AH",
     "EE",
     "OH"
-   ]
+   ],
+   "lead": "pluck",
+   "kit": null
   },
   "persia": {
    "description": "Classical Persian Dastgah santur hammered dulcimer & tombak rhythms",
@@ -9260,7 +9300,9 @@
     "AH",
     "OH",
     "EH"
-   ]
+   ],
+   "lead": "pluck",
+   "kit": "tribal"
   },
   "egypt": {
    "description": "Egyptian Maqam Bayati quarter-tone feel & heavy Saidi folk pulse",
@@ -9272,7 +9314,9 @@
     "AH",
     "EH",
     "OO"
-   ]
+   ],
+   "lead": "flute",
+   "kit": "tribal"
   },
   "turkey": {
    "description": "Anatolian Maqam Nahawand baglama saz plucks & aksak odd-meter grooves",
@@ -9284,7 +9328,9 @@
     "AH",
     "OH",
     "EE"
-   ]
+   ],
+   "lead": "pluck",
+   "kit": "tribal"
   },
   "armenia": {
    "description": "Armenian soulful duduk woodwind elegies & Caucasian modal strings",
@@ -9296,7 +9342,9 @@
     "OH",
     "AH",
     "OO"
-   ]
+   ],
+   "lead": "flute",
+   "kit": null
   },
   "georgia": {
    "description": "Georgian polyphonic vocal harmonies & crisp mountain frame drums",
@@ -9308,7 +9356,9 @@
     "OH",
     "AH",
     "EH"
-   ]
+   ],
+   "lead": "organ",
+   "kit": null
   },
   "uzbekistan": {
    "description": "Silk Road Shashmaqam dutar lutes & doira frame-drum syncopation",
@@ -9320,7 +9370,9 @@
     "AH",
     "OH",
     "OO"
-   ]
+   ],
+   "lead": "pluck",
+   "kit": "tribal"
   },
   "levant": {
    "description": "Levantine qanun zither cascades & energetic dabke stomping rhythms",
@@ -9332,7 +9384,9 @@
     "AH",
     "EH",
     "OH"
-   ]
+   ],
+   "lead": "flute",
+   "kit": "tribal"
   },
   "mediterranean": {
    "description": "Sun-drenched coastal acoustic mandolins & warm lyrical strings",
@@ -9344,7 +9398,9 @@
     "AH",
     "OH",
     "EH"
-   ]
+   ],
+   "lead": "pluck",
+   "kit": null
   },
   "spain": {
    "description": "Andalusian flamenco Rasgueado guitar cadence & handclap compas",
@@ -9356,7 +9412,9 @@
     "AH",
     "EH",
     "OH"
-   ]
+   ],
+   "lead": "pluck",
+   "kit": "acoustic"
   },
   "greece": {
    "description": "Aegean bouzouki tremolos, Byzantine modes & zeibekiko 9/8 sway",
@@ -9368,7 +9426,9 @@
     "AH",
     "OH",
     "EE"
-   ]
+   ],
+   "lead": "pluck",
+   "kit": null
   },
   "italy": {
    "description": "Italian operatic cantabile strings, tarantella bounce & Neapolitan drama",
@@ -9380,7 +9440,9 @@
     "AH",
     "OH",
     "EE"
-   ]
+   ],
+   "lead": "harp",
+   "kit": null
   },
   "russia": {
    "description": "Russian Romantic sweeping dark strings, balalaika & cathedral bells",
@@ -9392,7 +9454,9 @@
     "OH",
     "OO",
     "AH"
-   ]
+   ],
+   "lead": "organ",
+   "kit": null
   },
   "ukraine": {
    "description": "Ukrainian Dorian bandura harp arpeggios & resonant folk choir",
@@ -9404,7 +9468,9 @@
     "OH",
     "AH",
     "EE"
-   ]
+   ],
+   "lead": "organ",
+   "kit": null
   },
   "hungary": {
    "description": "Hungarian cimbalom hammered strings & fiery csardas gypsy scales",
@@ -9416,7 +9482,9 @@
     "OH",
     "EH",
     "AH"
-   ]
+   ],
+   "lead": "pluck",
+   "kit": null
   },
   "scotland": {
    "description": "Highland bagpipe Mixolydian drones & martial snare corps",
@@ -9428,7 +9496,9 @@
     "AH",
     "OH",
     "EH"
-   ]
+   ],
+   "lead": "flute",
+   "kit": null
   },
   "ireland": {
    "description": "Emerald Isle Dorian fiddle reels, tin whistle & lively jig bounce",
@@ -9440,7 +9510,9 @@
     "AH",
     "EE",
     "EH"
-   ]
+   ],
+   "lead": "flute",
+   "kit": "acoustic"
   },
   "france_chanson": {
    "description": "Parisian waltz accordion, gypsy-jazz acoustic plucks & romantic strings",
@@ -9452,7 +9524,9 @@
     "OH",
     "EH",
     "OO"
-   ]
+   ],
+   "lead": "organ",
+   "kit": "acoustic"
   },
   "germany_electronic": {
    "description": "Berlin motorik synthesizer pulse, precision sequencers & industrial kick",
@@ -9464,7 +9538,9 @@
     "OO",
     "OH",
     "EH"
-   ]
+   ],
+   "lead": "saw_lead",
+   "kit": "electro"
   },
   "ethiopia": {
    "description": "Ethiopian Tizita & Ambassel pentatonic Ethio-jazz brass & hypnotic groove",
@@ -9476,7 +9552,9 @@
     "AH",
     "EH",
     "OH"
-   ]
+   ],
+   "lead": "pluck",
+   "kit": "tribal"
   },
   "morocco": {
    "description": "Maghrebi Gnawa bass guembri drones & trance-inducing qraqeb percussion",
@@ -9488,7 +9566,9 @@
     "AH",
     "OO",
     "OH"
-   ]
+   ],
+   "lead": "flute",
+   "kit": "tribal"
   },
   "mali": {
    "description": "Mande griot kora waterfalls, ngoni plucks & desert blues phrasing",
@@ -9500,7 +9580,9 @@
     "AH",
     "EH",
     "OO"
-   ]
+   ],
+   "lead": "kalimba",
+   "kit": "tribal"
   },
   "south_africa": {
    "description": "South African Amapiano log-drum basslines & joyful choral uplift",
@@ -9512,7 +9594,9 @@
     "AH",
     "OH",
     "EE"
-   ]
+   ],
+   "lead": "kalimba",
+   "kit": "tribal"
   },
   "kenya": {
    "description": "East African Benga interlocking guitar arpeggios & upbeat percussion",
@@ -9524,7 +9608,9 @@
     "AH",
     "EE",
     "OH"
-   ]
+   ],
+   "lead": "kalimba",
+   "kit": "tribal"
   },
   "brazil": {
    "description": "Brazilian Lydian-Mixolydian bossa nova & high-energy samba batucada",
@@ -9536,7 +9622,9 @@
     "AH",
     "OH",
     "EE"
-   ]
+   ],
+   "lead": "pluck",
+   "kit": "tribal"
   },
   "caribbean": {
    "description": "Caribbean steel-pan Lydian brightness & dembow/calypso syncopation",
@@ -9548,7 +9636,9 @@
     "AH",
     "EH",
     "OH"
-   ]
+   ],
+   "lead": "marimba",
+   "kit": "tribal"
   },
   "andes": {
    "description": "Andean panpipe pentatonic melodies, charango strums & huayno pulse",
@@ -9560,7 +9650,9 @@
     "AH",
     "OO",
     "OH"
-   ]
+   ],
+   "lead": "flute",
+   "kit": null
   },
   "mexico": {
    "description": "Mexican vihuela & guitarron brass fanfare with lively mariachi spirit",
@@ -9572,7 +9664,9 @@
     "AH",
     "OH",
     "EH"
-   ]
+   ],
+   "lead": "pluck",
+   "kit": "acoustic"
   },
   "appalachia": {
    "description": "Appalachian clawhammer banjo Mixolydian reels & mountain dulcimer",
@@ -9584,7 +9678,9 @@
     "OH",
     "AH",
     "EH"
-   ]
+   ],
+   "lead": "pluck",
+   "kit": "acoustic"
   },
   "new_orleans": {
    "description": "Crescent City second-line brass parade, blues-bebop & funk syncopation",
@@ -9596,7 +9692,9 @@
     "OH",
     "AH",
     "EH"
-   ]
+   ],
+   "lead": "brass",
+   "kit": "acoustic"
   },
   "argentina_tango": {
    "description": "Buenos Aires passionate bandoneon tango, staccato strings & dramatic minor",
@@ -9608,7 +9706,9 @@
     "OH",
     "AH",
     "EH"
-   ]
+   ],
+   "lead": "organ",
+   "kit": "acoustic"
   }
  },
  "themes": {
@@ -9635,7 +9735,8 @@
     "cinematic"
    ],
    "synth_mode": "imax_brass",
-   "groove_hint": "cinematic_war"
+   "groove_hint": "cinematic_war",
+   "lyric": "epic"
   },
   "interstellar_space": {
    "description": "Cathedral pipe-organ synths, ticking clockwork arps & cosmic choir",
@@ -9647,7 +9748,8 @@
     "cinematic"
    ],
    "synth_mode": "organ_clock",
-   "groove_hint": "minimal_pulse"
+   "groove_hint": "minimal_pulse",
+   "lyric": "space"
   },
   "noir_detective": {
    "description": "Smoky midnight jazz-noir strings, brushed beats & muted plucks",
@@ -9657,7 +9759,8 @@
     "orchestral"
    ],
    "synth_mode": "warm_ep",
-   "groove_hint": "halftime_doom"
+   "groove_hint": "halftime_doom",
+   "lyric": "mystic"
   },
   "doom_slayer": {
    "description": "Argent-metal chainsaw synths, industrial djent kicks & demonic choir",
@@ -9669,7 +9772,8 @@
     "cinematic"
    ],
    "synth_mode": "djent_chainsaw",
-   "groove_hint": "doom_djent"
+   "groove_hint": "doom_djent",
+   "lyric": "dark"
   },
   "darkwood_horror": {
    "description": "Suffocating forest dread: bowed wood scrapes, sparse heartbeats & hollow drones",
@@ -9680,7 +9784,8 @@
     "cinematic"
    ],
    "synth_mode": "woodland_drone",
-   "groove_hint": "darkwood_crawl"
+   "groove_hint": "darkwood_crawl",
+   "lyric": "dark"
   },
   "terraria_overworld": {
    "description": "Bouncy 16-bit/modern adventure synth-chimes, upbeat bass & playful arps",
@@ -9690,7 +9795,8 @@
     "synths"
    ],
    "synth_mode": "chime_arp",
-   "groove_hint": "terraria_bounce"
+   "groove_hint": "terraria_bounce",
+   "lyric": "nature"
   },
   "astro_bot": {
    "description": "Cheerful PlayStation-style robotic vocoder choir, crisp electro-pop & bubbly plucks",
@@ -9701,7 +9807,8 @@
     "synths"
    ],
    "synth_mode": "bot_vocoder",
-   "groove_hint": "astro_bot_hop"
+   "groove_hint": "astro_bot_hop",
+   "lyric": "space"
   },
   "soulsborne_boss": {
    "description": "Cataclysmic Latin-style tragic choir, thunderous timpani & sweeping strings",
@@ -9712,7 +9819,8 @@
     "cinematic"
    ],
    "synth_mode": "imax_brass",
-   "groove_hint": "cinematic_war"
+   "groove_hint": "cinematic_war",
+   "lyric": "mystic"
   },
   "zelda_field": {
    "description": "Open-world pastoral harp plucks, warm French horns & gentle wind pads",
@@ -9722,7 +9830,8 @@
     "orchestral"
    ],
    "synth_mode": "chime_arp",
-   "groove_hint": "minimal_pulse"
+   "groove_hint": "minimal_pulse",
+   "lyric": "epic"
   },
   "cyberpunk_2077": {
    "description": "Aggressive darksynth basslines, glitch percussion & neon lead arps",
@@ -9733,7 +9842,8 @@
     "cinematic"
    ],
    "synth_mode": "djent_chainsaw",
-   "groove_hint": "cyber_break"
+   "groove_hint": "cyber_break",
+   "lyric": "tech"
   },
   "orchestral": {
    "description": "Pure symphonic strings, brass swells, choir & timpani impacts",
@@ -9754,7 +9864,8 @@
     "cinematic"
    ],
    "synth_mode": "supersaw",
-   "groove_hint": "cyber_break"
+   "groove_hint": "cyber_break",
+   "lyric": "tech"
   },
   "arcade": {
    "description": "Retro chiptune pulse leads, FM arps & snappy synthetic drums",
@@ -9838,7 +9949,8 @@
     "orchestral"
    ],
    "synth_mode": "warm_ep",
-   "groove_hint": "waltz_compound_feel"
+   "groove_hint": "waltz_compound_feel",
+   "lyric": "dark"
   },
   "minecraft_calm": {
    "description": "Minimalist nostalgic sandbox bells, soft pads & peaceful acoustic plucks",
@@ -9847,7 +9959,8 @@
     "orchestral"
    ],
    "synth_mode": "chime_arp",
-   "groove_hint": "minimal_pulse"
+   "groove_hint": "minimal_pulse",
+   "lyric": "nature"
   },
   "undertale_quirky": {
    "description": "Charming retro-synth motif leads, playful chiptune bass & heartfelt melodies",
@@ -9857,7 +9970,8 @@
     "synths"
    ],
    "synth_mode": "chime_arp",
-   "groove_hint": "chiptune_gallop"
+   "groove_hint": "chiptune_gallop",
+   "lyric": "playful"
   },
   "halo_gregorian": {
    "description": "Ancient ringworld monastic male choir, tribal war drums & heroic brass",
@@ -9868,7 +9982,8 @@
     "cinematic"
    ],
    "synth_mode": "imax_brass",
-   "groove_hint": "tribal_ritual"
+   "groove_hint": "tribal_ritual",
+   "lyric": "mystic"
   },
   "metal_gear_tactical": {
    "description": "Tactical espionage electronic pulses, tense strings & stealth percussion",
@@ -9890,7 +10005,8 @@
     "synths"
    ],
    "synth_mode": "warm_ep",
-   "groove_hint": "funk_syncopation"
+   "groove_hint": "funk_syncopation",
+   "lyric": "playful"
   },
   "witcher_slavic_folk": {
    "description": "Fierce Slavic folk-metal strings, battle shouts & relentless frame drums",
@@ -9901,7 +10017,8 @@
     "cinematic"
    ],
    "synth_mode": "woodland_drone",
-   "groove_hint": "balkan_7_8_feel"
+   "groove_hint": "balkan_7_8_feel",
+   "lyric": "mystic"
   },
   "portal_test_chamber": {
    "description": "Sterile aperture science arpeggiators, glitchy micro-beats & cold synths",
@@ -9911,7 +10028,8 @@
     "cinematic"
    ],
    "synth_mode": "bot_vocoder",
-   "groove_hint": "idm_fractured"
+   "groove_hint": "idm_fractured",
+   "lyric": "tech"
   },
   "stardew_pastoral": {
    "description": "Cozy valley acoustic plucks, sunny woodwind-like synths & gentle bounce",
@@ -9921,7 +10039,8 @@
     "orchestral"
    ],
    "synth_mode": "chime_arp",
-   "groove_hint": "terraria_bounce"
+   "groove_hint": "terraria_bounce",
+   "lyric": "nature"
   },
   "metroid_isolation": {
    "description": "Alien cavern atmospheric drones, eerie sonar pings & claustrophobic synth bass",
@@ -9931,7 +10050,8 @@
     "cinematic"
    ],
    "synth_mode": "woodland_drone",
-   "groove_hint": "ambient_heartbeat"
+   "groove_hint": "ambient_heartbeat",
+   "lyric": "space"
   },
   "street_fighter_arcade": {
    "description": "High-octane 90s arcade tournament brass leads, punchy drums & hype bass",
@@ -9942,7 +10062,8 @@
     "orchestral"
    ],
    "synth_mode": "supersaw",
-   "groove_hint": "electro_funk"
+   "groove_hint": "electro_funk",
+   "lyric": "playful"
   },
   "sonic_high_speed": {
    "description": "Supersonic loop-de-loop synth brass, breakbeat drums & energetic slap bass",
@@ -9952,7 +10073,8 @@
     "synths"
    ],
    "synth_mode": "supersaw",
-   "groove_hint": "neurofunk_dnb"
+   "groove_hint": "neurofunk_dnb",
+   "lyric": "playful"
   },
   "silent_hill_fog": {
    "description": "Rusty industrial trip-hop beats, haunting trip-hop drones & lonely plucks",
@@ -9963,7 +10085,8 @@
     "cinematic"
    ],
    "synth_mode": "woodland_drone",
-   "groove_hint": "downtempo_trip_hop"
+   "groove_hint": "downtempo_trip_hop",
+   "lyric": "dark"
   },
   "elder_scrolls_tavern": {
    "description": "Fireside northern tavern lute plucks, warm choir & Nordic drum thuds",
@@ -9973,7 +10096,8 @@
     "orchestral"
    ],
    "synth_mode": "warm_ep",
-   "groove_hint": "nordic_skald_drum"
+   "groove_hint": "nordic_skald_drum",
+   "lyric": "mystic"
   },
   "mass_effect_synth": {
    "description": "Analogue 80s space-opera sawtooth arps, cosmic pads & orchestral swells",
@@ -9983,7 +10107,8 @@
     "cinematic"
    ],
    "synth_mode": "supersaw",
-   "groove_hint": "synthwave_drive"
+   "groove_hint": "synthwave_drive",
+   "lyric": "space"
   },
   "resident_evil_save_room": {
    "description": "Bittersweet safe-haven electric piano arpeggios & fragile ambient pads",
@@ -9992,7 +10117,8 @@
     "orchestral"
    ],
    "synth_mode": "warm_ep",
-   "groove_hint": "minimal_pulse"
+   "groove_hint": "minimal_pulse",
+   "lyric": "dark"
   },
   "bloodborne_gothic": {
    "description": "Victorian nightmare Cathedral choir, frenzied strings & blood-moon brass",
@@ -10003,7 +10129,8 @@
     "cinematic"
    ],
    "synth_mode": "organ_clock",
-   "groove_hint": "waltz_compound_feel"
+   "groove_hint": "waltz_compound_feel",
+   "lyric": "dark"
   },
   "journey_desert_wind": {
    "description": "Sweeping sand-dune cello melodies, shimmering harp & transcendent vocals",
@@ -10013,7 +10140,8 @@
     "orchestral"
    ],
    "synth_mode": "organ_clock",
-   "groove_hint": "minimal_pulse"
+   "groove_hint": "minimal_pulse",
+   "lyric": "nature"
   },
   "cuphead_1930s_jazz": {
    "description": "1930s big-band swing brass, ragtime stride plucks & snappy jazz ride",
@@ -10023,7 +10151,8 @@
     "orchestral"
    ],
    "synth_mode": "warm_ep",
-   "groove_hint": "jazz_ride_swing"
+   "groove_hint": "jazz_ride_swing",
+   "lyric": "playful"
   },
   "celeste_climb": {
    "description": "Intimate mountain-climb piano-synths, crystalline chiptune arps & emotional drive",
@@ -10043,7 +10172,8 @@
     "cinematic"
    ],
    "synth_mode": "organ_clock",
-   "groove_hint": "house_deep"
+   "groove_hint": "house_deep",
+   "lyric": "space"
   },
   "outer_wilds_campfire": {
    "description": "Cozy timber-hearth banjo plucks, whistling synth leads & cosmic warmth",
@@ -10053,7 +10183,8 @@
     "orchestral"
    ],
    "synth_mode": "warm_ep",
-   "groove_hint": "celtic_reel"
+   "groove_hint": "celtic_reel",
+   "lyric": "space"
   },
   "nier_automata_choral": {
    "description": "Post-human angelic polyphonic vocals, rapid acoustic arps & heavy drums",
@@ -10065,7 +10196,8 @@
     "cinematic"
    ],
    "synth_mode": "chime_arp",
-   "groove_hint": "cinematic_war"
+   "groove_hint": "cinematic_war",
+   "lyric": "mystic"
   },
   "castlevania_baroque": {
    "description": "Gothic vampire-hunter harpsichord arps, pipe organ & whipping rock drums",
@@ -10076,7 +10208,8 @@
     "cinematic"
    ],
    "synth_mode": "organ_clock",
-   "groove_hint": "chiptune_gallop"
+   "groove_hint": "chiptune_gallop",
+   "lyric": "dark"
   },
   "mega_man_nes": {
    "description": "Heroic 8-bit blue-bomber square leads, rapid bass arps & driving drums",
@@ -10086,7 +10219,8 @@
     "synths"
    ],
    "synth_mode": "chime_arp",
-   "groove_hint": "punk_skate_drive"
+   "groove_hint": "punk_skate_drive",
+   "lyric": "tech"
   },
   "final_fantasy_prelude": {
    "description": "Crystal-theme cascading harp arpeggios, noble brass & sweeping choir",
@@ -10096,7 +10230,8 @@
     "orchestral"
    ],
    "synth_mode": "chime_arp",
-   "groove_hint": "minimal_pulse"
+   "groove_hint": "minimal_pulse",
+   "lyric": "epic"
   },
   "animal_crossing_breeze": {
    "description": "Sunny island acoustic plucks, marimba-like chimes & relaxed afternoon groove",
@@ -10105,7 +10240,8 @@
     "synths"
    ],
    "synth_mode": "warm_ep",
-   "groove_hint": "bossa_nova"
+   "groove_hint": "bossa_nova",
+   "lyric": "nature"
   },
   "bioshock_art_deco": {
    "description": "Submerged 1950s Art-Deco string elegies, eerie brass & creaking hull booms",
@@ -10125,7 +10261,8 @@
     "synths"
    ],
    "synth_mode": "djent_chainsaw",
-   "groove_hint": "synthwave_drive"
+   "groove_hint": "synthwave_drive",
+   "lyric": "tech"
   },
   "katana_zero_synth": {
    "description": "Slow-motion chronos synthwave, razor-sharp electronic beats & noir pads",
@@ -10136,7 +10273,8 @@
     "cinematic"
    ],
    "synth_mode": "supersaw",
-   "groove_hint": "cyber_break"
+   "groove_hint": "cyber_break",
+   "lyric": "tech"
   },
   "ori_forest_light": {
    "description": "Luminous spirit-tree orchestra, soaring soprano choir & shimmering bells",
@@ -10147,7 +10285,8 @@
     "orchestral"
    ],
    "synth_mode": "chime_arp",
-   "groove_hint": "cinematic_war"
+   "groove_hint": "cinematic_war",
+   "lyric": "nature"
   },
   "frostpunk_ice_storm": {
    "description": "Frozen steam-generator brass, relentless ticking violins & sub-zero dread",
@@ -10158,7 +10297,8 @@
     "cinematic"
    ],
    "synth_mode": "imax_brass",
-   "groove_hint": "cinematic_war"
+   "groove_hint": "cinematic_war",
+   "lyric": "nature"
   },
   "hans_zimmer_braaam": {
    "description": "Tectonic low-brass braaams, colossal sub-impacts & ticking ostinato strings",
@@ -10170,7 +10310,8 @@
     "cinematic"
    ],
    "synth_mode": "imax_brass",
-   "groove_hint": "cinematic_war"
+   "groove_hint": "cinematic_war",
+   "lyric": "epic"
   },
   "studio_ghibli_wonder": {
    "description": "Hand-painted orchestral nostalgia, lyrical piano-chimes & soaring strings",
@@ -10191,7 +10332,8 @@
     "cinematic"
    ],
    "synth_mode": "supersaw",
-   "groove_hint": "halftime_doom"
+   "groove_hint": "halftime_doom",
+   "lyric": "tech"
   },
   "spaghetti_western": {
    "description": "High-noon desert standoff twang plucks, whistling choir & dramatic brass",
@@ -10202,7 +10344,8 @@
     "cinematic"
    ],
    "synth_mode": "imax_brass",
-   "groove_hint": "marching_snare_corps"
+   "groove_hint": "marching_snare_corps",
+   "lyric": "road"
   },
   "slasher_80s_synth": {
    "description": "1980s analog horror bass pulses, eerie high-pitched chimes & stalking dread",
@@ -10212,7 +10355,8 @@
     "cinematic"
    ],
    "synth_mode": "organ_clock",
-   "groove_hint": "ambient_heartbeat"
+   "groove_hint": "ambient_heartbeat",
+   "lyric": "dark"
   },
   "heist_caper_funk": {
    "description": "Slick vault-heist funk basslines, syncopated percussion & cool brass hits",
@@ -10223,7 +10367,8 @@
     "orchestral"
    ],
    "synth_mode": "warm_ep",
-   "groove_hint": "funk_syncopation"
+   "groove_hint": "funk_syncopation",
+   "lyric": "playful"
   },
   "documentary_nature": {
    "description": "Sweeping aerial wildlife strings, marimba pulses & uplifting choir",
@@ -10234,7 +10379,8 @@
     "orchestral"
    ],
    "synth_mode": "chime_arp",
-   "groove_hint": "minimal_pulse"
+   "groove_hint": "minimal_pulse",
+   "lyric": "nature"
   },
   "news_broadcast_urgency": {
    "description": "Breaking-news staccato string ostinato, crisp synth pulses & urgent timpani",
@@ -10245,7 +10391,8 @@
     "orchestral"
    ],
    "synth_mode": "supersaw",
-   "groove_hint": "four_on_floor"
+   "groove_hint": "four_on_floor",
+   "lyric": "road"
   },
   "kaiju_colossus": {
    "description": "Monstrous skyscraper-sized low brass, earth-shaking sub-booms & war drums",
@@ -10256,7 +10403,8 @@
     "cinematic"
    ],
    "synth_mode": "imax_brass",
-   "groove_hint": "taiko_thunder"
+   "groove_hint": "taiko_thunder",
+   "lyric": "epic"
   },
   "pirate_swashbuckler": {
    "description": "High-seas swashbuckling 6/8 jig strings, roaring brass & cannon percussion",
@@ -10267,7 +10415,8 @@
     "cinematic"
    ],
    "synth_mode": "imax_brass",
-   "groove_hint": "celtic_jig_feel"
+   "groove_hint": "celtic_jig_feel",
+   "lyric": "epic"
   },
   "samurai_duel": {
    "description": "Feudal showdown koto plucks, taiko thunder & razor-sharp bamboo silence",
@@ -10278,7 +10427,8 @@
     "cinematic"
    ],
    "synth_mode": "woodland_drone",
-   "groove_hint": "taiko_thunder"
+   "groove_hint": "taiko_thunder",
+   "lyric": "epic"
   },
   "victorian_mystery": {
    "description": "Gaslit London harpsichord clues, pizzicato strings & foggy intrigue",
@@ -10288,7 +10438,8 @@
     "orchestral"
    ],
    "synth_mode": "warm_ep",
-   "groove_hint": "waltz_compound_feel"
+   "groove_hint": "waltz_compound_feel",
+   "lyric": "mystic"
   },
   "space_opera_golden_age": {
    "description": "Golden-age symphonic starship fanfare, lush strings & heroic brass",
@@ -10299,7 +10450,8 @@
     "cinematic"
    ],
    "synth_mode": "imax_brass",
-   "groove_hint": "marching_snare_corps"
+   "groove_hint": "marching_snare_corps",
+   "lyric": "space"
   },
   "psychological_thriller": {
    "description": "Unsettling dissonant string tremolos, heartbeat sub-pulses & cold electronics",
@@ -10333,7 +10485,8 @@
     "orchestral"
    ],
    "synth_mode": "supersaw",
-   "groove_hint": "four_on_floor"
+   "groove_hint": "four_on_floor",
+   "lyric": "epic"
   },
   "retro_commercial_jingle": {
    "description": "Bright 1980s upbeat synth-pop chimes, bubbly bass & cheerful percussion",
@@ -10343,7 +10496,8 @@
     "synths"
    ],
    "synth_mode": "bot_vocoder",
-   "groove_hint": "astro_bot_hop"
+   "groove_hint": "astro_bot_hop",
+   "lyric": "playful"
   },
   "courtroom_drama": {
    "description": "Tense cross-examination string pulses, low piano notes & dramatic hits",
@@ -10364,7 +10518,8 @@
     "orchestral"
    ],
    "synth_mode": "imax_brass",
-   "groove_hint": "celtic_reel"
+   "groove_hint": "celtic_reel",
+   "lyric": "road"
   },
   "post_apocalyptic_road": {
    "description": "Wasteland rusted metal percussion, distorted bass drones & desolate strings",
@@ -10376,7 +10531,8 @@
     "cinematic"
    ],
    "synth_mode": "djent_chainsaw",
-   "groove_hint": "halftime_doom"
+   "groove_hint": "halftime_doom",
+   "lyric": "road"
   },
   "synthwave_outrun": {
    "description": "Midnight highway retro-1984 analog saw leads, arpeggios & gated drums",
@@ -10386,7 +10542,8 @@
     "synths"
    ],
    "synth_mode": "supersaw",
-   "groove_hint": "synthwave_drive"
+   "groove_hint": "synthwave_drive",
+   "lyric": "tech"
   },
   "lo_fi_hiphop": {
    "description": "Dusty study-beats warm electric piano chords, boom-bap drums & mellow bass",
@@ -10395,7 +10552,8 @@
     "synths"
    ],
    "synth_mode": "warm_ep",
-   "groove_hint": "boom_bap_classic"
+   "groove_hint": "boom_bap_classic",
+   "lyric": "road"
   },
   "liquid_drum_and_bass": {
    "description": "Smooth soulful atmospheric pads, rolling sub-bass & fast liquid breakbeats",
@@ -10471,7 +10629,8 @@
     "cinematic"
    ],
    "synth_mode": "djent_chainsaw",
-   "groove_hint": "metal_double_bass"
+   "groove_hint": "metal_double_bass",
+   "lyric": "epic"
   },
   "minimalist_piano": {
    "description": "Delicate neoclassical felt-piano arpeggios & intimate solo string warmth",
@@ -10513,7 +10672,8 @@
     "AH",
     "OH",
     "EE"
-   ]
+   ],
+   "lyric": "epic"
   },
   "blockbuster_awe": {
    "description": "Marvel-style sweeping ensemble climax & triumphant horn fanfare",
@@ -10543,7 +10703,8 @@
     "AH",
     "EE",
     "OH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "demonic_fury": {
    "description": "DOOM-style relentless Argent-metal aggression & low-tuned menace",
@@ -10573,7 +10734,8 @@
     "AH",
     "OH",
     "EH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "eldritch_terror": {
    "description": "Darkwood-style claustrophobic woodland dread & unsettling dissonance",
@@ -10602,7 +10764,8 @@
    "vowels": [
     "OO",
     "OH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "playful_bot": {
    "description": "Astro Bot-style joyful futuristic bounce, vocoder melodies & sparkle",
@@ -10632,7 +10795,8 @@
     "EE",
     "AH",
     "OO"
-   ]
+   ],
+   "lyric": "playful"
   },
   "overworld_whimsy": {
    "description": "Terraria-style adventurous daytime exploration & bright bouncy arps",
@@ -10662,7 +10826,8 @@
     "EE",
     "EH",
     "AH"
-   ]
+   ],
+   "lyric": "playful"
   },
   "dread": {
    "description": "Ominous, oppressive Phrygian low-end menace",
@@ -10692,7 +10857,8 @@
     "OO",
     "OH",
     "AH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "melancholy": {
    "description": "Wistful, bittersweet minor nostalgia",
@@ -10722,7 +10888,8 @@
     "OH",
     "OO",
     "EH"
-   ]
+   ],
+   "lyric": "sorrow"
   },
   "urgency": {
    "description": "High-stakes chase tempo with driving ostinatos",
@@ -10753,7 +10920,8 @@
     "EH",
     "EE",
     "AH"
-   ]
+   ],
+   "lyric": "road"
   },
   "mystery": {
    "description": "Enigmatic, unresolved whole-tone & Lydian wonder",
@@ -10783,7 +10951,8 @@
     "OO",
     "EE",
     "OH"
-   ]
+   ],
+   "lyric": "mystic"
   },
   "serenity": {
    "description": "Peaceful, floating sunlit Lydian calm",
@@ -10812,7 +10981,8 @@
     "AH",
     "OO",
     "EH"
-   ]
+   ],
+   "lyric": "love"
   },
   "triumph": {
    "description": "Victorious, radiant major fanfare & soaring choir",
@@ -10842,7 +11012,8 @@
     "AH",
     "EE",
     "OH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "cosmic": {
    "description": "Vast interstellar awe with shimmering harmonic tails",
@@ -10872,7 +11043,8 @@
     "OO",
     "AH",
     "EE"
-   ]
+   ],
+   "lyric": "space"
   },
   "rage": {
    "description": "Aggressive, distorted industrial & Locrian fury",
@@ -10902,7 +11074,8 @@
     "AH",
     "EH",
     "EE"
-   ]
+   ],
+   "lyric": "dark"
   },
   "sorrow": {
    "description": "Deep tragic elegy with slow descending strings",
@@ -10932,7 +11105,8 @@
     "OO",
     "OH",
     "AH"
-   ]
+   ],
+   "lyric": "sorrow"
   },
   "euphoria": {
    "description": "Uplifting, ecstatic festival energy and bright plucks",
@@ -10962,7 +11136,8 @@
     "EE",
     "AH",
     "EH"
-   ]
+   ],
+   "lyric": "playful"
   },
   "paranoia": {
    "description": "Unstable octatonic tension and erratic stutters",
@@ -10992,7 +11167,8 @@
     "EE",
     "EH",
     "OO"
-   ]
+   ],
+   "lyric": "dark"
   },
   "nostalgia": {
    "description": "Warm, golden-hour Mixolydian memory",
@@ -11022,7 +11198,8 @@
     "OH",
     "AH",
     "EH"
-   ]
+   ],
+   "lyric": "road"
   },
   "stealth": {
    "description": "Taut, minimal espionage pulse with muted plucks",
@@ -11051,7 +11228,8 @@
    "vowels": [
     "OO",
     "OH"
-   ]
+   ],
+   "lyric": "mystic"
   },
   "sacred": {
    "description": "Cathedral choir reverence and ancient modal fifths",
@@ -11080,7 +11258,8 @@
     "AH",
     "OH",
     "OO"
-   ]
+   ],
+   "lyric": "mystic"
   },
   "cyber_noir": {
    "description": "Rain-slicked synthwave melancholy & neon bass",
@@ -11110,7 +11289,8 @@
     "OH",
     "EE",
     "OO"
-   ]
+   ],
+   "lyric": "tech"
   },
   "boss_fight": {
    "description": "Relentless Hungarian-minor orchestral & synth onslaught",
@@ -11140,7 +11320,8 @@
     "AH",
     "EH",
     "EE"
-   ]
+   ],
+   "lyric": "epic"
   },
   "wonder": {
    "description": "Childlike discovery with sparkling harp & bells",
@@ -11170,7 +11351,8 @@
     "EE",
     "AH",
     "OO"
-   ]
+   ],
+   "lyric": "dream"
   },
   "desolation": {
    "description": "Barren wasteland wind, sparse sub-booms & hollow tones",
@@ -11199,7 +11381,8 @@
    "vowels": [
     "OO",
     "OH"
-   ]
+   ],
+   "lyric": "sorrow"
   },
   "rebellion": {
    "description": "Defiant, gritty driving groove with anthemic hooks",
@@ -11229,7 +11412,8 @@
     "EH",
     "AH",
     "OH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "hypnotic": {
    "description": "Trance-inducing circular polyrhythms & modal drift",
@@ -11259,7 +11443,8 @@
     "AH",
     "OO",
     "EE"
-   ]
+   ],
+   "lyric": "dream"
   },
   "ancient_ritual": {
    "description": "Mystical double-harmonic chanting & heavy tribal drums",
@@ -11289,7 +11474,8 @@
     "AH",
     "OH",
     "OO"
-   ]
+   ],
+   "lyric": "mystic"
   },
   "playful": {
    "description": "Bouncy, mischievous staccato plucks and upbeat swing",
@@ -11319,7 +11505,8 @@
     "EE",
     "EH",
     "AH"
-   ]
+   ],
+   "lyric": "playful"
   },
   "zen": {
    "description": "Meditative plucked stillness & spacious harmonic decay",
@@ -11347,7 +11534,8 @@
    "vowels": [
     "OO",
     "AH"
-   ]
+   ],
+   "lyric": "dream"
   },
   "apocalypse": {
    "description": "Cataclysmic brass, sub-drops & dissonant choir",
@@ -11377,7 +11565,8 @@
     "AH",
     "OH",
     "OO"
-   ]
+   ],
+   "lyric": "dark"
   },
   "velocity": {
    "description": "Aerodynamic liquid drum-and-bass momentum",
@@ -11407,7 +11596,8 @@
     "EE",
     "AH",
     "OH"
-   ]
+   ],
+   "lyric": "road"
   },
   "determination": {
    "description": "Steady, resolute forward drive rising against the odds",
@@ -11437,7 +11627,8 @@
     "AH",
     "EH",
     "OH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "heartbreak": {
    "description": "Fragile, intimate minor cadence with tender vocal sighs",
@@ -11466,7 +11657,8 @@
     "OO",
     "OH",
     "AH"
-   ]
+   ],
+   "lyric": "sorrow"
   },
   "ascension": {
    "description": "Transcendent climactic build into luminous high choir",
@@ -11496,7 +11688,8 @@
     "AH",
     "EE",
     "OH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "claustrophobia": {
    "description": "Closing walls, suffocating half-step loops & tight dry acoustics",
@@ -11525,7 +11718,8 @@
    "vowels": [
     "OO",
     "EH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "madness": {
    "description": "Fractured sanity, erratic interval leaps & spiraling dissonance",
@@ -11555,7 +11749,8 @@
     "EE",
     "AH",
     "EH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "grief": {
    "description": "Heavy inconsolable mourning with weeping appoggiaturas",
@@ -11584,7 +11779,8 @@
    "vowels": [
     "OO",
     "OH"
-   ]
+   ],
+   "lyric": "sorrow"
   },
   "betrayal": {
    "description": "Sudden knife-twist harmonic shift from trust into bitter minor",
@@ -11614,7 +11810,8 @@
     "OH",
     "EH",
     "AH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "haunted": {
    "description": "Spectral ghostly whispers, distant bells & eerie modal drift",
@@ -11643,7 +11840,8 @@
    "vowels": [
     "OO",
     "EE"
-   ]
+   ],
+   "lyric": "dark"
   },
   "doom_impending": {
    "description": "Inevitable approaching catastrophe with relentless low brass",
@@ -11672,7 +11870,8 @@
    "vowels": [
     "OH",
     "AH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "cold_calculation": {
    "description": "Emotionless tactical precision & clockwork geometric arps",
@@ -11701,7 +11900,8 @@
    "vowels": [
     "OO",
     "EH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "fever_dream": {
    "description": "Surreal disorienting whole-tone haze & warping rhythmic pulses",
@@ -11731,7 +11931,8 @@
     "OO",
     "AH",
     "EE"
-   ]
+   ],
+   "lyric": "dream"
   },
   "nihilism": {
    "description": "Bleak, hollow void devoid of warmth or resolution",
@@ -11760,7 +11961,8 @@
    "vowels": [
     "OO",
     "OH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "stalker_tension": {
    "description": "Silent footsteps in the dark, nervous heartbeats & sudden freezes",
@@ -11789,7 +11991,8 @@
    "vowels": [
     "OO",
     "EH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "abyssal_terror": {
    "description": "Crushing deep-ocean trench pressure & leviathan sub-bass groans",
@@ -11818,7 +12021,8 @@
    "vowels": [
     "OO",
     "OH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "broken_trust": {
    "description": "Bitter disillusionment with jagged minor-second clashes",
@@ -11847,7 +12051,8 @@
    "vowels": [
     "OH",
     "EH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "mourning": {
    "description": "Solemn ceremonial farewell with sustained brass & choir",
@@ -11877,7 +12082,8 @@
     "OH",
     "OO",
     "AH"
-   ]
+   ],
+   "lyric": "sorrow"
   },
   "suffocation": {
    "description": "Tight, breathless rhythmic constriction & claustrophobic drones",
@@ -11906,7 +12112,8 @@
    "vowels": [
     "OO",
     "EH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "cursed": {
    "description": "Ancient hexed bloodline with Byzantine augmented seconds",
@@ -11936,7 +12143,8 @@
     "AH",
     "OH",
     "OO"
-   ]
+   ],
+   "lyric": "dark"
   },
   "hollow_emptiness": {
    "description": "Numb, wind-swept isolation with sparse fifths & long silence",
@@ -11965,7 +12173,8 @@
    "vowels": [
     "OO",
     "OH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "nightmare_chase": {
    "description": "Frantic fleeing through shifting corridors with relentless percussion",
@@ -11995,7 +12204,8 @@
     "EE",
     "EH",
     "AH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "uncanny_valley": {
    "description": "Almost-human synthetic smiles warped by micro-dissonance",
@@ -12025,7 +12235,8 @@
     "EE",
     "OO",
     "EH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "melancholic_rain": {
    "description": "Soft midnight drizzle on windowpanes with lo-fi minor sevenths",
@@ -12055,7 +12266,8 @@
     "OO",
     "OH",
     "EH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "terminal_fate": {
    "description": "Final hourglass sands falling with tragic romantic grandeur",
@@ -12085,7 +12297,8 @@
     "OH",
     "AH",
     "OO"
-   ]
+   ],
+   "lyric": "dark"
   },
   "sinister_whisper": {
    "description": "Conspiratorial shadows, creeping basslines & muted staccato hints",
@@ -12114,7 +12327,8 @@
    "vowels": [
     "OO",
     "EE"
-   ]
+   ],
+   "lyric": "dark"
   },
   "grim_resolve": {
    "description": "Stoic, battle-scarred determination marching into the storm",
@@ -12143,7 +12357,8 @@
    "vowels": [
     "OH",
     "AH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "decay": {
    "description": "Corroding machinery, detuned echoes & crumbling harmonic structures",
@@ -12173,7 +12388,8 @@
     "OO",
     "OH",
     "EH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "obsessive_dread": {
    "description": "Relentless four-note fixation escalating toward psychological break",
@@ -12202,7 +12418,8 @@
    "vowels": [
     "EE",
     "OH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "forgotten_ruins": {
    "description": "Overgrown ancient temple pillars, echoing flutes & timeless stillness",
@@ -12232,7 +12449,8 @@
     "AH",
     "OO",
     "OH"
-   ]
+   ],
+   "lyric": "sorrow"
   },
   "adrenaline": {
    "description": "Pure bloodstream rush, rapid breakbeats & high-voltage synth leads",
@@ -12262,7 +12480,8 @@
     "EE",
     "AH",
     "EH"
-   ]
+   ],
+   "lyric": "road"
   },
   "last_stand": {
    "description": "Outnumbered heroes holding the line with tragic choir & war drums",
@@ -12292,7 +12511,8 @@
     "AH",
     "OH",
     "EE"
-   ]
+   ],
+   "lyric": "epic"
   },
   "duel_honor": {
    "description": "Focused one-on-one blade standoff with taut rhythmic precision",
@@ -12321,7 +12541,8 @@
    "vowels": [
     "AH",
     "EH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "stealth_infiltration": {
    "description": "Laser-grid sneaking, muted bass pulses & crisp electronic ticks",
@@ -12350,7 +12571,8 @@
    "vowels": [
     "OO",
     "EH"
-   ]
+   ],
+   "lyric": "road"
   },
   "chase_panic": {
    "description": "Breathless sprint through crowded alleys with frantic syncopation",
@@ -12380,7 +12602,8 @@
     "EH",
     "EE",
     "AH"
-   ]
+   ],
+   "lyric": "road"
   },
   "cataclysm": {
    "description": "World-shattering eruption of brass, sub-booms & choir fury",
@@ -12409,7 +12632,8 @@
    "vowels": [
     "AH",
     "OH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "berserker": {
    "description": "Unstoppable rage-fueled onslaught with distorted double-bass kicks",
@@ -12438,7 +12662,8 @@
    "vowels": [
     "AH",
     "EH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "vanguard_march": {
    "description": "Armored legion advancing in lockstep with brass & snare corps",
@@ -12467,7 +12692,8 @@
    "vowels": [
     "OH",
     "AH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "unstoppable_force": {
    "description": "Colossal juggernaut momentum crushing every obstacle in its path",
@@ -12496,7 +12722,8 @@
    "vowels": [
     "AH",
     "OH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "guerrilla_ambush": {
    "description": "Sudden explosive strike from dense jungle polyrhythms",
@@ -12525,7 +12752,8 @@
    "vowels": [
     "AH",
     "EH"
-   ]
+   ],
+   "lyric": "road"
   },
   "gladiator_arena": {
    "description": "Roaring coliseum crowd, pounding war drums & triumphant brass",
@@ -12555,7 +12783,8 @@
     "AH",
     "OH",
     "EE"
-   ]
+   ],
+   "lyric": "epic"
   },
   "siege_defense": {
    "description": "Fortress walls under fire with urgent ostinatos & heavy timpani",
@@ -12585,7 +12814,8 @@
     "OH",
     "AH",
     "EH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "tactical_breach": {
    "description": "High-tech door breach with sub-drops & razor-sharp industrial synths",
@@ -12614,7 +12844,8 @@
    "vowels": [
     "EH",
     "OO"
-   ]
+   ],
+   "lyric": "epic"
   },
   "overdrive": {
    "description": "Redline engine speed with soaring supersaws & relentless four-on-floor",
@@ -12644,7 +12875,8 @@
     "EE",
     "AH",
     "EH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "apex_predator": {
    "description": "Cold, lethal hunter closing in with heavy halftime bass & metallic clicks",
@@ -12673,7 +12905,8 @@
    "vowels": [
     "OO",
     "OH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "final_gambit": {
    "description": "All-or-nothing decisive move with soaring anime-style royal road cadence",
@@ -12703,7 +12936,8 @@
     "AH",
     "EE",
     "OH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "war_drums": {
    "description": "Primal thunderous percussion ensemble driving warriors forward",
@@ -12732,7 +12966,8 @@
    "vowels": [
     "OH",
     "AH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "sword_clash": {
    "description": "Sparks flying in rapid blade exchanges & agile odd-meter rhythms",
@@ -12762,7 +12997,8 @@
     "EH",
     "EE",
     "AH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "revenge": {
    "description": "Cold, vengeful fury burning with dark harmonic minor brass",
@@ -12791,7 +13027,8 @@
    "vowels": [
     "AH",
     "OH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "defiance": {
    "description": "Refusing to kneel with gritty blues-rock hooks & stomp beats",
@@ -12821,7 +13058,8 @@
     "EH",
     "AH",
     "OH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "high_stakes": {
    "description": "Ticking clock tension with escalating trailer-rise chord climbs",
@@ -12850,7 +13088,8 @@
    "vowels": [
     "EH",
     "OH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "countdown_crisis": {
    "description": "Final 30 seconds to detonation with frantic arps & sirens",
@@ -12879,7 +13118,8 @@
    "vowels": [
     "EE",
     "EH"
-   ]
+   ],
+   "lyric": "road"
   },
   "victory_lap": {
    "description": "Celebratory stadium confetti, bright major brass & joyful bounce",
@@ -12909,7 +13149,8 @@
     "AH",
     "EE",
     "OH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "knightly_oath": {
    "description": "Chivalric honor, noble Dorian strings & ceremonial brass",
@@ -12939,7 +13180,8 @@
     "OH",
     "AH",
     "EE"
-   ]
+   ],
+   "lyric": "epic"
   },
   "titan_awakening": {
    "description": "Ancient mountain-sized colossus rising from slumber in slow motion",
@@ -12969,7 +13211,8 @@
     "OH",
     "AH",
     "OO"
-   ]
+   ],
+   "lyric": "epic"
   },
   "bittersweet": {
    "description": "Smiling through tears with nostalgic major-seventh & minor turns",
@@ -12999,7 +13242,8 @@
     "OH",
     "AH",
     "EH"
-   ]
+   ],
+   "lyric": "sorrow"
   },
   "longing": {
    "description": "Yearning across vast distance with reaching upward intervals",
@@ -13029,7 +13273,8 @@
     "OH",
     "OO",
     "AH"
-   ]
+   ],
+   "lyric": "sorrow"
   },
   "redemption": {
    "description": "Rising out of darkness into radiant Lydian forgiveness",
@@ -13059,7 +13304,8 @@
     "AH",
     "EE",
     "OH"
-   ]
+   ],
+   "lyric": "love"
   },
   "innocence": {
    "description": "Pure, unspoiled music-box simplicity & gentle major pentatonics",
@@ -13089,7 +13335,8 @@
     "EE",
     "AH",
     "OO"
-   ]
+   ],
+   "lyric": "love"
   },
   "tenderness": {
    "description": "Warm, comforting embrace with soft strings & intimate piano-chimes",
@@ -13118,7 +13365,8 @@
     "OO",
     "AH",
     "OH"
-   ]
+   ],
+   "lyric": "love"
   },
   "regret": {
    "description": "Looking back at choices made with descending minor cadences",
@@ -13148,7 +13396,8 @@
     "OH",
     "OO",
     "EH"
-   ]
+   ],
+   "lyric": "sorrow"
   },
   "solitude": {
    "description": "Quiet, reflective aloneness under open skies",
@@ -13177,7 +13426,8 @@
    "vowels": [
     "OO",
     "OH"
-   ]
+   ],
+   "lyric": "sorrow"
   },
   "hope_dawning": {
    "description": "First golden rays of sunrise breaking through night clouds",
@@ -13207,7 +13457,8 @@
     "AH",
     "EE",
     "OH"
-   ]
+   ],
+   "lyric": "love"
   },
   "forgiveness": {
    "description": "Letting go of pain with warm plagal resolutions & choir",
@@ -13236,7 +13487,8 @@
     "AH",
     "OO",
     "OH"
-   ]
+   ],
+   "lyric": "love"
   },
   "devotion": {
    "description": "Steadfast spiritual loyalty with lush romantic harmonies",
@@ -13266,7 +13518,8 @@
     "AH",
     "OH",
     "EE"
-   ]
+   ],
+   "lyric": "love"
   },
   "quiet_pride": {
    "description": "Humble, earned dignity after a long journey",
@@ -13295,7 +13548,8 @@
    "vowels": [
     "OH",
     "AH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "farewell": {
    "description": "Parting at the station platform with gentle, lingering strings",
@@ -13325,7 +13579,8 @@
     "OH",
     "AH",
     "OO"
-   ]
+   ],
+   "lyric": "sorrow"
   },
   "reunion": {
    "description": "Joyful embrace after years apart with swelling strings & bells",
@@ -13355,7 +13610,8 @@
     "AH",
     "EE",
     "OH"
-   ]
+   ],
+   "lyric": "love"
   },
   "vulnerability": {
    "description": "Exposed, fragile honesty with delicate sparse notes",
@@ -13385,7 +13641,8 @@
     "OO",
     "EH",
     "OH"
-   ]
+   ],
+   "lyric": "love"
   },
   "tranquility": {
    "description": "Still mountain lake reflecting clouds in pure pentatonic peace",
@@ -13413,7 +13670,8 @@
    "vowels": [
     "OO",
     "AH"
-   ]
+   ],
+   "lyric": "dream"
   },
   "awakening": {
    "description": "Opening eyes to a vast new world with blooming harmonic layers",
@@ -13443,7 +13701,8 @@
     "AH",
     "OO",
     "EE"
-   ]
+   ],
+   "lyric": "dream"
   },
   "compassion": {
    "description": "Deep empathy and gentle warmth carried by lyrical cellos & choir",
@@ -13472,7 +13731,8 @@
     "OH",
     "AH",
     "OO"
-   ]
+   ],
+   "lyric": "love"
   },
   "wistful_autumn": {
    "description": "Falling amber leaves, crisp evening air & jazz-tinged nostalgia",
@@ -13502,7 +13762,8 @@
     "OH",
     "EH",
     "OO"
-   ]
+   ],
+   "lyric": "sorrow"
   },
   "starlight_lullaby": {
    "description": "Gentle nocturnal cradle song with twinkling celesta-like chimes",
@@ -13531,7 +13792,8 @@
    "vowels": [
     "OO",
     "AH"
-   ]
+   ],
+   "lyric": "love"
   },
   "sacred_vow": {
    "description": "Unbreakable solemn promise beneath cathedral arches",
@@ -13560,7 +13822,8 @@
     "AH",
     "OH",
     "OO"
-   ]
+   ],
+   "lyric": "love"
   },
   "cyber_utopia": {
    "description": "Gleaming futuristic skyline, sparkling arpeggios & euphoric synths",
@@ -13590,7 +13853,8 @@
     "EE",
     "AH",
     "OO"
-   ]
+   ],
+   "lyric": "space"
   },
   "alien_weirdness": {
    "description": "Extraterrestrial geometry, enigmatic intervals & fractured rhythms",
@@ -13620,7 +13884,8 @@
     "EE",
     "OO",
     "EH"
-   ]
+   ],
+   "lyric": "space"
   },
   "time_dilation": {
    "description": "Relativistic gravity well stretching ticks into colossal organ waves",
@@ -13650,7 +13915,8 @@
     "OO",
     "OH",
     "AH"
-   ]
+   ],
+   "lyric": "space"
   },
   "whimsical_chaos": {
    "description": "Mischievous goblin workshop with bouncing staccato & playful jumps",
@@ -13680,7 +13946,8 @@
     "EE",
     "EH",
     "AH"
-   ]
+   ],
+   "lyric": "playful"
   },
   "triumphant_return": {
    "description": "Homecoming parade with triumphant brass fanfare & cheering choir",
@@ -13710,7 +13977,8 @@
     "AH",
     "EE",
     "OH"
-   ]
+   ],
+   "lyric": "epic"
   },
   "transcendence": {
    "description": "Dissolving beyond physical bounds into luminous harmonic resonance",
@@ -13740,7 +14008,8 @@
     "AH",
     "EE",
     "OO"
-   ]
+   ],
+   "lyric": "space"
   },
   "tavern_merriment": {
    "description": "Clinking tankards, lively fiddle jigs & warm hearthside camaraderie",
@@ -13770,7 +14039,8 @@
     "AH",
     "OH",
     "EH"
-   ]
+   ],
+   "lyric": "playful"
   },
   "clockwork_precision": {
    "description": "Interlocking brass gears, Baroque counterpoint & crisp mechanical ticks",
@@ -13799,7 +14069,8 @@
    "vowels": [
     "EE",
     "EH"
-   ]
+   ],
+   "lyric": "tech"
   },
   "neon_midnight": {
    "description": "Cruising empty wet boulevards under glowing magenta & cyan signs",
@@ -13829,7 +14100,8 @@
     "OH",
     "EE",
     "OO"
-   ]
+   ],
+   "lyric": "tech"
   },
   "astral_projection": {
    "description": "Floating weightlessly above the earth through shimmering starfields",
@@ -13858,7 +14130,8 @@
     "OO",
     "EE",
     "AH"
-   ]
+   ],
+   "lyric": "space"
   },
   "ancient_prophecy": {
    "description": "Oracle tablets speaking in mysterious phrygian-dominant cadences",
@@ -13888,7 +14161,8 @@
     "AH",
     "OH",
     "OO"
-   ]
+   ],
+   "lyric": "mystic"
   },
   "mischief": {
    "description": "Sly tiptoeing pizzicato, chromatic winks & playful swing",
@@ -13917,7 +14191,8 @@
    "vowels": [
     "EE",
     "EH"
-   ]
+   ],
+   "lyric": "playful"
   },
   "festival_carnival": {
    "description": "Vibrant street parade, samba percussion & dazzling brass melodies",
@@ -13947,7 +14222,8 @@
     "AH",
     "EE",
     "OH"
-   ]
+   ],
+   "lyric": "playful"
   },
   "desert_mirage": {
    "description": "Shimmering heatwaves over golden dunes with Hijaz & Persian modes",
@@ -13977,7 +14253,8 @@
     "AH",
     "EH",
     "OH"
-   ]
+   ],
+   "lyric": "dark"
   },
   "arctic_aurora": {
    "description": "Crystalline polar lights dancing across silent glacial snowfields",
@@ -14007,7 +14284,8 @@
     "EE",
     "OO",
     "AH"
-   ]
+   ],
+   "lyric": "nature"
   },
   "deep_ocean_calm": {
    "description": "Sunbeams filtering through turquoise coral reefs in serene motion",
@@ -14037,7 +14315,8 @@
     "OO",
     "AH",
     "OH"
-   ]
+   ],
+   "lyric": "nature"
   }
  },
  "qualities": {
