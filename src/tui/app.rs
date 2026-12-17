@@ -811,7 +811,7 @@ impl App {
             return;
         }
         let seed = self.form().text("seed").to_string();
-        let stem = format!("vespera_{}_{seed}", self.tab.slug());
+        let stem = format!("studio_{}_{seed}", self.tab.slug());
         let base = self.out_dir.join(stem);
         let job = match self.tab {
             Tab::Audio => {

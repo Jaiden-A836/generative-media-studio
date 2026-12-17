@@ -250,7 +250,7 @@ fn audio_composes_and_draws_stems() {
     press(&mut app, 'e');
     wait_idle(&mut app);
     assert!(app.status.text.starts_with("Wrote"), "{}", app.status.text);
-    assert!(app.out_dir.join("vespera_audio_5.wav").exists());
+    assert!(app.out_dir.join("studio_audio_5.wav").exists());
 }
 
 #[test]
@@ -277,9 +277,9 @@ fn studio_builds_a_production_and_exports_it() {
     wait_idle(&mut app);
     assert!(app.status.text.starts_with("Wrote"), "{}", app.status.text);
     for file in [
-        "vespera_studio_3.wav",
-        "vespera_studio_3.md",
-        "vespera_studio_3.vespera.json",
+        "studio_studio_3.wav",
+        "studio_studio_3.md",
+        "studio_studio_3.studio.json",
     ] {
         assert!(app.out_dir.join(file).exists(), "missing {file}");
     }

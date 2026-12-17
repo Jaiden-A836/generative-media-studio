@@ -56,7 +56,7 @@ pub fn draw(frame: &mut Frame, app: &App) {
 
 fn draw_tabs(app: &App, area: Rect, buf: &mut Buffer) {
     let mut spans = vec![
-        Span::styled(" VESPERA ", theme::bold()),
+        Span::styled(" GENERATIVE MEDIA STUDIO ", theme::bold()),
         Span::styled("\u{2502} ", theme::dim()),
     ];
     for tab in Tab::ALL {
