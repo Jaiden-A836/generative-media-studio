@@ -1,0 +1,713 @@
+{
+ "formats": {
+  "scene": {
+   "description": "Single dramatic scene with focused 3D blocking and beat escalation",
+   "acts": [
+    "SETUP",
+    "TURN",
+    "BUTTON"
+   ],
+   "default_beats": 8,
+   "cast_size": [
+    2,
+    3
+   ],
+   "branch_points": 0,
+   "episodes": 1
+  },
+  "cutscene": {
+   "description": "Interactive game-style cinematic cutscene with branching choice forks",
+   "acts": [
+    "ESTABLISH",
+    "CONFRONTATION",
+    "CHOICE_FORK",
+    "REVEAL",
+    "CLIFFHANGER"
+   ],
+   "default_beats": 12,
+   "cast_size": [
+    2,
+    4
+   ],
+   "branch_points": 2,
+   "episodes": 1
+  },
+  "show": {
+   "description": "Episodic TV episode with cold open, A/B tension waves, and tag",
+   "acts": [
+    "COLD_OPEN",
+    "ACT_I",
+    "ACT_II",
+    "CLIMAX",
+    "TAG"
+   ],
+   "default_beats": 16,
+   "cast_size": [
+    3,
+    5
+   ],
+   "branch_points": 1,
+   "episodes": 1
+  },
+  "season": {
+   "description": "Multi-episode serialized arc with persistent world continuity and payoffs",
+   "acts": [
+    "COLD_OPEN",
+    "RISING",
+    "MIDPOINT",
+    "CLIMAX",
+    "EPISODE_TAG"
+   ],
+   "default_beats": 10,
+   "cast_size": [
+    4,
+    6
+   ],
+   "branch_points": 1,
+   "episodes": 3
+  },
+  "movie": {
+   "description": "Feature-film 6-movement narrative arc from inciting incident to resolution",
+   "acts": [
+    "INCITING",
+    "RISING",
+    "MIDPOINT",
+    "CRISIS",
+    "CLIMAX",
+    "RESOLUTION"
+   ],
+   "default_beats": 22,
+   "cast_size": [
+    3,
+    6
+   ],
+   "branch_points": 1,
+   "episodes": 1
+  }
+ },
+ "genres": {
+  "sci_fi_noir": {
+   "description": "Rain-slicked megacities, corporate conspiracies, and moral ambiguity",
+   "tension_bias": 0.68,
+   "mystery_bias": 0.85,
+   "pacing": 0.55,
+   "weather_pool": [
+    "rain",
+    "fog",
+    "clear"
+   ],
+   "environment": "cyber_city",
+   "palette": "neon_noir",
+   "factions": [
+    "Helios Directorate",
+    "Null-Sector Syndicate",
+    "Civic Auditors"
+   ],
+   "macguffins": [
+    "encrypted neural core",
+    "black-site ledger",
+    "synthetic memory key",
+    "orbital override"
+   ],
+   "locations": [
+    "Neon Transit Deck",
+    "Sub-Level Archive",
+    "Rainy Rooftop Helipad",
+    "Glass Spire Atrium"
+   ]
+  },
+  "dark_fantasy": {
+   "description": "Cursed kingdoms, fractured oaths, and ancient eldritch relics",
+   "tension_bias": 0.74,
+   "mystery_bias": 0.72,
+   "pacing": 0.48,
+   "weather_pool": [
+    "ash",
+    "fog",
+    "snow"
+   ],
+   "environment": "ruined_citadel",
+   "palette": "ashen_gothic",
+   "factions": [
+    "Ashen Order",
+    "Hollow Crown",
+    "Vigil of Salt"
+   ],
+   "macguffins": [
+    "shattered crown",
+    "blood-inked treaty",
+    "obsidian reliquary",
+    "warden's sigil"
+   ],
+   "locations": [
+    "Crumbling Nave",
+    "Ash-Choked Courtyard",
+    "Catacomb Bridge",
+    "Throne of Cinders"
+   ]
+  },
+  "thriller": {
+   "description": "Ticking-clock espionage, double-crosses, and claustrophobic standoffs",
+   "tension_bias": 0.84,
+   "mystery_bias": 0.78,
+   "pacing": 0.78,
+   "weather_pool": [
+    "rain",
+    "clear",
+    "fog"
+   ],
+   "environment": "brutalist_corridor",
+   "palette": "cold_steel",
+   "factions": [
+    "Section Nine",
+    "Geneva Brokers",
+    "Internal Compliance"
+   ],
+   "macguffins": [
+    "diplomatic cipher",
+    "satellite killswitch",
+    "redacted dossier",
+    "biometric key"
+   ],
+   "locations": [
+    "Safe House Basement",
+    "Diplomatic Garage",
+    "Server Vault",
+    "Border Checkpoint"
+   ]
+  },
+  "space_opera": {
+   "description": "Starship bridges, interstellar diplomacy, and cosmic anomalies",
+   "tension_bias": 0.65,
+   "mystery_bias": 0.7,
+   "pacing": 0.62,
+   "weather_pool": [
+    "stars",
+    "clear"
+   ],
+   "environment": "orbital_deck",
+   "palette": "cobalt_amber",
+   "factions": [
+    "Concord Fleet",
+    "Outer Rim Guild",
+    "Heliopause Watch"
+   ],
+   "macguffins": [
+    "jump-gate coordinates",
+    "star-chart relic",
+    "reactor core",
+    "treaty beacon"
+   ],
+   "locations": [
+    "Observation Bridge",
+    "Airlock Bay 4",
+    "Hologram War Room",
+    "Drift-Station Hull"
+   ]
+  },
+  "western_frontier": {
+   "description": "Sun-bleached standoffs, buried debts, and dusty borderlands",
+   "tension_bias": 0.7,
+   "mystery_bias": 0.45,
+   "pacing": 0.42,
+   "weather_pool": [
+    "dust",
+    "clear"
+   ],
+   "environment": "canyon_ridge",
+   "palette": "ochre_dusk",
+   "factions": [
+    "Iron Rail Company",
+    "Red Mesa Riders",
+    "Territorial Marshals"
+   ],
+   "macguffins": [
+    "land deed",
+    "iron strongbox",
+    "bounty warrant",
+    "silver compass"
+   ],
+   "locations": [
+    "Red Rock Overlook",
+    "Abandoned Rail Depot",
+    "Dusty Saloon Porch",
+    "Canyon Wash"
+   ]
+  },
+  "psychological_horror": {
+   "description": "Unreliable perception, creeping dread, and isolated interiors",
+   "tension_bias": 0.88,
+   "mystery_bias": 0.9,
+   "pacing": 0.35,
+   "weather_pool": [
+    "fog",
+    "rain",
+    "ash"
+   ],
+   "environment": "mist_forest",
+   "palette": "sickly_emerald",
+   "factions": [
+    "Blackwood Clinic",
+    "Night Watchers",
+    "The Estate"
+   ],
+   "macguffins": [
+    "unmarked cassette",
+    "brass cellar key",
+    "torn patient file",
+    "mirror shard"
+   ],
+   "locations": [
+    "Fogbound Clearing",
+    "Locked Ward Hall",
+    "Flooded Cellar",
+    "Watchtower Loft"
+   ]
+  }
+ },
+ "tones": {
+  "tragic": {
+   "tension_curve": [
+    0.35,
+    0.95,
+    0.82
+   ],
+   "cut_rate": 0.45,
+   "dutch_prob": 0.18,
+   "contrast": 1.15
+  },
+  "heroic": {
+   "tension_curve": [
+    0.25,
+    0.9,
+    0.4
+   ],
+   "cut_rate": 0.7,
+   "dutch_prob": 0.08,
+   "contrast": 1.08
+  },
+  "paranoid": {
+   "tension_curve": [
+    0.55,
+    0.98,
+    0.9
+   ],
+   "cut_rate": 0.65,
+   "dutch_prob": 0.38,
+   "contrast": 1.25
+  },
+  "melancholic": {
+   "tension_curve": [
+    0.2,
+    0.68,
+    0.45
+   ],
+   "cut_rate": 0.3,
+   "dutch_prob": 0.1,
+   "contrast": 0.95
+  },
+  "relentless": {
+   "tension_curve": [
+    0.65,
+    1.0,
+    0.85
+   ],
+   "cut_rate": 0.9,
+   "dutch_prob": 0.28,
+   "contrast": 1.22
+  },
+  "enigmatic": {
+   "tension_curve": [
+    0.3,
+    0.8,
+    0.75
+   ],
+   "cut_rate": 0.4,
+   "dutch_prob": 0.22,
+   "contrast": 1.1
+  }
+ },
+ "palettes": {
+  "neon_noir": {
+   "sky_top": [
+    8,
+    12,
+    26
+   ],
+   "sky_bot": [
+    26,
+    46,
+    72
+   ],
+   "ground": [
+    14,
+    18,
+    28
+   ],
+   "accent": [
+    0,
+    210,
+    225
+   ],
+   "rim": [
+    255,
+    70,
+    140
+   ],
+   "silhouette": [
+    12,
+    14,
+    20
+   ],
+   "fog": [
+    28,
+    48,
+    70
+   ]
+  },
+  "ashen_gothic": {
+   "sky_top": [
+    16,
+    14,
+    18
+   ],
+   "sky_bot": [
+    62,
+    50,
+    48
+   ],
+   "ground": [
+    24,
+    20,
+    20
+   ],
+   "accent": [
+    215,
+    130,
+    70
+   ],
+   "rim": [
+    235,
+    185,
+    130
+   ],
+   "silhouette": [
+    14,
+    12,
+    14
+   ],
+   "fog": [
+    66,
+    56,
+    54
+   ]
+  },
+  "cold_steel": {
+   "sky_top": [
+    12,
+    18,
+    24
+   ],
+   "sky_bot": [
+    48,
+    64,
+    78
+   ],
+   "ground": [
+    18,
+    24,
+    30
+   ],
+   "accent": [
+    140,
+    195,
+    220
+   ],
+   "rim": [
+    210,
+    230,
+    245
+   ],
+   "silhouette": [
+    10,
+    14,
+    18
+   ],
+   "fog": [
+    54,
+    70,
+    84
+   ]
+  },
+  "cobalt_amber": {
+   "sky_top": [
+    6,
+    10,
+    28
+   ],
+   "sky_bot": [
+    28,
+    52,
+    96
+   ],
+   "ground": [
+    12,
+    18,
+    34
+   ],
+   "accent": [
+    255,
+    175,
+    65
+   ],
+   "rim": [
+    110,
+    200,
+    255
+   ],
+   "silhouette": [
+    8,
+    12,
+    22
+   ],
+   "fog": [
+    32,
+    54,
+    88
+   ]
+  },
+  "ochre_dusk": {
+   "sky_top": [
+    38,
+    22,
+    18
+   ],
+   "sky_bot": [
+    165,
+    92,
+    48
+   ],
+   "ground": [
+    52,
+    28,
+    18
+   ],
+   "accent": [
+    250,
+    190,
+    95
+   ],
+   "rim": [
+    255,
+    215,
+    145
+   ],
+   "silhouette": [
+    24,
+    14,
+    10
+   ],
+   "fog": [
+    132,
+    78,
+    46
+   ]
+  },
+  "sickly_emerald": {
+   "sky_top": [
+    10,
+    18,
+    14
+   ],
+   "sky_bot": [
+    34,
+    62,
+    46
+   ],
+   "ground": [
+    14,
+    24,
+    18
+   ],
+   "accent": [
+    145,
+    220,
+    135
+   ],
+   "rim": [
+    190,
+    240,
+    175
+   ],
+   "silhouette": [
+    8,
+    14,
+    10
+   ],
+   "fog": [
+    36,
+    62,
+    46
+   ]
+  },
+  "monochrome_silver": {
+   "sky_top": [
+    10,
+    10,
+    12
+   ],
+   "sky_bot": [
+    78,
+    82,
+    88
+   ],
+   "ground": [
+    20,
+    22,
+    24
+   ],
+   "accent": [
+    235,
+    238,
+    244
+   ],
+   "rim": [
+    255,
+    255,
+    255
+   ],
+   "silhouette": [
+    12,
+    12,
+    14
+   ],
+   "fog": [
+    64,
+    68,
+    74
+   ]
+  }
+ },
+ "archetypes": {
+  "investigator": {
+   "ambition": 0.55,
+   "empathy": 0.5,
+   "paranoia": 0.78,
+   "resolve": 0.8,
+   "deception": 0.35
+  },
+  "broker": {
+   "ambition": 0.9,
+   "empathy": 0.25,
+   "paranoia": 0.65,
+   "resolve": 0.6,
+   "deception": 0.88
+  },
+  "guardian": {
+   "ambition": 0.3,
+   "empathy": 0.85,
+   "paranoia": 0.45,
+   "resolve": 0.92,
+   "deception": 0.2
+  },
+  "defector": {
+   "ambition": 0.65,
+   "empathy": 0.55,
+   "paranoia": 0.85,
+   "resolve": 0.68,
+   "deception": 0.72
+  },
+  "zealot": {
+   "ambition": 0.82,
+   "empathy": 0.2,
+   "paranoia": 0.7,
+   "resolve": 0.95,
+   "deception": 0.45
+  },
+  "outsider": {
+   "ambition": 0.45,
+   "empathy": 0.62,
+   "paranoia": 0.6,
+   "resolve": 0.74,
+   "deception": 0.4
+  }
+ },
+ "name_syllables": {
+  "starts": [
+   "Ka",
+   "Ve",
+   "So",
+   "Ma",
+   "Dr",
+   "El",
+   "Ta",
+   "Ro",
+   "Ny",
+   "Ca",
+   "Lu",
+   "Or",
+   "Za",
+   "Ir",
+   "Se",
+   "Va"
+  ],
+  "mids": [
+   "ri",
+   "lo",
+   "ne",
+   "va",
+   "ko",
+   "ra",
+   "ti",
+   "su",
+   "me",
+   "da",
+   "li",
+   "no"
+  ],
+  "ends": [
+   "n",
+   "s",
+   "k",
+   "r",
+   "x",
+   "l",
+   "th",
+   "v",
+   "m",
+   "a",
+   "en",
+   "is"
+  ]
+ },
+ "qualities": {
+  "draft": {
+   "width": 480,
+   "height": 270,
+   "fps": 10,
+   "grain": 0.025,
+   "letterbox": true
+  },
+  "standard": {
+   "width": 640,
+   "height": 360,
+   "fps": 12,
+   "grain": 0.035,
+   "letterbox": true
+  },
+  "cinema": {
+   "width": 960,
+   "height": 540,
+   "fps": 16,
+   "grain": 0.045,
+   "letterbox": true
+  },
+  "ultra": {
+   "width": 1280,
+   "height": 720,
+   "fps": 20,
+   "grain": 0.055,
+   "letterbox": true
+  }
+ }
+}

@@ -1,0 +1,39 @@
+[package]
+name = "vespera"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+description = "Algorithmic music, cinema and scoring workstation with a terminal UI and a scriptable CLI"
+license = "MIT"
+repository = "https://github.com/Jaiden-A836/vespera"
+readme = "README.md"
+keywords = ["music", "procedural", "tui", "cinema", "synthesis"]
+categories = ["command-line-utilities", "multimedia"]
+
+[[bin]]
+name = "vespera"
+path = "src/main.rs"
+
+[lib]
+name = "vespera"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive", "env"] }
+clap_complete = "4.6.12"
+font8x8 = "0.3.1"
+gif = "0.14.2"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+indexmap = { version = "2.15.0", features = ["serde"] }
+rand_chacha = "0.10.0"
+rand_core = "0.10.1"
+ratatui = "0.30.2"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
+thiserror = "2.0.21"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
