@@ -110,11 +110,13 @@ impl NoteSpec {
         f64::from(self.sample_rate)
     }
 
+    /// Converts a duration in seconds to a whole number of samples.
     fn frames(&self, seconds: f64) -> usize {
         (seconds * self.sr()).ceil().max(1.0) as usize
     }
 }
 
+/// Sub-oscillator settings that add low-end weight under a subtractive voice.
 #[derive(Clone, Copy)]
 struct Sub {
     voices: usize,
@@ -158,6 +160,7 @@ const BASE_SUB: Sub = Sub {
     chorus: false,
 };
 
+/// Renders a classic filtered oscillator voice with an envelope and filter sweep.
 fn subtractive(spec: &Sub, n: &NoteSpec, rng: &mut Rand) -> Vec<f64> {
     let sr = n.sr();
     let a = spec.a.min(n.hold * 0.45).max(0.002);
@@ -221,6 +224,7 @@ fn subtractive(spec: &Sub, n: &NoteSpec, rng: &mut Rand) -> Vec<f64> {
     out
 }
 
+/// Renders a two-operator frequency-modulation voice for bells, keys and metallic tones.
 fn fm(
     n: &NoteSpec,
     ratio: f64,
@@ -249,6 +253,7 @@ fn fm(
         .collect()
 }
 
+/// Renders a struck object as a sum of decaying resonant partials, like marimba or vibes.
 fn modal(n: &NoteSpec, partials: &[(f64, f64, f64)], tau_scale: f64, rng: &mut Rand) -> Vec<f64> {
     let sr = n.sr();
     let pitch_damp = (n.hz / 261.6).max(0.25).powf(-0.35);
@@ -279,6 +284,7 @@ fn modal(n: &NoteSpec, partials: &[(f64, f64, f64)], tau_scale: f64, rng: &mut R
     out
 }
 
+/// Renders a plucked string by feeding noise through a tuned delay loop.
 fn karplus(
     n: &NoteSpec,
     damping: f64,
@@ -330,6 +336,7 @@ fn karplus(
     out
 }
 
+/// Renders a breathy blown tone with a noise component and gentle vibrato.
 fn flute(n: &NoteSpec, rng: &mut Rand) -> Vec<f64> {
     let sr = n.sr();
     let total = n.frames(n.hold + 0.12);
@@ -352,6 +359,7 @@ fn flute(n: &NoteSpec, rng: &mut Rand) -> Vec<f64> {
         .collect()
 }
 
+/// Renders a drawbar organ from stacked harmonics with a fast attack.
 fn organ(n: &NoteSpec, rng: &mut Rand) -> Vec<f64> {
     let sr = n.sr();
     let total = n.frames(n.hold + 0.07);
@@ -387,6 +395,7 @@ fn organ(n: &NoteSpec, rng: &mut Rand) -> Vec<f64> {
     out
 }
 
+/// Renders a long, pitch-dropping sine bass in the style of an 808 drum machine.
 fn bass_808(n: &NoteSpec) -> Vec<f64> {
     let sr = n.sr();
     let total = n.frames(n.hold.max(0.25) + 0.12);
@@ -402,6 +411,7 @@ fn bass_808(n: &NoteSpec) -> Vec<f64> {
         .collect()
 }
 
+/// Renders a pure low bass tone with a soft attack that adds weight without clutter.
 fn sub_bass(n: &NoteSpec) -> Vec<f64> {
     let sr = n.sr();
     let total = n.frames(n.hold + 0.08);
@@ -419,6 +429,7 @@ fn sub_bass(n: &NoteSpec) -> Vec<f64> {
         .collect()
 }
 
+/// Renders a slow, shimmering pad from detuned bright partials.
 fn glass_pad(n: &NoteSpec, rng: &mut Rand) -> Vec<f64> {
     let sr = n.sr();
     let a = (n.hold * 0.4).min(0.6);
@@ -676,6 +687,7 @@ mod tests {
         Patch::Bass808,
     ];
 
+    /// Builds a test note for a patch at a given pitch and length.
     fn spec(hz: f64) -> NoteSpec {
         NoteSpec {
             hz,
@@ -686,6 +698,7 @@ mod tests {
         }
     }
 
+    /// Finds the frequency with the most energy in a signal.
     fn spectral_peak(buf: &[f64], sr: f64) -> f64 {
         let n = buf.len().min(8192);
         let start = buf.len().saturating_sub(n) / 4;
@@ -708,6 +721,7 @@ mod tests {
         best.0
     }
 
+    /// Checks that every patch makes sound, with finite samples that stay within bounds.
     #[test]
     fn every_patch_is_audible_finite_and_bounded() {
         let mut rng = Rand::new(4);
@@ -733,6 +747,7 @@ mod tests {
         }
     }
 
+    /// Checks that pitched patches produce energy near the requested note.
     #[test]
     fn pitched_patches_land_on_the_requested_pitch() {
         let mut rng = Rand::new(8);
@@ -757,6 +772,7 @@ mod tests {
         }
     }
 
+    /// Checks that different patches produce measurably different audio.
     #[test]
     fn patches_sound_different_from_each_other() {
         let mut rng = Rand::new(1);
@@ -772,6 +788,7 @@ mod tests {
         assert!(diff(&b, &c) > 0.2 * rms(&b).powi(2));
     }
 
+    /// Checks that patch names used in the data files map back to the same patch.
     #[test]
     fn data_keys_round_trip() {
         for patch in ALL {

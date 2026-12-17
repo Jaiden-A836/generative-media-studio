@@ -29,10 +29,12 @@ pub struct BarCtx<'a> {
 }
 
 impl BarCtx<'_> {
+    /// Returns how many beats each chord of the bar lasts.
     fn span(&self) -> f64 {
         4.0 / self.chords.len().max(1) as f64
     }
 
+    /// Tells whether this is the last bar of a section.
     fn is_last(&self) -> bool {
         self.in_section + 1 == self.section_bars
     }
@@ -82,6 +84,7 @@ pub enum StringStyle {
     Pizzicato,
 }
 
+/// Adds a drum hit to the pattern.
 fn hit(score_vec: &mut Vec<Hit>, beat: f64, piece: Piece, vel: f64) {
     score_vec.push(Hit {
         beat,
@@ -90,6 +93,7 @@ fn hit(score_vec: &mut Vec<Hit>, beat: f64, piece: Piece, vel: f64) {
     });
 }
 
+/// Adds a pitched note to the pattern.
 fn note(out: &mut Vec<Note>, beat: f64, len: f64, midi: f64, vel: f64) {
     out.push(Note {
         beat,
@@ -597,6 +601,7 @@ mod tests {
     use crate::audio::palette::{PaletteRequest, choose};
     use crate::registry::audio;
 
+    /// Builds an empty score for pattern tests.
     fn empty_score() -> Score {
         let palette = choose(
             &PaletteRequest {
@@ -615,6 +620,7 @@ mod tests {
         Score::new("t".into(), Vec::new(), palette)
     }
 
+    /// Builds a chord voicing for pattern tests.
     fn voicing() -> ChordVoicing {
         ChordVoicing {
             degree: 0,
@@ -625,6 +631,7 @@ mod tests {
         }
     }
 
+    /// Checks that a full drum pattern includes kick, snare and hats.
     #[test]
     fn full_drums_hit_kick_snare_and_hats() {
         let reg = audio();
@@ -655,6 +662,7 @@ mod tests {
         assert!(score.drums.iter().all(|h| h.beat >= 8.0 && h.beat < 12.0));
     }
 
+    /// Checks that every bass style stays inside the bar.
     #[test]
     fn every_bass_style_stays_inside_the_bar() {
         let reg = audio();
@@ -689,6 +697,7 @@ mod tests {
         }
     }
 
+    /// Checks that fills replace the end of the bar.
     #[test]
     fn fills_replace_the_end_of_the_bar() {
         let reg = audio();
@@ -716,6 +725,7 @@ mod tests {
         assert!(late >= 2);
     }
 
+    /// Checks that chord comping and strings produce notes.
     #[test]
     fn comp_and_strings_produce_notes() {
         let chords = [voicing()];

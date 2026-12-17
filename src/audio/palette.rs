@@ -6,6 +6,7 @@ use super::score::{Palette, VocalStyle};
 use super::voice::Speaker;
 use crate::rng::Rand;
 
+/// The sounds that may be chosen for each part of a mood.
 struct Pool {
     lead: &'static [Patch],
     counter: &'static [Patch],
@@ -18,6 +19,7 @@ struct Pool {
     human: f64,
 }
 
+/// Returns the sounds available for a mood.
 fn pool(mode: &str) -> Pool {
     use Patch::*;
     match mode {
@@ -125,6 +127,7 @@ pub struct PaletteRequest<'a> {
     pub full_random: bool,
 }
 
+/// Returns the two percussion pieces a kit uses for accents.
 fn percussion(kit: Kit) -> [Piece; 2] {
     match kit {
         Kit::Tribal => [Piece::Conga(190.0), Piece::Conga(270.0)],
@@ -239,6 +242,7 @@ pub fn choose(req: &PaletteRequest<'_>, rng: &mut Rand) -> Palette {
 mod tests {
     use super::*;
 
+    /// Builds a palette request for a mood.
     fn request(mode: &str) -> PaletteRequest<'_> {
         PaletteRequest {
             synth_mode: mode,
@@ -253,6 +257,7 @@ mod tests {
         }
     }
 
+    /// Checks that different seeds choose different sounds.
     #[test]
     fn different_seeds_choose_different_sounds() {
         let mut leads = std::collections::HashSet::new();
@@ -263,6 +268,7 @@ mod tests {
         assert!(leads.len() >= 3, "only {} lead patches", leads.len());
     }
 
+    /// Checks that chip quality forces chip sounds.
     #[test]
     fn chip_quality_forces_chip_sounds() {
         let mut req = request("warm_ep");
@@ -272,6 +278,7 @@ mod tests {
         assert_eq!(p.lead, Patch::SquareLead);
     }
 
+    /// Checks that region hints are honoured most of the time.
     #[test]
     fn region_hints_are_honoured_most_of_the_time() {
         let mut req = request("supersaw");
@@ -282,6 +289,7 @@ mod tests {
         assert!(hits > 30, "{hits}");
     }
 
+    /// Checks that the lead and counter-melody use different sounds.
     #[test]
     fn lead_and_counter_differ() {
         for seed in 0..60 {

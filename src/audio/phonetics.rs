@@ -49,6 +49,7 @@ pub struct Def {
     pub dur: f64,
 }
 
+/// Builds a phoneme definition from its formants and manner.
 const fn def(sym: &'static str, kind: Kind, f: [f64; 3], dur: f64) -> Def {
     Def {
         sym,
@@ -59,6 +60,7 @@ const fn def(sym: &'static str, kind: Kind, f: [f64; 3], dur: f64) -> Def {
     }
 }
 
+/// Builds a diphthong definition that glides between two vowel targets.
 const fn dip(sym: &'static str, f: [f64; 3], end: [f64; 3], dur: f64) -> Def {
     Def {
         sym,
@@ -69,6 +71,7 @@ const fn dip(sym: &'static str, f: [f64; 3], end: [f64; 3], dur: f64) -> Def {
     }
 }
 
+/// Builds a fricative definition with its noise band and voicing.
 const fn fric(sym: &'static str, voiced: bool, center: f64, q: f64, amp: f64, dur: f64) -> Def {
     def(
         sym,
@@ -83,6 +86,7 @@ const fn fric(sym: &'static str, voiced: bool, center: f64, q: f64, amp: f64, du
     )
 }
 
+/// Builds a stop definition with its closure, burst and voicing.
 const fn stop(sym: &'static str, voiced: bool, center: f64, q: f64, amp: f64, f2: f64) -> Def {
     def(
         sym,
@@ -165,6 +169,7 @@ pub fn phoneme(sym: &str) -> Option<&'static Def> {
     PHONEMES.iter().find(|p| p.sym == sym)
 }
 
+/// Looks up the definition of a phoneme symbol.
 fn ph(sym: &str) -> &'static Def {
     phoneme(sym).unwrap_or(&PHONEMES[0])
 }
@@ -427,16 +432,19 @@ const EXCEPTIONS: &[(&str, &str)] = &[
     ("morty", "M AO R T IY"),
 ];
 
+/// Tells whether a letter is a vowel letter.
 fn is_vowel_letter(c: char) -> bool {
     matches!(c, 'a' | 'e' | 'i' | 'o' | 'u')
 }
 
+/// Looks up a word in the table of irregular pronunciations.
 fn exceptions() -> &'static HashMap<&'static str, &'static str> {
     use std::sync::OnceLock;
     static CELL: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
     CELL.get_or_init(|| EXCEPTIONS.iter().copied().collect())
 }
 
+/// Returns the voiced counterpart of a consonant symbol.
 fn voiced_sym(sym: &str) -> bool {
     !matches!(sym, "P" | "T" | "K" | "F" | "TH" | "S" | "SH" | "CH" | "HH")
 }
@@ -485,6 +493,7 @@ pub fn pronounce(word: &str) -> Vec<&'static str> {
     rule_pronounce(&word)
 }
 
+/// Pronounces a word from spelling rules when it is not an exception.
 fn rule_pronounce(word: &str) -> Vec<&'static str> {
     let c: Vec<char> = word.chars().collect();
     let n = c.len();
@@ -747,10 +756,12 @@ pub fn rhyme_key(word: &str) -> String {
 mod tests {
     use super::*;
 
+    /// Pronounces a word and returns its phonemes as one string for tests.
     fn say(word: &str) -> String {
         pronounce(word).join(" ")
     }
 
+    /// Checks that common words get the expected phonemes.
     #[test]
     fn common_words_are_pronounced_sensibly() {
         assert_eq!(say("night"), "N AY T");
@@ -765,6 +776,7 @@ mod tests {
         assert_eq!(say("loved"), "L AH V D");
     }
 
+    /// Checks that every symbol produced by the rules has a definition.
     #[test]
     fn every_symbol_resolves() {
         for word in [
@@ -784,6 +796,7 @@ mod tests {
         }
     }
 
+    /// Checks that the syllable count matches the number of vowels in the word.
     #[test]
     fn syllable_counts_match_the_word() {
         assert_eq!(word_syllables("night").len(), 1);
@@ -796,6 +809,7 @@ mod tests {
         assert_eq!(syl[0].coda.len(), 2);
     }
 
+    /// Checks that rhyming words share a rhyme key and others do not.
     #[test]
     fn rhymes_share_a_key() {
         assert_eq!(rhyme_key("night"), rhyme_key("light"));

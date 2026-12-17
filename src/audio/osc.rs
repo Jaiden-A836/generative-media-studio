@@ -30,6 +30,7 @@ impl Osc {
         }
     }
 
+    /// Moves a phase accumulator forward by one sample and wraps it into 0 to 1.
     fn advance(&mut self, dt: f64) -> f64 {
         let t = self.phase;
         self.phase += dt;
@@ -183,6 +184,7 @@ pub fn chorus(
 mod tests {
     use super::*;
 
+    /// Checks that the saw wave never exceeds full scale and repeats at the requested pitch.
     #[test]
     fn saw_stays_bounded_and_has_expected_period() {
         let mut osc = Osc::new(0.0);
@@ -196,6 +198,7 @@ mod tests {
         assert!((crossings as i32 - 10).abs() <= 1, "crossings {crossings}");
     }
 
+    /// Checks that an envelope climbs after note-on and falls to silence after release.
     #[test]
     fn envelope_rises_and_releases_to_zero() {
         assert!(adsr(0.0, 1.0, 0.1, 0.1, 0.5, 0.2) < 0.01);
@@ -204,6 +207,7 @@ mod tests {
         assert_eq!(adsr(1.3, 1.0, 0.1, 0.1, 0.5, 0.2), 0.0);
     }
 
+    /// Checks that the low-pass filter reduces high frequencies much more than low ones.
     #[test]
     fn lowpass_attenuates_high_frequencies() {
         let sr = 44_100.0;

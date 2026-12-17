@@ -68,10 +68,12 @@ pub enum Piece {
     Cowbell,
 }
 
+/// Converts a duration in seconds to a whole number of samples.
 fn frames(sr: u32, seconds: f64) -> usize {
     (seconds * f64::from(sr)).ceil().max(1.0) as usize
 }
 
+/// Renders a sine tone whose pitch sweeps from a start to an end frequency.
 fn sweep_tone(sr: u32, len: f64, f0: f64, f1: f64, sweep_tau: f64, amp_tau: f64) -> Vec<f64> {
     let rate = f64::from(sr);
     let mut phase = 0.0;
@@ -85,6 +87,7 @@ fn sweep_tone(sr: u32, len: f64, f0: f64, f1: f64, sweep_tau: f64, amp_tau: f64)
         .collect()
 }
 
+/// Returns high-pass filtered noise for crisp percussive texture.
 fn noise_hp(sr: u32, len: f64, cutoff: f64, tau: f64, rng: &mut Rand) -> Vec<f64> {
     let rate = f64::from(sr);
     let mut filter = Svf::new(rate);
@@ -96,6 +99,7 @@ fn noise_hp(sr: u32, len: f64, cutoff: f64, tau: f64, rng: &mut Rand) -> Vec<f64
         .collect()
 }
 
+/// Returns band-pass filtered noise around a centre frequency.
 fn noise_bp(sr: u32, len: f64, center: f64, q: f64, tau: f64, rng: &mut Rand) -> Vec<f64> {
     let rate = f64::from(sr);
     let mut filter = Svf::new(rate);
@@ -107,6 +111,7 @@ fn noise_bp(sr: u32, len: f64, center: f64, q: f64, tau: f64, rng: &mut Rand) ->
         .collect()
 }
 
+/// Renders the inharmonic ring of cymbals and hats by summing detuned square waves.
 fn metallic(sr: u32, len: f64, base: &[f64], tau: f64, hp: f64) -> Vec<f64> {
     let rate = f64::from(sr);
     let mut filter = Svf::new(rate);
@@ -126,6 +131,7 @@ fn metallic(sr: u32, len: f64, base: &[f64], tau: f64, hp: f64) -> Vec<f64> {
         .collect()
 }
 
+/// Mixes a sound into a buffer at an offset and gain.
 fn add(dst: &mut Vec<f64>, src: &[f64], gain: f64, offset: usize) {
     if dst.len() < offset + src.len() {
         dst.resize(offset + src.len(), 0.0);
@@ -135,6 +141,7 @@ fn add(dst: &mut Vec<f64>, src: &[f64], gain: f64, offset: usize) {
     }
 }
 
+/// Applies a simple low-pass filter to a buffer.
 fn lowpass(buf: &mut [f64], coeff: f64) {
     let mut y = 0.0;
     for s in buf.iter_mut() {
@@ -146,6 +153,7 @@ fn lowpass(buf: &mut [f64], coeff: f64) {
 const M808: [f64; 6] = [263.0, 400.0, 421.0, 474.0, 587.0, 845.0];
 const METAL_HI: [f64; 6] = [2150.0, 3050.0, 3500.0, 4400.0, 5300.0, 6900.0];
 
+/// Renders a kick drum with the weight and decay of the chosen kit.
 fn kick(kit: Kit, sr: u32, rng: &mut Rand) -> Vec<f64> {
     match kit {
         Kit::Acoustic => {
@@ -222,6 +230,7 @@ fn kick(kit: Kit, sr: u32, rng: &mut Rand) -> Vec<f64> {
     }
 }
 
+/// Renders a snare drum as a tuned body plus noise rattle.
 fn snare(kit: Kit, sr: u32, rng: &mut Rand) -> Vec<f64> {
     match kit {
         Kit::Acoustic => {
@@ -293,6 +302,7 @@ fn snare(kit: Kit, sr: u32, rng: &mut Rand) -> Vec<f64> {
     }
 }
 
+/// Renders a hand clap as several short noise bursts and a tail.
 fn clap(sr: u32, rng: &mut Rand) -> Vec<f64> {
     let mut out = Vec::new();
     for k in 0..4 {
@@ -308,6 +318,7 @@ fn clap(sr: u32, rng: &mut Rand) -> Vec<f64> {
     out
 }
 
+/// Renders a closed or open hi-hat.
 fn hat(kit: Kit, open: bool, sr: u32, rng: &mut Rand) -> Vec<f64> {
     let (len, tau) = if open { (0.45, 0.14) } else { (0.09, 0.022) };
     let tau = match kit {
@@ -344,6 +355,7 @@ fn hat(kit: Kit, open: bool, sr: u32, rng: &mut Rand) -> Vec<f64> {
     }
 }
 
+/// Renders a crash or ride cymbal with a long metallic decay.
 fn cymbal(crash: bool, sr: u32, rng: &mut Rand) -> Vec<f64> {
     let (len, tau) = if crash { (2.2, 0.55) } else { (1.6, 0.35) };
     let mut out = noise_hp(sr, len, 5500.0, tau, rng);
@@ -470,6 +482,7 @@ mod tests {
         Kit::Industrial,
     ];
 
+    /// Checks that every piece of every kit is finite and peaks at a sensible level.
     #[test]
     fn every_kit_piece_is_finite_and_normalised() {
         let mut rng = Rand::new(3);
@@ -500,6 +513,7 @@ mod tests {
         }
     }
 
+    /// Checks that kits differ in how long their low end rings.
     #[test]
     fn kits_differ_in_low_end_decay() {
         let mut rng = Rand::new(5);

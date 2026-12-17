@@ -25,6 +25,7 @@ use crate::rng::Rand;
 
 pub use super::score::{Bar as BarInfo, Section as SectionKind};
 
+/// The overall shape of a piece: song, electronic or cinematic.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum FormStyle {
     Song,
@@ -32,6 +33,7 @@ enum FormStyle {
     Cinematic,
 }
 
+/// The section type whose chord progression is being chosen.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 enum ProgKind {
     Verse,
@@ -40,6 +42,7 @@ enum ProgKind {
     Bridge,
 }
 
+/// One melody note with its scale degree, start beat and length.
 #[derive(Debug, Clone, Copy)]
 struct MelNote {
     beat: f64,
@@ -47,6 +50,7 @@ struct MelNote {
     degree: i32,
 }
 
+/// One section of the arrangement with its length, energy and transition strength.
 #[derive(Debug, Clone)]
 struct Plan {
     section: Section,
@@ -56,6 +60,7 @@ struct Plan {
     trans: f64,
 }
 
+/// What the lead part plays in a section: a riff, a sparse riff, a counter-melody or the melody.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum LeadRole {
     Riff,
@@ -64,6 +69,7 @@ enum LeadRole {
     Melody,
 }
 
+/// Which parts play in a section.
 struct Layers {
     drums: DrumStyle,
     bass: Option<BassStyle>,
@@ -77,6 +83,7 @@ struct Layers {
     choir: bool,
 }
 
+/// One chord of a progression as a scale degree, with an option for a coloured chord.
 #[derive(Debug, Clone)]
 struct ChordSlot {
     degree: i32,
@@ -96,6 +103,7 @@ const CLASSIC: [[i32; 4]; 10] = [
     [3, 0, 4, 5],
 ];
 
+/// Finds the chord tone nearest to a note.
 fn nearest_chord_tone(target: i32, chord: &[i32], scale_len: i32) -> i32 {
     let mut best = chord[0];
     let mut best_dist = i32::MAX;
@@ -111,6 +119,7 @@ fn nearest_chord_tone(target: i32, chord: &[i32], scale_len: i32) -> i32 {
     best
 }
 
+/// Maps a vowel letter to the phoneme used when singing it.
 fn vowel_symbol(vowel: &str) -> &'static str {
     match vowel.to_ascii_uppercase().as_str() {
         "OH" | "OW" => "OW",
@@ -251,10 +260,12 @@ impl Composer {
         }
     }
 
+    /// Returns the number of notes in the scale.
     fn scale_len(&self) -> i32 {
         self.scale.len() as i32
     }
 
+    /// Converts a scale degree to a MIDI note number.
     fn degree_midi(&self, degree: i32, octave: i32) -> f64 {
         let len = self.scale_len();
         let oct = degree.div_euclid(len);
@@ -262,6 +273,7 @@ impl Composer {
         f64::from(self.root + self.scale[idx] + (oct + octave) * 12) + self.trans
     }
 
+    /// Folds a note into a playable range by octaves.
     fn fold(mut midi: f64, low: f64, high: f64) -> f64 {
         while midi > high {
             midi -= 12.0;
@@ -272,6 +284,7 @@ impl Composer {
         midi
     }
 
+    /// Picks the next scale degree in a melody from the previous one.
     fn next_degree(&mut self, current: i32) -> i32 {
         let len = self.scale_len();
         let row = &self.matrix[current.rem_euclid(7) as usize];
@@ -286,6 +299,7 @@ impl Composer {
         row[row.len() - 1].0.rem_euclid(len)
     }
 
+    /// Chooses the sections, their lengths and their layering for the piece.
     fn plan_form(&mut self, total: usize) -> Vec<Plan> {
         use Section::*;
         let kinds: Vec<Section> = match (self.form, total) {
@@ -384,6 +398,7 @@ impl Composer {
             .collect()
     }
 
+    /// Builds the chord progression for a section.
     fn progression(&mut self, kind: ProgKind) -> Vec<ChordSlot> {
         let len = self.scale_len();
         let classic_chance = if self.feeling.dissonance < 0.25 {
@@ -430,6 +445,7 @@ impl Composer {
             .collect()
     }
 
+    /// Spreads a chord over the register for a part.
     fn voicing(&mut self, slot: &ChordSlot, next: &ChordSlot) -> ChordVoicing {
         let mut tones = vec![slot.degree, slot.degree + 2, slot.degree + 4];
         if slot.color {
@@ -493,6 +509,7 @@ impl Composer {
         }
     }
 
+    /// Chooses a rhythm cell for the melody.
     fn rhythm_cell(&mut self, dense: bool) -> Vec<(f64, f64)> {
         let candidates: Vec<&Vec<(f64, f64)>> = self
             .registry
@@ -512,6 +529,7 @@ impl Composer {
         (*self.rng.pick(&candidates)).clone()
     }
 
+    /// Writes a melody over a progression, with the hook repeating in each chorus.
     fn melody(
         &mut self,
         prog: &[ChordSlot],
@@ -586,6 +604,7 @@ impl Composer {
         out
     }
 
+    /// Writes a short repeating riff that is separate from the melody.
     fn riff(&mut self) -> Vec<(f64, f64, i32)> {
         let grid = [0usize, 2, 3, 4, 6, 7, 8, 10, 11, 12, 14];
         let count = self.rng.int(3, 6) as usize;
@@ -626,6 +645,7 @@ impl Composer {
             .collect()
     }
 
+    /// Picks a bass style for the piece.
     fn pick_bass(&mut self, busy: bool) -> BassStyle {
         let name = self.groove_name.as_str();
         let pool: &[BassStyle] = if name.contains("jazz") || name.contains("swing") {
@@ -656,6 +676,7 @@ impl Composer {
         *self.rng.pick(pool)
     }
 
+    /// Decides which parts play in each section.
     fn layers(&self, plan: &Plan, style: &SongStyle, vocals_present: bool) -> Layers {
         let dense_drums = if style.half_time_verse {
             DrumStyle::Half
@@ -787,6 +808,7 @@ impl Composer {
         }
     }
 
+    /// Splits a word into its syllables for singing.
     fn syllables_of(text: &str) -> Vec<Syllable> {
         text.split_whitespace()
             .flat_map(|w| word_syllables(w.trim_matches(|c: char| !c.is_alphabetic())))
@@ -1204,6 +1226,7 @@ impl Composer {
         score
     }
 
+    /// Writes the lead part into the score.
     #[allow(clippy::too_many_arguments)]
     fn emit_lead(
         &mut self,
@@ -1280,6 +1303,7 @@ impl Composer {
         }
     }
 
+    /// Writes transition effects such as risers and impacts into the score.
     fn emit_fx(
         &mut self,
         score: &mut Score,
@@ -1349,6 +1373,7 @@ impl Composer {
     }
 }
 
+/// The bass, comping and string choices that give a song its character.
 struct SongStyle {
     verse_bass: BassStyle,
     chorus_bass: BassStyle,
@@ -1365,6 +1390,7 @@ mod tests {
     use crate::audio::ALL_INSTRUMENTS;
     use crate::registry::audio;
 
+    /// Builds a composer with a fixed seed for tests.
     fn composer(seed: u64, full_random: bool) -> Composer {
         let reg = audio();
         Composer::new(
@@ -1378,6 +1404,7 @@ mod tests {
         )
     }
 
+    /// Checks that the arrangement covers the requested number of bars.
     #[test]
     fn arrangement_covers_requested_bars() {
         for bars in [2, 4, 6, 8, 12, 16, 24, 33, 48] {
@@ -1388,6 +1415,7 @@ mod tests {
         }
     }
 
+    /// Checks that long pieces have distinct sections.
     #[test]
     fn long_pieces_have_distinct_sections() {
         let score = composer(9, false).compose(40, &ALL_INSTRUMENTS);
@@ -1402,6 +1430,7 @@ mod tests {
         assert!(seen.iter().any(|s| s.is_peak()));
     }
 
+    /// Checks that the same seed gives an identical score.
     #[test]
     fn same_seed_gives_identical_score() {
         let a = composer(77, true).compose(16, &ALL_INSTRUMENTS);
@@ -1414,6 +1443,7 @@ mod tests {
         }
     }
 
+    /// Checks that all pitches are in a playable range.
     #[test]
     fn pitches_are_in_a_playable_range() {
         let score = composer(3, true).compose(24, &ALL_INSTRUMENTS);
@@ -1432,6 +1462,7 @@ mod tests {
         }
     }
 
+    /// Checks that choruses repeat the hook and the words.
     #[test]
     fn choruses_repeat_the_hook_and_the_words() {
         let score = composer(21, false).compose(40, &ALL_INSTRUMENTS);
@@ -1446,6 +1477,7 @@ mod tests {
         assert_eq!(chorus_lines[..half], chorus_lines[half..half * 2]);
     }
 
+    /// Checks that sections are not copies of each other.
     #[test]
     fn sections_are_not_clones_of_each_other() {
         let score = composer(14, false).compose(40, &ALL_INSTRUMENTS);
@@ -1464,6 +1496,7 @@ mod tests {
         assert!(drum_density(peak) > drum_density(verse));
     }
 
+    /// Checks that only the requested parts get events.
     #[test]
     fn only_requested_layers_get_events() {
         let score = composer(4, false).compose(16, &[Instrument::Drums, Instrument::Bass]);

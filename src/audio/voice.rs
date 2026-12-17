@@ -35,6 +35,7 @@ pub struct Speaker {
 }
 
 impl Speaker {
+    /// Builds the voice settings for a speaker from a pitch and a vocal-tract scale.
     fn make(base_hz: f64, scale: f64) -> Self {
         Self {
             base_hz,
@@ -86,6 +87,7 @@ impl Speaker {
     }
 }
 
+/// Voice parameters at one moment: pitch, formants, breath and loudness.
 #[derive(Debug, Clone, Copy)]
 struct Vals {
     f: [f64; 3],
@@ -110,6 +112,7 @@ impl Vals {
         nasal: 0.0,
     };
 
+    /// Blends between two values.
     fn lerp(a: &Self, b: &Self, x: f64) -> Self {
         let m = |p: f64, q: f64| p + (q - p) * x;
         Self {
@@ -125,6 +128,7 @@ impl Vals {
     }
 }
 
+/// A voice parameter set reached at a point in time.
 struct Key {
     t: f64,
     v: Vals,
@@ -139,12 +143,14 @@ pub struct Seg {
     pub gain: f64,
 }
 
+/// A stretch of a phoneme that glides from one parameter set to another.
 struct Sub {
     dur: f64,
     from: Vals,
     to: Vals,
 }
 
+/// Splits a phoneme into the glides that make it, such as the closure and burst of a stop.
 fn expand(seg: &Seg) -> Vec<Sub> {
     let Some(def) = seg.def else {
         return vec![Sub {
@@ -307,6 +313,7 @@ fn expand(seg: &Seg) -> Vec<Sub> {
     }
 }
 
+/// A resonant filter that shapes the voice into vowel formants.
 struct Resonator {
     y1: f64,
     y2: f64,
@@ -342,6 +349,7 @@ impl Resonator {
     }
 }
 
+/// Produces one sample of the glottal pulse that drives the voice.
 fn glottal(p: f64) -> f64 {
     const OPEN: f64 = 0.40;
     const CLOSE: f64 = 0.16;
@@ -354,6 +362,7 @@ fn glottal(p: f64) -> f64 {
     }
 }
 
+/// The inputs of one voice render.
 struct Render<'a> {
     pitch: &'a dyn Fn(f64) -> f64,
     vib_start: f64,
@@ -361,6 +370,7 @@ struct Render<'a> {
     attack: f64,
 }
 
+/// Renders timed phoneme segments into audio, following the pitch and formant targets.
 fn render_segments(
     segs: &[Seg],
     opts: &Render<'_>,
@@ -490,6 +500,7 @@ fn render_segments(
     out
 }
 
+/// Scales audio so its peak reaches a target level.
 fn normalise(buf: &mut [f64], target_rms: f64) {
     let peak = buf.iter().fold(0.0_f64, |a, s| a.max(s.abs()));
     if peak < 1e-9 {
@@ -639,6 +650,7 @@ pub fn choir_note(
     mix
 }
 
+/// Sings one syllable with a chosen attack time on the note.
 fn sing_syllable_attack(
     syl: &Syllable,
     tone: Tone,
@@ -714,6 +726,7 @@ impl Spoken {
     }
 }
 
+/// Splits text into words with their punctuation marks, for phrasing and pauses.
 fn words_with_marks(text: &str) -> Vec<(String, char)> {
     let mut out = Vec::new();
     for raw in text.split_whitespace() {
@@ -841,12 +854,14 @@ pub fn speak(text: &str, sp: &Speaker, sr: u32, rng: &mut Rand) -> Spoken {
 
 #[cfg(test)]
 mod tests {
+    /// Generates a steady test tone for the voice tests.
     fn tone(hz: f64, dur: f64) -> super::Tone {
         super::Tone { hz, dur, vel: 0.9 }
     }
     use super::*;
     use crate::audio::phonetics::word_syllables;
 
+    /// Measures how much signal energy falls in a frequency band.
     fn band_energy(buf: &[f64], sr: f64, lo: f64, hi: f64) -> f64 {
         let n = buf.len().min(16_384);
         let start = (buf.len() - n) / 2;
@@ -867,12 +882,14 @@ mod tests {
         total
     }
 
+    /// Sings a test syllable for the voice tests.
     fn sing(word: &str, hz: f64, sp: &Speaker) -> Vec<f64> {
         let mut rng = Rand::new(5);
         let syl = &word_syllables(word)[0];
         sing_syllable(syl, tone(hz, 0.8), None, sp, 22_050, &mut rng).audio
     }
 
+    /// Checks that sung vowels have energy at their formant frequencies.
     #[test]
     fn sung_vowels_have_their_formants() {
         let sp = Speaker::tenor();
@@ -886,6 +903,7 @@ mod tests {
         assert!(tilt(&ee) > 8.0 * tilt(&ah), "ee must carry F2 near 2300 Hz");
     }
 
+    /// Checks that the sung pitch matches the requested note.
     #[test]
     fn sung_pitch_matches_the_note() {
         let sp = Speaker::alto();
@@ -905,6 +923,7 @@ mod tests {
         assert!((best.0 / target - 1.0).abs() < 0.04, "pitch {}", best.0);
     }
 
+    /// Checks that consonants add a lead-in and fricatives add noise.
     #[test]
     fn consonants_add_a_lead_in_and_fricative_noise() {
         let sp = Speaker::tenor();
@@ -917,6 +936,7 @@ mod tests {
         assert!(hiss > 0.0);
     }
 
+    /// Checks that speech has a duration, mouth movement and sound.
     #[test]
     fn speech_has_duration_mouth_motion_and_sound() {
         let mut rng = Rand::new(9);
@@ -937,6 +957,7 @@ mod tests {
         assert!(max - min > 0.2, "mouth should move: {min}..{max}");
     }
 
+    /// Checks that faster speakers finish a line sooner.
     #[test]
     fn faster_speakers_finish_sooner() {
         let mut rng = Rand::new(4);
@@ -963,6 +984,7 @@ mod tests {
         assert!(a.duration > b.duration * 1.4);
     }
 
+    /// Checks that a choir is denser than a solo voice.
     #[test]
     fn choir_is_denser_than_a_solo_voice() {
         let mut rng = Rand::new(6);

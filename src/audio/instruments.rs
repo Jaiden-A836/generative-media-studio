@@ -68,6 +68,7 @@ pub struct PerformCtx {
     pub brightness: f64,
 }
 
+/// A sound to perform: a patch note, a drum hit, a sung syllable, a choir note or an effect.
 enum Voice {
     Patch(Patch, NoteSpec),
     Hit(Kit, Piece, f64),
@@ -89,6 +90,7 @@ enum Voice {
     Fx(FxKind, f64, f64, [f64; 3]),
 }
 
+/// One sound to render, with its stem, start time, pan, level and seed.
 struct Job {
     voice: Voice,
     stem: Instrument,
@@ -98,6 +100,7 @@ struct Job {
     seed: u64,
 }
 
+/// Renders one job into audio and returns it with its lead-in time.
 fn run(job: &Job, sr: u32) -> (Vec<f64>, f64) {
     let mut rng = Rand::new(job.seed);
     match &job.voice {
@@ -152,6 +155,7 @@ fn run(job: &Job, sr: u32) -> (Vec<f64>, f64) {
     }
 }
 
+/// Renders the queued jobs in parallel and mixes them into the stems.
 fn flush(jobs: &mut Vec<Job>, bus: &mut StemBus, sr: u32) {
     if jobs.is_empty() {
         return;
@@ -546,6 +550,7 @@ pub fn is_peak(section: Section) -> bool {
 mod tests {
     use super::*;
 
+    /// Checks that mixing keeps samples in bounds and respects panning.
     #[test]
     fn mixing_respects_bounds_and_pan() {
         let mut bus = StemBus::new(100, 1000, 1.0);

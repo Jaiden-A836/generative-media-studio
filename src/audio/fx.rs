@@ -17,10 +17,12 @@ pub enum FxKind {
     ReverseSparkle,
 }
 
+/// Converts a duration in seconds to a whole number of samples.
 fn frames(sr: u32, seconds: f64) -> usize {
     (seconds * f64::from(sr)).ceil().max(1.0) as usize
 }
 
+/// Returns a white noise sample.
 fn noise(rng: &mut Rand, n: usize) -> Vec<f64> {
     (0..n).map(|_| rng.unit() * 2.0 - 1.0).collect()
 }
@@ -146,6 +148,7 @@ pub fn render(
 mod tests {
     use super::*;
 
+    /// Checks that every transition effect renders audible, finite audio.
     #[test]
     fn every_effect_renders_audible_finite_audio() {
         let mut rng = Rand::new(2);

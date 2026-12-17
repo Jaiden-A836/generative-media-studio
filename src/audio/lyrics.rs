@@ -14,6 +14,7 @@ pub struct LyricWriter {
     counts: HashMap<String, usize>,
 }
 
+/// Capitalises the first letter of a string.
 fn capitalise(text: &str) -> String {
     text.split(' ')
         .map(|w| {
@@ -57,6 +58,7 @@ impl LyricWriter {
             .sum()
     }
 
+    /// Fills a line pattern with words that match its syllable and rhyme needs.
     fn fill(&mut self, template: &str, rhyme: &str) -> String {
         let mut out = String::new();
         let mut rest = template;
@@ -154,6 +156,7 @@ impl LyricWriter {
 mod tests {
     use super::*;
 
+    /// Checks that written lines fit the requested syllable count.
     #[test]
     fn lines_fit_the_requested_syllable_count() {
         for flavor in ["epic", "love", "tech"] {
@@ -165,6 +168,7 @@ mod tests {
         }
     }
 
+    /// Checks that rhyming lines end in words of the same rhyme group.
     #[test]
     fn rhyming_lines_end_in_the_same_group() {
         let mut writer = LyricWriter::new("epic", Rand::new(3));
@@ -180,6 +184,7 @@ mod tests {
         }
     }
 
+    /// Checks that the same seed writes the same words.
     #[test]
     fn same_seed_writes_the_same_words() {
         let a = LyricWriter::new("dark", Rand::new(5)).line(8, None);
@@ -187,6 +192,7 @@ mod tests {
         assert_eq!(a, b);
     }
 
+    /// Checks that titles start with capital letters.
     #[test]
     fn titles_are_capitalised() {
         let title = LyricWriter::new("space", Rand::new(2)).title();
