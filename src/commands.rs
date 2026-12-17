@@ -34,7 +34,7 @@ pub fn run(cli: Cli) -> Result<()> {
             clap_complete::generate(
                 shell,
                 &mut Cli::command(),
-                "vespera",
+                "generative-media-studio",
                 &mut std::io::stdout(),
             );
             Ok(())

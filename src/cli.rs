@@ -13,7 +13,7 @@ use crate::cinema::narrative::BranchPolicy;
 /// choice is randomized, and every run prints its seed so it can be
 /// reproduced exactly.
 #[derive(Debug, Parser)]
-#[command(name = "vespera", version, about, long_about)]
+#[command(name = "generative-media-studio", version, about, long_about)]
 pub struct Cli {
     #[command(subcommand)]
     pub command: Option<Command>,
@@ -52,7 +52,7 @@ pub enum Tab {
     Cinema,
 }
 
-/// Options for `vespera tui`.
+/// Options for `generative-media-studio tui`.
 #[derive(Debug, Args)]
 pub struct TuiArgs {
     /// Tab to open
@@ -60,7 +60,7 @@ pub struct TuiArgs {
     pub tab: Tab,
 }
 
-/// Options for `vespera audio`.
+/// Options for `generative-media-studio audio`.
 #[derive(Debug, Args)]
 pub struct AudioArgs {
     /// Emotional feeling (randomized if omitted)
@@ -84,14 +84,14 @@ pub struct AudioArgs {
     /// Master volume multiplier, 0.0 to 2.0
     #[arg(short = 'v', long, default_value_t = 1.0)]
     pub volume: f64,
-    /// Quality tier (see `vespera list qualities`)
+    /// Quality tier (see `generative-media-studio list qualities`)
     #[arg(short, long, default_value = "ultra")]
     pub quality: String,
     /// Export format: wav, aiff, au, raw, or mp3/ogg/flac via ffmpeg
     #[arg(short, long = "format", default_value = "wav")]
     pub format: String,
     /// Output path (extension follows --format)
-    #[arg(short, long, default_value = "vespera_score.wav")]
+    #[arg(short, long, default_value = "studio_score.wav")]
     pub out: PathBuf,
     /// Render and report without writing audio files
     #[arg(long)]
@@ -110,7 +110,7 @@ pub struct AudioArgs {
     pub play: bool,
 }
 
-/// Options for `vespera cinema`.
+/// Options for `generative-media-studio cinema`.
 #[derive(Debug, Args)]
 pub struct CinemaArgs {
     /// Format: scene, cutscene, show, season, movie (randomized if omitted)
@@ -140,14 +140,14 @@ pub struct CinemaArgs {
     /// Save the resulting continuity for a later episode
     #[arg(long)]
     pub save_continuity: Option<PathBuf>,
-    /// Render quality (see `vespera list video-qualities`)
+    /// Render quality (see `generative-media-studio list video-qualities`)
     #[arg(short, long, default_value = "standard")]
     pub quality: String,
     /// Export format: gif, mp4, png, md, json
     #[arg(short, long = "format", default_value = "gif")]
     pub format: String,
     /// Output path (extension follows --format)
-    #[arg(short, long, default_value = "vespera_scene.gif")]
+    #[arg(short, long, default_value = "studio_scene.gif")]
     pub out: PathBuf,
     /// Random seed for reproducible results
     #[arg(short, long)]
@@ -160,7 +160,7 @@ pub struct CinemaArgs {
     pub print_script: bool,
 }
 
-/// Options for `vespera studio`.
+/// Options for `generative-media-studio studio`.
 #[derive(Debug, Args)]
 pub struct StudioArgs {
     /// Replay a production from a manifest written by an earlier run
@@ -225,7 +225,7 @@ pub struct StudioArgs {
     )]
     pub emit: Vec<Emit>,
     /// Output base path; extensions are added per file
-    #[arg(short, long, default_value = "vespera_production")]
+    #[arg(short, long, default_value = "studio_production")]
     pub out: PathBuf,
     /// Random seed for reproducible results
     #[arg(short, long)]
@@ -248,7 +248,7 @@ pub enum Emit {
     Stems,
 }
 
-/// What `vespera list` can show.
+/// What `generative-media-studio list` can show.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
 pub enum Catalog {
     Feelings,
@@ -265,7 +265,7 @@ pub enum Catalog {
     VideoQualities,
 }
 
-/// Options for `vespera list`.
+/// Options for `generative-media-studio list`.
 #[derive(Debug, Args)]
 pub struct ListArgs {
     /// Which table to show
@@ -318,7 +318,7 @@ mod tests {
 
     #[test]
     fn audio_defaults_match_the_prototype() {
-        let cli = Cli::try_parse_from(["vespera", "audio"]).expect("parse");
+        let cli = Cli::try_parse_from(["generative-media-studio", "audio"]).expect("parse");
         let Some(Command::Audio(args)) = cli.command else {
             panic!("expected audio")
         };

@@ -49,7 +49,7 @@ pub fn resolve(kind: &str, input: &str, known: &[&str]) -> Result<String, String
     }
     let hints = suggestions(input, known);
     Err(if hints.is_empty() {
-        format!("unknown {kind} '{input}' (see `vespera list`)")
+        format!("unknown {kind} '{input}' (see `generative-media-studio list`)")
     } else {
         format!(
             "unknown {kind} '{input}'; did you mean {}?",
@@ -81,7 +81,7 @@ mod tests {
         let err = resolve("feeling", "heroik", &KNOWN).expect_err("typo");
         assert!(err.contains("did you mean heroic"), "{err}");
         let err = resolve("feeling", "zzzzzzzz", &KNOWN).expect_err("nonsense");
-        assert!(err.contains("vespera list"), "{err}");
+        assert!(err.contains("generative-media-studio list"), "{err}");
     }
 
     #[test]

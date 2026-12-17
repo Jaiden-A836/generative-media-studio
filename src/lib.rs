@@ -1,4 +1,4 @@
-//! Vespera: algorithmic music, cinema and scoring.
+//! Generative Media Studio: algorithmic music, cinema and scoring.
 //!
 //! The crate is organized around three engines:
 //!
