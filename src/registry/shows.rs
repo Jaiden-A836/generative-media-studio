@@ -150,6 +150,7 @@ pub fn shows() -> &'static ShowRegistry {
 mod tests {
     use super::*;
 
+    /// Checks that the embedded show data parses and each style is complete.
     #[test]
     fn embedded_registry_parses() {
         let reg = shows();
