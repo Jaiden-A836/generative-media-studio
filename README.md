@@ -5,10 +5,13 @@ with a software 3D camera, and scores the story with music that follows its
 tension. It runs as a terminal workstation or as a scriptable command line, in
 one Rust binary.
 
-- **Audio**: harmony, voice leading, a recurring hook, and an
-  intro / verse / build / climax / outro arc, played by six synthesized parts
-  (vocals, drums, beats, synths, orchestral, cinematic) with per-part reverb,
-  a mastering chain and a lookahead limiter. Writes WAV, AIFF, AU and RAW
+- **Audio**: song forms (verse / chorus / bridge, build / drop, or cinematic
+  climax) with a chorus melody that returns exactly, a separate instrumental
+  riff, and eight synthesized parts (vocals, drums, beats, bass, synths, lead,
+  orchestral, cinematic). Each piece draws from 22 instrument timbres and 8
+  drum kits. Vocals are formant-synthesized singing with generated rhyming
+  lyrics, or a vowel choir. Per-part reverb, a mastering chain and a lookahead
+  limiter finish the mix. Writes WAV, AIFF, AU and RAW
   itself; MP3, OGG and FLAC go through `ffmpeg` when it is installed.
 - **Cinema**: a story planner with characters, relationships, plot threads,
   Chekhov's-gun setups, branching forks and continuity you can carry from one
