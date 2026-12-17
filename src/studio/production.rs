@@ -214,7 +214,7 @@ impl Production {
                     .with_context(|| format!("cannot create {}", dir.display()))?;
             }
             let manifest = Manifest {
-                vespera: env!("CARGO_PKG_VERSION").to_string(),
+                version: env!("CARGO_PKG_VERSION").to_string(),
                 params: self.params.clone(),
                 summary: Summary {
                     series_title: self.story.series_title.clone(),
@@ -281,7 +281,7 @@ pub fn manifest_path(base: &Path) -> PathBuf {
         .file_stem()
         .and_then(|s| s.to_str())
         .unwrap_or("production");
-    base.with_file_name(format!("{stem}.vespera.json"))
+    base.with_file_name(format!("{stem}.studio.json"))
 }
 
 fn round2(v: f64) -> f64 {
@@ -302,7 +302,7 @@ struct Summary {
 
 #[derive(Serialize)]
 struct Manifest {
-    vespera: String,
+    version: String,
     params: ProductionParams,
     summary: Summary,
 }
@@ -318,7 +318,7 @@ pub fn load_manifest(path: &Path) -> Result<ProductionParams> {
     let raw =
         std::fs::read_to_string(path).with_context(|| format!("cannot read {}", path.display()))?;
     let manifest: ManifestIn = serde_json::from_str(&raw)
-        .with_context(|| format!("{} is not a vespera manifest", path.display()))?;
+        .with_context(|| format!("{} is not a production manifest", path.display()))?;
     Ok(manifest.params)
 }
 
@@ -343,7 +343,7 @@ mod tests {
     }
 
     fn scratch(name: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("vespera_prod_{}_{name}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("studio_prod_{}_{name}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         dir
     }
@@ -374,7 +374,7 @@ mod tests {
             .iter()
             .filter_map(|f| f.file_name().and_then(|n| n.to_str()).map(str::to_string))
             .collect();
-        for expected in ["film.wav", "film.md", "film.vespera.json"] {
+        for expected in ["film.wav", "film.md", "film.studio.json"] {
             assert!(
                 names.iter().any(|n| n == expected),
                 "{expected} missing from {names:?}"
