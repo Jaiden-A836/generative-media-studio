@@ -180,7 +180,7 @@ pub fn export_audio(
         "au" => native(au_bytes(audio, sample_rate)),
         _ => {
             let wav_path = with_extension(path, "wav");
-            let temp = path.with_extension("vespera_tmp.wav");
+            let temp = path.with_extension("studio_tmp.wav");
             write_all(&temp, &wav_bytes(audio, sample_rate, sampwidth))?;
             let converted = Command::new("ffmpeg")
                 .args(["-y", "-loglevel", "error", "-i"])
@@ -258,7 +258,7 @@ mod tests {
 
     #[test]
     fn exports_native_formats_to_disk() {
-        let dir = std::env::temp_dir().join(format!("vespera_export_test_{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("studio_export_test_{}", std::process::id()));
         for fmt in ["wav", "aiff", "au", "raw"] {
             let out =
                 export_audio(&dir.join("take.wav"), &tone(64), 16_000, fmt, 2).expect("export");

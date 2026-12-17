@@ -341,7 +341,7 @@ fn write_mp4(
     quality: &RenderQuality,
     opts: &ExportOptions<'_>,
 ) -> Result<usize, ExportError> {
-    let audio_path = target.with_extension("vespera_audio.wav");
+    let audio_path = target.with_extension("studio_audio.wav");
     if let Some(track) = &opts.audio {
         fs::write(
             &audio_path,
@@ -538,8 +538,7 @@ mod tests {
     }
 
     fn scratch(name: &str) -> PathBuf {
-        let dir =
-            std::env::temp_dir().join(format!("vespera_cinema_{}_{name}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("studio_cinema_{}_{name}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         dir
     }

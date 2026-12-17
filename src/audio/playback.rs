@@ -48,7 +48,7 @@ impl Player {
         })?;
         static COUNTER: AtomicU64 = AtomicU64::new(0);
         let temp = std::env::temp_dir().join(format!(
-            "vespera_preview_{}_{}.wav",
+            "studio_preview_{}_{}.wav",
             std::process::id(),
             COUNTER.fetch_add(1, Ordering::Relaxed)
         ));
