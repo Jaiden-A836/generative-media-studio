@@ -66,6 +66,7 @@ impl Art {
         }
     }
 
+    /// Returns the arm thickness for a drawing style.
     fn arm_width(self) -> f64 {
         match self {
             Self::Wobbly => 9.0,
@@ -100,6 +101,7 @@ pub struct Pose {
     pub look: f64,
 }
 
+/// Body measurements of a character.
 struct Dims {
     tw: f64,
     th: f64,
@@ -108,6 +110,7 @@ struct Dims {
     scale: f64,
 }
 
+/// Works out a character's body measurements from its design.
 fn dims(body: &str) -> Dims {
     let (tw, th, leg, head, scale) = match body {
         "small" => (78.0, 100.0, 78.0, 64.0, 0.86),
@@ -126,6 +129,7 @@ fn dims(body: &str) -> Dims {
     }
 }
 
+/// The face shape for one emotion.
 struct Expr {
     cover: f64,
     slant: f64,
@@ -140,6 +144,7 @@ struct Expr {
     round_mouth: bool,
 }
 
+/// Returns the face shape for an emotion.
 fn expr(e: Emotion) -> Expr {
     let base = Expr {
         cover: 0.0,
@@ -255,19 +260,23 @@ struct Rig {
 }
 
 impl Rig {
+    /// Offsets a point by the character position and scale.
     fn p(&self, dx: f64, dy: f64) -> (f64, f64) {
         (self.x + dx * self.f * self.s, self.y + dy * self.s)
     }
 
+    /// Offsets a list of points by the character position and scale.
     fn pts(&self, list: &[(f64, f64)]) -> Vec<(f64, f64)> {
         list.iter().map(|(x, y)| self.p(*x, *y)).collect()
     }
 }
 
+/// Returns the colour of a character's trousers.
 fn pants_color(d: &Design) -> Color {
     shade(mix(d.outfit, [40, 44, 70], 0.55), 0.9)
 }
 
+/// Shared drawing state for one character in one frame.
 struct Ctx {
     ink: Color,
     ol: f64,
@@ -320,6 +329,7 @@ pub fn draw_character(pen: &mut Pen<'_>, d: &Design, pose: &Pose, ink: Color, ar
     draw_head(pen, &rig, &cx, d, &dm, pose, &ex, hy, motion_t);
 }
 
+/// Draws items behind the body, such as capes and tails.
 fn draw_back_items(pen: &mut Pen<'_>, rig: &Rig, cx: &Ctx, d: &Design, dm: &Dims, t: f64) {
     let top = -(dm.leg + dm.th);
     if d.accessories.iter().any(|a| a == "cape") {
@@ -350,6 +360,7 @@ fn draw_back_items(pen: &mut Pen<'_>, rig: &Rig, cx: &Ctx, d: &Design, dm: &Dims
     }
 }
 
+/// Draws the legs and feet, including the walk cycle.
 fn draw_legs(
     pen: &mut Pen<'_>,
     rig: &Rig,
@@ -397,6 +408,7 @@ fn draw_legs(
     }
 }
 
+/// Draws the torso and outfit.
 fn draw_torso(pen: &mut Pen<'_>, rig: &Rig, cx: &Ctx, d: &Design, dm: &Dims) {
     let top = -(dm.leg + dm.th);
     let bottom = -dm.leg + 6.0;
@@ -459,6 +471,7 @@ fn draw_torso(pen: &mut Pen<'_>, rig: &Rig, cx: &Ctx, d: &Design, dm: &Dims) {
     detail(pen, rig, cx, d, dm, top, bottom);
 }
 
+/// Draws small outfit details such as buttons and stripes.
 fn detail(pen: &mut Pen<'_>, rig: &Rig, cx: &Ctx, d: &Design, dm: &Dims, top: f64, bottom: f64) {
     let half = dm.tw / 2.0;
     let dark = shade(d.outfit, 0.72);
@@ -571,6 +584,7 @@ fn detail(pen: &mut Pen<'_>, rig: &Rig, cx: &Ctx, d: &Design, dm: &Dims, top: f6
     }
 }
 
+/// Draws the arms with poses that match the emotion.
 #[allow(clippy::too_many_arguments)]
 fn draw_arms(
     pen: &mut Pen<'_>,
@@ -648,6 +662,7 @@ fn draw_arms(
     }
 }
 
+/// Returns the outline of a head shape.
 fn head_shape(d: &Design, r: f64) -> (f64, f64) {
     match d.head.as_str() {
         "oval" => (r * 0.88, r * 1.12),
@@ -657,6 +672,7 @@ fn head_shape(d: &Design, r: f64) -> (f64, f64) {
     }
 }
 
+/// Draws the head shape.
 #[allow(clippy::too_many_arguments)]
 fn draw_head(
     pen: &mut Pen<'_>,
@@ -760,6 +776,7 @@ fn draw_head(
     draw_marks(pen, rig, cx, d, hc, hrx, hry, pose, ex, t);
 }
 
+/// Draws the ears or species features at the side of the head.
 fn draw_ears(
     pen: &mut Pen<'_>,
     rig: &Rig,
@@ -842,6 +859,7 @@ fn draw_ears(
     }
 }
 
+/// Returns points along an arc.
 fn arc_points(cx: f64, cy: f64, rx: f64, ry: f64, a0: f64, a1: f64, n: usize) -> Vec<(f64, f64)> {
     (0..=n)
         .map(|i| {
@@ -851,6 +869,7 @@ fn arc_points(cx: f64, cy: f64, rx: f64, ry: f64, a0: f64, a1: f64, n: usize) ->
         .collect()
 }
 
+/// Draws hair or a hood that sits behind the head.
 fn draw_hair_back(
     pen: &mut Pen<'_>,
     rig: &Rig,
@@ -891,6 +910,7 @@ fn draw_hair_back(
     }
 }
 
+/// Draws hair that sits in front of the head.
 fn draw_hair_front(
     pen: &mut Pen<'_>,
     rig: &Rig,
@@ -1024,6 +1044,7 @@ fn draw_hair_front(
     }
 }
 
+/// Draws the eyes, brows and mouth for the current emotion and speech.
 fn draw_face(
     pen: &mut Pen<'_>,
     rig: &Rig,
@@ -1213,6 +1234,7 @@ fn draw_face(
     }
 }
 
+/// Draws hats, glasses and other head accessories.
 fn draw_head_items(
     pen: &mut Pen<'_>,
     rig: &Rig,
@@ -1474,6 +1496,7 @@ fn draw_head_items(
     }
 }
 
+/// Draws emotion marks such as sweat drops, question marks and anger veins.
 fn draw_marks(
     pen: &mut Pen<'_>,
     rig: &Rig,
@@ -1577,6 +1600,7 @@ mod tests {
     use crate::show::draw::{Canvas, WORLD_H, WORLD_W};
     use std::collections::HashSet;
 
+    /// Builds a neutral pose for tests.
     fn pose(emotion: Emotion) -> Pose {
         Pose {
             x: 800.0,
@@ -1594,6 +1618,7 @@ mod tests {
         }
     }
 
+    /// Draws a character on a plain background and returns the frame.
     fn render(emotion: Emotion, mouth: (f64, f64)) -> Vec<u8> {
         let fmt = &shows().formats["portal_sitcom"];
         let mut rng = Rand::new(4);
@@ -1608,6 +1633,7 @@ mod tests {
         cv.downsample(1).rgb
     }
 
+    /// Checks that a character draws something different from the background.
     #[test]
     fn character_draws_something_distinct_from_the_background() {
         let img = render(Emotion::Neutral, (0.0, 0.0));
@@ -1620,6 +1646,7 @@ mod tests {
         assert!(bg < img.len() / 3 - 600, "character should cover pixels");
     }
 
+    /// Checks that emotions and mouth shapes change the picture.
     #[test]
     fn emotions_and_mouths_change_the_picture() {
         let a = render(Emotion::Happy, (0.0, 0.0));
@@ -1629,6 +1656,7 @@ mod tests {
         assert_ne!(a, c);
     }
 
+    /// Checks that every role of every style draws in every art style.
     #[test]
     fn every_role_of_every_format_draws_in_every_style() {
         for (key, fmt) in &shows().formats {

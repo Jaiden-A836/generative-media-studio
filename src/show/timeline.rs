@@ -51,6 +51,7 @@ pub struct Track {
 }
 
 impl Track {
+    /// Returns where a character stands at a time and whether they are walking.
     fn x_at(&self, t: f64) -> (f64, bool) {
         let mut x = if self
             .walks
@@ -176,6 +177,7 @@ pub enum Moment {
     Ending { progress: f64, t: f64 },
 }
 
+/// Returns the standing positions for a number of characters.
 fn slots(n: usize) -> Vec<f64> {
     match n {
         0 => vec![],
@@ -190,6 +192,7 @@ fn slots(n: usize) -> Vec<f64> {
     }
 }
 
+/// Chooses camera shots for a scene from its lines.
 fn plan_shots(
     scene_idx: usize,
     show: &Show,
@@ -448,6 +451,7 @@ pub fn build(show: &Show, voiced: &Voiced) -> Timeline {
     }
 }
 
+/// Returns how a listener reacts to a speaker's emotion.
 fn reaction(e: Emotion) -> Emotion {
     match e {
         Emotion::Angry => Emotion::Scared,
@@ -461,6 +465,7 @@ fn reaction(e: Emotion) -> Emotion {
     }
 }
 
+/// Keeps the camera view inside the stage.
 fn clamp_camera(cx: f64, cy: f64, zoom: f64) -> Camera {
     let (hx, hy) = (800.0 / zoom, 450.0 / zoom);
     Camera {
@@ -504,6 +509,7 @@ impl Timeline {
         }
     }
 
+    /// Works out everyone's position, expression and the camera at a time in a scene.
     fn scene_state(&self, show: &Show, voiced: &Voiced, s: &TimedScene, t: f64) -> SceneState {
         let active = s
             .clips
@@ -673,6 +679,7 @@ mod tests {
     use crate::show::script::{ShowParams, generate};
     use crate::show::sound::prepare;
 
+    /// Builds a show, its audio and its timeline for tests.
     fn make(format: &str, length: Length) -> (Show, Voiced, Timeline) {
         let show = generate(&ShowParams {
             format: Some(format.into()),
@@ -686,6 +693,7 @@ mod tests {
         (show, voiced, timeline)
     }
 
+    /// Checks that scenes follow each other without overlap.
     #[test]
     fn scenes_follow_each_other_without_overlap() {
         let (_, _, tl) = make("portal_sitcom", Length::Short);
@@ -706,6 +714,7 @@ mod tests {
         assert!((tl.duration - tl.ending.map_or(at, |e| e.1)).abs() < 1e-9);
     }
 
+    /// Checks that the speaker's mouth moves and the others react.
     #[test]
     fn the_speaker_has_a_moving_mouth_and_others_react() {
         let (show, voiced, tl) = make("family_sitcom", Length::Short);
@@ -733,6 +742,7 @@ mod tests {
         assert!(opened, "mouth never opened");
     }
 
+    /// Checks that cards wrap longer shows but not a single scene.
     #[test]
     fn cards_wrap_longer_shows_but_not_a_single_scene() {
         let (_, _, scene) = make("hero_academy", Length::Scene);
@@ -741,6 +751,7 @@ mod tests {
         assert!(short.opening.is_some() && short.ending.is_some());
     }
 
+    /// Checks that entering characters walk in from off stage.
     #[test]
     fn entering_characters_walk_in_from_offstage() {
         let (show, voiced, tl) = make("portal_sitcom", Length::Episode);

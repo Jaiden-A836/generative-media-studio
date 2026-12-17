@@ -10,20 +10,24 @@ pub const NAMES: [&str; 15] = [
     "cash", "sparkle", "crash", "magic",
 ];
 
+/// Returns the level of an envelope with an attack and a decay.
 fn env(t: f64, attack: f64, decay: f64) -> f64 {
     (t / attack.max(1e-4)).min(1.0) * (-t * decay).exp()
 }
 
+/// A noise source with a low-pass state.
 struct Noise<'a> {
     rng: &'a mut Rand,
     lp: f64,
 }
 
 impl Noise<'_> {
+    /// Returns white noise between minus one and one.
     fn white(&mut self) -> f64 {
         self.rng.uniform(-1.0, 1.0)
     }
 
+    /// Returns low-pass filtered noise.
     fn low(&mut self, k: f64) -> f64 {
         let w = self.white();
         self.lp += (w - self.lp) * k;
@@ -167,6 +171,7 @@ pub fn render(name: &str, sr: u32, rng: &mut Rand) -> Vec<f64> {
 mod tests {
     use super::*;
 
+    /// Checks that every effect is audible, bounded and repeatable.
     #[test]
     fn every_effect_is_audible_bounded_and_deterministic() {
         for name in NAMES.iter().chain(&["mystery"]) {
@@ -183,6 +188,7 @@ mod tests {
         }
     }
 
+    /// Checks that a boom is lower in pitch than a ding.
     #[test]
     fn boom_is_lower_than_ding() {
         let centroid = |x: &[f64]| {

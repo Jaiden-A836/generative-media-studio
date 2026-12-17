@@ -145,6 +145,7 @@ pub enum Mood {
 }
 
 impl Mood {
+    /// Reads an emotion name, accepting common aliases.
     fn parse(name: &str) -> Self {
         match name {
             "silly" => Self::Silly,
@@ -257,6 +258,7 @@ pub struct ShowParams {
 }
 
 impl Default for ShowParams {
+    /// Returns the default show settings.
     fn default() -> Self {
         Self {
             format: None,
@@ -293,6 +295,7 @@ pub fn resolve_format(input: &str) -> Result<&'static str, ShowError> {
 
 type Slots = IndexMap<String, Value>;
 
+/// Draws one value for each slot of a style, once per episode.
 fn draw_slots(pool: &IndexMap<String, Vec<Value>>, rng: &mut Rand) -> Slots {
     pool.iter()
         .filter(|(_, values)| !values.is_empty())
@@ -300,16 +303,19 @@ fn draw_slots(pool: &IndexMap<String, Vec<Value>>, rng: &mut Rand) -> Slots {
         .collect()
 }
 
+/// Holds the cast and slot values used to fill in template text.
 struct Env<'a> {
     layers: Vec<&'a Slots>,
     names: &'a HashMap<String, String>,
 }
 
 impl Env<'_> {
+    /// Returns the value of a slot or one of its fields.
     fn slot(&self, key: &str) -> Option<&Value> {
         self.layers.iter().find_map(|layer| layer.get(key))
     }
 
+    /// Fills in the placeholders of a template string.
     fn expand(&self, token: &str, rng: &mut Rand) -> Result<String, String> {
         if token.contains('|') {
             let options: Vec<&str> = token.split('|').collect();
@@ -352,6 +358,7 @@ impl Env<'_> {
         Ok(if capital { capitalize(&text) } else { text })
     }
 
+    /// Turns a template line into a finished script beat.
     fn render(&self, template: &str, rng: &mut Rand) -> Result<String, String> {
         let mut out = String::with_capacity(template.len() + 16);
         let mut rest = template;
@@ -389,6 +396,7 @@ fn sentence_case(text: &str) -> String {
     out
 }
 
+/// Capitalises the first letter of a string.
 fn capitalize(text: &str) -> String {
     let mut chars = text.chars();
     chars
@@ -397,11 +405,13 @@ fn capitalize(text: &str) -> String {
         .unwrap_or_default()
 }
 
+/// A plot chosen for an episode with its slot values.
 struct PlotInstance<'a> {
     plot: &'a Plot,
     slots: Slots,
 }
 
+/// Holds the state while an episode script is built.
 struct Builder<'a> {
     fmt: &'a ShowFormat,
     cast: Vec<Character>,
@@ -412,6 +422,7 @@ struct Builder<'a> {
 }
 
 impl<'a> Builder<'a> {
+    /// Builds one scene from a plot stage.
     fn scene(
         &mut self,
         exchange: &Exchange,
@@ -546,6 +557,7 @@ impl<'a> Builder<'a> {
     }
 }
 
+/// A stage of a plot: setup, escalation, crisis or resolution.
 #[derive(Clone, Copy)]
 enum Stage {
     Setup,
@@ -555,6 +567,7 @@ enum Stage {
 }
 
 impl Stage {
+    /// Returns the name of a plot stage.
     fn label(self) -> &'static str {
         match self {
             Self::Setup => "setup",
@@ -565,6 +578,7 @@ impl Stage {
     }
 }
 
+/// One step in the plan for how an episode is built.
 #[derive(Clone, Copy)]
 enum Step {
     Cold,
@@ -579,6 +593,7 @@ enum Step {
     Tag,
 }
 
+/// Plans the steps of an episode for a given length.
 fn plan(length: Length) -> Vec<Step> {
     use Stage::{Crisis, Escalate, Resolve, Setup};
     use Step::{Banter, Cold, GagCallback, GagPayoff, GagSetup, Main, Side, Song, Tag, Twist};
@@ -652,6 +667,7 @@ fn plan(length: Length) -> Vec<Step> {
     }
 }
 
+/// Picks several different items from a list.
 fn pick_distinct<'a>(items: &'a [Plot], count: usize, rng: &mut Rand) -> Vec<&'a Plot> {
     let mut order: Vec<usize> = (0..items.len()).collect();
     rng.shuffle(&mut order);
@@ -908,6 +924,7 @@ pub fn generate(params: &ShowParams) -> Result<Show, ShowError> {
 mod tests {
     use super::*;
 
+    /// Builds show parameters for tests.
     fn params(format: &str, seed: u64, length: Length) -> ShowParams {
         ShowParams {
             format: Some(format.to_string()),
@@ -917,6 +934,7 @@ mod tests {
         }
     }
 
+    /// Checks that every style and length produces a clean script.
     #[test]
     fn every_format_and_length_generates_clean_scripts() {
         for key in format_keys() {
@@ -947,6 +965,7 @@ mod tests {
         }
     }
 
+    /// Checks that a seed gives the same script and that episodes differ.
     #[test]
     fn same_seed_same_script_and_episodes_differ() {
         let a = generate(&params("portal_sitcom", 9, Length::Episode)).expect("generates");
@@ -966,6 +985,7 @@ mod tests {
         assert_ne!(a.episode.title, c.episode.title);
     }
 
+    /// Checks that longer lengths give longer shows.
     #[test]
     fn longer_lengths_make_longer_shows() {
         let count = |length| {
@@ -980,12 +1000,14 @@ mod tests {
         assert!(count(Length::Episode) < count(Length::Movie));
     }
 
+    /// Checks that an unknown style name suggests a close match.
     #[test]
     fn unknown_style_suggests_a_match() {
         let err = generate(&params("portal_sitcomm", 1, Length::Short)).expect_err("unknown");
         assert!(err.to_string().contains("portal_sitcom"), "{err}");
     }
 
+    /// Checks that placeholders resolve through slots and roles.
     #[test]
     fn placeholders_resolve_through_slots_and_roles() {
         let mut slots = Slots::new();

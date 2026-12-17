@@ -57,6 +57,7 @@ impl Output {
         Self::Sheet,
     ];
 
+    /// Returns the name of an output kind.
     pub fn name(self) -> &'static str {
         match self {
             Self::Mp4 => "mp4",
@@ -68,6 +69,7 @@ impl Output {
         }
     }
 
+    /// Returns the file extension of an output kind.
     pub fn extension(self) -> &'static str {
         match self {
             Self::Mp4 => "mp4",
@@ -158,6 +160,7 @@ impl Production {
         })
     }
 
+    /// Returns the number of frames at a frame rate.
     pub fn frame_count(&self, fps: u32) -> usize {
         (self.timeline.duration * f64::from(fps)).ceil() as usize
     }
@@ -174,6 +177,7 @@ impl Production {
         cv.downsample(SS)
     }
 
+    /// Builds the pose for a character in a frame.
     fn pose(&self, c: &timeline::CharState, t: f64) -> Pose {
         Pose {
             x: c.x,
@@ -191,6 +195,7 @@ impl Production {
         }
     }
 
+    /// Creates a pen with the hand-drawn look of the show style.
     fn pen_for<'a>(&self, cv: &'a mut Canvas, cx: f64, cy: f64, zoom: f64, t: f64) -> Pen<'a> {
         let mut pen = Pen::new(cv, cx, cy, zoom);
         pen.boil = self.look.art.boil();
@@ -202,6 +207,7 @@ impl Production {
         pen
     }
 
+    /// Draws a scene frame with characters, effects and subtitles.
     fn draw_scene(&self, cv: &mut Canvas, state: &SceneState, subtitles: bool) {
         let t = state.local_t;
         cv.clear(self.look.ink);
@@ -251,6 +257,7 @@ impl Production {
         }
     }
 
+    /// Draws a caption banner.
     fn draw_caption(&self, pen: &mut Pen<'_>, text: &str) {
         let text = text.to_uppercase();
         let size = (1300.0 / text.chars().count().max(1) as f64).clamp(24.0, 56.0);
@@ -266,6 +273,7 @@ impl Production {
         pen.text(800.0 - w / 2.0, 80.0, &text, size, [255, 255, 255]);
     }
 
+    /// Draws subtitles with the speaker's name.
     fn draw_subtitle(&self, pen: &mut Pen<'_>, name: Option<&str>, text: &str) {
         let size = 30.0;
         let width_chars = 50;
@@ -302,6 +310,7 @@ impl Production {
         }
     }
 
+    /// Draws the background of a title or end card.
     fn card_background(&self, cv: &mut Canvas, t: f64) -> (Color, Color) {
         let bg = hex(&self.format.palette.title_bg);
         let fg = hex(&self.format.palette.title_fg);
@@ -320,6 +329,7 @@ impl Production {
         (bg, fg)
     }
 
+    /// Draws the opening title card with the cast.
     fn draw_opening(&self, cv: &mut Canvas, progress: f64, t: f64) {
         let (bg, fg) = self.card_background(cv, t);
         let accent = self.look.accent;
@@ -395,6 +405,7 @@ impl Production {
         }
     }
 
+    /// Draws the end card with the cast.
     fn draw_ending(&self, cv: &mut Canvas, progress: f64, t: f64) {
         let (_, fg) = self.card_background(cv, t + 3.0);
         let mut pen = self.pen_for(cv, 800.0, 450.0, 1.0, t);
@@ -614,15 +625,18 @@ impl Production {
     }
 }
 
+/// Rounds a number to two decimals.
 fn round2(x: f64) -> f64 {
     (x * 100.0).round() / 100.0
 }
 
+/// Formats seconds as minutes and seconds.
 fn clock(secs: f64) -> String {
     let s = secs.round() as u64;
     format!("{}:{:02}", s / 60, s % 60)
 }
 
+/// Breaks text into lines of a maximum width.
 fn wrap(text: &str, width: usize) -> Vec<String> {
     let mut lines: Vec<String> = Vec::new();
     let mut cur = String::new();
@@ -641,6 +655,7 @@ fn wrap(text: &str, width: usize) -> Vec<String> {
     lines
 }
 
+/// Converts an IO error into a show error for a path.
 fn io_err(path: &Path) -> impl FnOnce(std::io::Error) -> ShowError + '_ {
     move |source| ShowError::Io {
         path: path.to_path_buf(),
@@ -648,6 +663,7 @@ fn io_err(path: &Path) -> impl FnOnce(std::io::Error) -> ShowError + '_ {
     }
 }
 
+/// Creates the folder that will hold a file.
 fn ensure_parent(path: &Path) -> Result<(), ShowError> {
     match path.parent().filter(|d| !d.as_os_str().is_empty()) {
         Some(dir) => fs::create_dir_all(dir).map_err(io_err(dir)),
@@ -655,6 +671,7 @@ fn ensure_parent(path: &Path) -> Result<(), ShowError> {
     }
 }
 
+/// Tells whether ffmpeg is installed.
 fn ffmpeg_available() -> bool {
     Command::new("ffmpeg")
         .arg("-version")
@@ -665,6 +682,7 @@ fn ffmpeg_available() -> bool {
         .is_ok_and(|s| s.success())
 }
 
+/// Writes frames as an animated GIF.
 fn write_gif(
     prod: &Production,
     target: &Path,
@@ -688,6 +706,7 @@ fn write_gif(
     })
 }
 
+/// Writes frames and sound as an MP4 through ffmpeg.
 fn write_mp4(
     prod: &Production,
     target: &Path,
@@ -743,6 +762,7 @@ fn write_mp4(
     }
 }
 
+/// Writes a contact sheet of frames from across the show.
 fn write_sheet(
     prod: &Production,
     target: &Path,
@@ -848,6 +868,7 @@ mod tests {
     use super::*;
     use crate::show::script::{Length, ShowParams, generate};
 
+    /// Builds a production for tests.
     fn production(format: &str, length: Length, seed: u64) -> Production {
         let show = generate(&ShowParams {
             format: Some(format.into()),
@@ -859,6 +880,7 @@ mod tests {
         Production::new(show).expect("production")
     }
 
+    /// Checks that wrapping breaks on words.
     #[test]
     fn wrap_breaks_on_words() {
         assert_eq!(
@@ -868,6 +890,7 @@ mod tests {
         assert!(wrap("", 10).is_empty());
     }
 
+    /// Checks that every style renders cards and scenes.
     #[test]
     fn every_style_renders_cards_and_scenes() {
         for key in crate::show::script::format_keys() {
@@ -892,6 +915,7 @@ mod tests {
         }
     }
 
+    /// Checks that the audio matches the timeline and does not clip.
     #[test]
     fn audio_matches_the_timeline_and_is_not_clipped() {
         let prod = production("tiny_friends", Length::Short, 4);
@@ -910,6 +934,7 @@ mod tests {
         assert!((0.3..=1.0).contains(&peak), "{peak}");
     }
 
+    /// Checks that script, JSON, WAV and sheet exports are written.
     #[test]
     fn exports_script_json_wav_and_sheet() {
         let prod = production("paper_town", Length::Scene, 9);
@@ -943,6 +968,7 @@ mod tests {
         );
     }
 
+    /// Checks that frames stream in order.
     #[test]
     fn frames_stream_in_order() {
         let prod = production("family_sitcom", Length::Scene, 2);

@@ -64,6 +64,7 @@ impl Canvas {
         }
     }
 
+    /// Blends a colour into a pixel with an opacity.
     fn blend(&mut self, x: usize, y: usize, c: Color, a: f64) {
         let i = (y * self.w + x) * 3;
         if a >= 0.999 {
@@ -76,6 +77,7 @@ impl Canvas {
         }
     }
 
+    /// Returns the covered pixel span of an edge on a scanline.
     fn span(&mut self, y: i64, x0: f64, x1: f64, c: Color, a: f64) {
         if y < 0 || y >= self.h as i64 {
             return;
@@ -249,6 +251,7 @@ impl<'a> Pen<'a> {
         )
     }
 
+    /// Returns a small line wobble for the hand-drawn look.
     fn wobble(&self, p: (f64, f64), i: usize) -> (f64, f64) {
         if self.boil <= 0.0 {
             return p;
@@ -455,6 +458,7 @@ pub fn ellipse_points(cx: f64, cy: f64, rx: f64, ry: f64, rot: f64, n: usize) ->
 mod tests {
     use super::*;
 
+    /// Counts pixels that are lit above a level.
     fn lit(frame: &Frame, c: Color) -> usize {
         frame
             .rgb
@@ -465,6 +469,7 @@ mod tests {
             .count()
     }
 
+    /// Checks that an ellipse covers about the expected area.
     #[test]
     fn ellipse_area_is_about_right() {
         let mut cv = Canvas::new(200, 200);
@@ -477,6 +482,7 @@ mod tests {
         );
     }
 
+    /// Checks that a filled polygon matches a rectangle.
     #[test]
     fn polygon_fill_matches_a_rectangle() {
         let mut cv = Canvas::new(100, 100);
@@ -488,6 +494,7 @@ mod tests {
         assert_eq!(lit(&cv.downsample(1), [0, 255, 0]), 50 * 30);
     }
 
+    /// Checks that rings leave the middle empty.
     #[test]
     fn rings_leave_the_middle_empty() {
         let mut cv = Canvas::new(200, 200);
@@ -498,6 +505,7 @@ mod tests {
         assert!(lit(&frame, [255, 255, 255]) > 100);
     }
 
+    /// Checks that camera zoom scales and centres the view.
     #[test]
     fn camera_zoom_scales_and_centers() {
         let mut cv = Canvas::new(160, 90);
@@ -507,6 +515,7 @@ mod tests {
         assert!((pen.s - 0.2).abs() < 1e-9);
     }
 
+    /// Checks that text draws pixels and blends with alpha.
     #[test]
     fn text_draws_pixels_and_alpha_blends() {
         let mut cv = Canvas::new(100, 40);

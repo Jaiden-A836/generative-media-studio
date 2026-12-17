@@ -44,6 +44,7 @@ pub fn draw(pen: &mut Pen<'_>, kind: &str, p: f64, t: f64, accent: Color, focus:
     }
 }
 
+/// Draws a swirling portal that opens and closes.
 fn portal(pen: &mut Pen<'_>, p: f64, t: f64, accent: Color) {
     let grow = (p / 0.12).min(1.0);
     let fade = ((1.0 - p) / 0.15).min(1.0);
@@ -82,6 +83,7 @@ fn portal(pen: &mut Pen<'_>, p: f64, t: f64, accent: Color) {
     pen.ring(cx, cy, rx.max(2.0), 10.0, accent, fade);
 }
 
+/// Draws a fireball with smoke and sparks.
 fn explosion(pen: &mut Pen<'_>, p: f64, focus: (f64, f64)) {
     let (x, y) = (focus.0, focus.1 - 120.0);
     if p < 0.18 {
@@ -117,6 +119,7 @@ fn explosion(pen: &mut Pen<'_>, p: f64, focus: (f64, f64)) {
     }
 }
 
+/// Draws twinkling stars rising around a character.
 fn sparkle(pen: &mut Pen<'_>, p: f64, t: f64, focus: (f64, f64)) {
     for i in 0..22u32 {
         let (u, v) = (noise(7, u64::from(i)), noise(8, u64::from(i)));
@@ -147,6 +150,7 @@ fn sparkle(pen: &mut Pen<'_>, p: f64, t: f64, focus: (f64, f64)) {
     }
 }
 
+/// Draws spinning stars above a dizzy character.
 fn dizzy(pen: &mut Pen<'_>, p: f64, t: f64, focus: (f64, f64)) {
     let fade = ((1.0 - p) / 0.2).min(1.0);
     for k in 0..4 {
@@ -167,6 +171,7 @@ fn dizzy(pen: &mut Pen<'_>, p: f64, t: f64, focus: (f64, f64)) {
     }
 }
 
+/// Draws falling confetti.
 fn confetti(pen: &mut Pen<'_>, p: f64, t: f64) {
     let palette: [Color; 5] = [
         [255, 90, 110],
@@ -187,6 +192,7 @@ fn confetti(pen: &mut Pen<'_>, p: f64, t: f64) {
     }
 }
 
+/// Draws hearts floating up from a character.
 fn hearts(pen: &mut Pen<'_>, p: f64, t: f64, focus: (f64, f64)) {
     for i in 0..8u32 {
         let (u, v) = (noise(15, u64::from(i)), noise(16, u64::from(i)));
@@ -217,6 +223,7 @@ mod tests {
     use super::*;
     use crate::show::draw::Canvas;
 
+    /// Checks that every effect draws at every stage without panicking.
     #[test]
     fn every_effect_draws_at_every_stage_without_panicking() {
         for kind in [
@@ -247,6 +254,7 @@ mod tests {
         }
     }
 
+    /// Checks that an explosion lights up the scene.
     #[test]
     fn explosion_lights_up_the_scene() {
         let mut cv = Canvas::new(160, 90);

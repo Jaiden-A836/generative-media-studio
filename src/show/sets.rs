@@ -21,6 +21,7 @@ pub struct Look {
     pub art: Art,
 }
 
+/// Drawing state for one background.
 struct S<'a, 'b> {
     pen: &'a mut Pen<'b>,
     look: &'a Look,
@@ -29,6 +30,7 @@ struct S<'a, 'b> {
 }
 
 impl S<'_, '_> {
+    /// Fills an area with a vertical gradient.
     fn grad(&mut self, x0: f64, y0: f64, x1: f64, y1: f64, top: Color, bottom: Color) {
         let n = 24;
         let h = (y1 - y0) / f64::from(n);
@@ -45,29 +47,35 @@ impl S<'_, '_> {
         }
     }
 
+    /// Draws a rounded box with an outline.
     fn bx(&mut self, x0: f64, y0: f64, x1: f64, y1: f64, fill: Color) {
         let ink = self.look.ink;
         self.pen.rrect_ink(x0, y0, x1, y1, 5.0, fill, ink, self.ol);
     }
 
+    /// Draws an outlined ellipse.
     fn el(&mut self, cx: f64, cy: f64, rx: f64, ry: f64, fill: Color) {
         let ink = self.look.ink;
         self.pen.ell_ink(cx, cy, rx, ry, fill, ink, self.ol);
     }
 
+    /// Draws an outlined polygon.
     fn pl(&mut self, pts: &[(f64, f64)], fill: Color) {
         let ink = self.look.ink;
         self.pen.poly_ink(pts, fill, ink, self.ol);
     }
 
+    /// Draws a line.
     fn ln(&mut self, a: (f64, f64), b: (f64, f64), w: f64, c: Color) {
         self.pen.line(a, b, w, c);
     }
 
+    /// Returns the wall colour of the style.
     fn wall(&self) -> Color {
         mix(self.look.sky_bottom, self.look.ground, 0.4)
     }
 
+    /// Draws a room with a wall, floor and skirting.
     fn room(&mut self, wall: Color, floor: Color) {
         self.pen
             .rect(-200.0, -200.0, WORLD_W + 200.0, FLOOR_Y, wall, 1.0);
@@ -104,6 +112,7 @@ impl S<'_, '_> {
         }
     }
 
+    /// Draws a sky and ground.
     fn outdoor(&mut self, ground: Color) {
         let (top, bottom) = (self.look.sky_top, self.look.sky_bottom);
         self.grad(-200.0, -200.0, WORLD_W + 200.0, FLOOR_Y, top, bottom);
@@ -117,6 +126,7 @@ impl S<'_, '_> {
         );
     }
 
+    /// Draws a drifting cloud.
     fn cloud(&mut self, x: f64, y: f64, s: f64) {
         let drift = (x + self.t * 14.0 * s).rem_euclid(WORLD_W + 600.0) - 300.0;
         for (dx, dy, r) in [
@@ -136,6 +146,7 @@ impl S<'_, '_> {
         }
     }
 
+    /// Draws a window with panes.
     fn window(&mut self, x: f64, y: f64, w: f64, h: f64, view: Color) {
         self.bx(x, y, x + w, y + h, view);
         let (mx, my) = (x + w / 2.0, y + h / 2.0);
@@ -143,6 +154,7 @@ impl S<'_, '_> {
         self.ln((x, my), (x + w, my), self.ol * 1.2, self.look.ink);
     }
 
+    /// Draws a house with a roof, door and windows.
     fn house(&mut self, x: f64, w: f64, h: f64, wall: Color, roof: Color, seed: u64) {
         let base = FLOOR_Y - 20.0;
         self.bx(x, base - h, x + w, base, wall);
@@ -173,6 +185,7 @@ impl S<'_, '_> {
         }
     }
 
+    /// Draws a round tree.
     fn tree(&mut self, x: f64, base: f64, h: f64, leaf: Color) {
         let trunk = [120, 82, 52];
         self.bx(x - 16.0, base - h * 0.5, x + 16.0, base, trunk);
@@ -193,6 +206,7 @@ impl S<'_, '_> {
         );
     }
 
+    /// Draws a pine tree, optionally with snow.
     fn pine(&mut self, x: f64, base: f64, h: f64, leaf: Color, snow: bool) {
         self.bx(x - 10.0, base - h * 0.2, x + 10.0, base, [105, 75, 50]);
         for k in 0..3 {
@@ -213,6 +227,7 @@ impl S<'_, '_> {
         }
     }
 
+    /// Draws a row of mountains.
     fn mountains(&mut self, base: f64, color: Color, snow: bool, seed: u64) {
         let peaks = 5;
         for i in 0..peaks {
@@ -238,6 +253,7 @@ impl S<'_, '_> {
         }
     }
 
+    /// Draws twinkling stars.
     fn stars(&mut self, n: u32, seed: u64) {
         for i in 0..n {
             let x = noise(seed, u64::from(i)) * WORLD_W;
@@ -254,6 +270,7 @@ impl S<'_, '_> {
         }
     }
 
+    /// Draws a row of buildings as a skyline.
     fn skyline(&mut self, base: f64, color: Color, seed: u64, lit: bool) {
         let mut x = -40.0;
         let mut i = 0;
@@ -320,6 +337,7 @@ pub fn draw_set(pen: &mut Pen<'_>, set: &str, look: &Look, t: f64) {
     }
 }
 
+/// Draws a garage laboratory with a portal and bubbling flasks.
 fn garage_lab(s: &mut S<'_, '_>) {
     s.room([62, 66, 92], [48, 50, 70]);
     for i in 0..12 {
@@ -378,6 +396,7 @@ fn garage_lab(s: &mut S<'_, '_>) {
     s.el(700.0, 140.0, 40.0, 22.0, [250, 240, 170]);
 }
 
+/// Draws a kitchen.
 fn kitchen(s: &mut S<'_, '_>) {
     s.room([246, 224, 160], [200, 170, 120]);
     for i in 0..5 {
@@ -414,6 +433,7 @@ fn kitchen(s: &mut S<'_, '_>) {
     );
 }
 
+/// Draws a living room with a sofa and television.
 fn living_room(s: &mut S<'_, '_>) {
     let wall = mix(s.wall(), [236, 214, 180], 0.4);
     s.room(wall, [150, 112, 86]);
@@ -440,6 +460,7 @@ fn living_room(s: &mut S<'_, '_>) {
     s.el(800.0, 800.0, 520.0, 60.0, [210, 170, 120]);
 }
 
+/// Draws a classroom with a blackboard and desks.
 fn classroom(s: &mut S<'_, '_>) {
     s.room([210, 224, 200], [168, 140, 104]);
     s.bx(260.0, 120.0, 1100.0, 430.0, [40, 78, 64]);
@@ -473,6 +494,7 @@ fn classroom(s: &mut S<'_, '_>) {
     }
 }
 
+/// Draws a school hall with lockers.
 fn school_hall(s: &mut S<'_, '_>) {
     s.room([196, 212, 224], [188, 188, 180]);
     for i in 0..9usize {
@@ -501,6 +523,7 @@ fn school_hall(s: &mut S<'_, '_>) {
     );
 }
 
+/// Draws a diner with a counter and stools.
 fn diner(s: &mut S<'_, '_>) {
     s.room([240, 128, 118], [236, 232, 220]);
     for i in 0..12 {
@@ -534,6 +557,7 @@ fn diner(s: &mut S<'_, '_>) {
     s.bx(1200.0, 520.0, 1580.0, 560.0, [236, 236, 230]);
 }
 
+/// Draws a bakery.
 fn bakery(s: &mut S<'_, '_>) {
     s.room([252, 228, 200], [196, 150, 110]);
     for k in 0..3 {
@@ -565,6 +589,7 @@ fn bakery(s: &mut S<'_, '_>) {
     s.window(1150.0, 220.0, 300.0, 300.0, [190, 225, 245]);
 }
 
+/// Draws a treehouse.
 fn treehouse(s: &mut S<'_, '_>) {
     s.room([190, 140, 92], [150, 104, 66]);
     for i in 0..10 {
@@ -592,6 +617,7 @@ fn treehouse(s: &mut S<'_, '_>) {
     s.bx(180.0, 480.0, 420.0, 660.0, [236, 190, 120]);
 }
 
+/// Draws an academy hall with a city view.
 fn academy_hall(s: &mut S<'_, '_>) {
     s.room([60, 70, 110], [90, 96, 130]);
     for i in 0..5 {
@@ -620,6 +646,7 @@ fn academy_hall(s: &mut S<'_, '_>) {
     s.pen.text(1068.0, 206.0, "HA", 24.0, s.look.ink);
 }
 
+/// Draws a training room with swinging targets.
 fn training_room(s: &mut S<'_, '_>) {
     s.room([84, 90, 128], [180, 60, 70]);
     for i in 0..8 {
@@ -644,6 +671,7 @@ fn training_room(s: &mut S<'_, '_>) {
     );
 }
 
+/// Draws a villain lair with glowing lights.
 fn villain_lair(s: &mut S<'_, '_>) {
     s.room([38, 22, 56], [28, 20, 40]);
     for i in 0..6 {
@@ -683,6 +711,7 @@ fn villain_lair(s: &mut S<'_, '_>) {
     s.pen.ell(800.0, 310.0, 46.0, 56.0, [30, 20, 40], 1.0);
 }
 
+/// Draws a spaceship bridge.
 fn spaceship(s: &mut S<'_, '_>) {
     s.room([54, 62, 84], [40, 46, 64]);
     s.ellipse_window();
@@ -699,6 +728,7 @@ fn spaceship(s: &mut S<'_, '_>) {
 }
 
 impl S<'_, '_> {
+    /// Draws the starry window of the spaceship.
     fn ellipse_window(&mut self) {
         self.pen.rect(380.0, 100.0, 1220.0, 440.0, [8, 10, 24], 1.0);
         self.stars_in(380.0, 100.0, 1220.0, 440.0);
@@ -723,6 +753,7 @@ impl S<'_, '_> {
         );
     }
 
+    /// Draws stars inside a rectangle.
     fn stars_in(&mut self, x0: f64, y0: f64, x1: f64, y1: f64) {
         for i in 0..60u32 {
             let x = x0 + noise(1, u64::from(i)) * (x1 - x0);
@@ -734,6 +765,7 @@ impl S<'_, '_> {
     }
 }
 
+/// Draws an office.
 fn office(s: &mut S<'_, '_>) {
     s.room([214, 222, 230], [120, 128, 146]);
     s.window(160.0, 120.0, 520.0, 340.0, [190, 225, 245]);
@@ -745,6 +777,7 @@ fn office(s: &mut S<'_, '_>) {
     }
 }
 
+/// Draws a street with houses and a road.
 fn street(s: &mut S<'_, '_>) {
     s.outdoor([140, 206, 120]);
     s.cloud(300.0, 120.0, 1.0);
@@ -774,6 +807,7 @@ fn street(s: &mut S<'_, '_>) {
     }
 }
 
+/// Draws a backyard with a fence and tree.
 fn backyard(s: &mut S<'_, '_>) {
     s.outdoor([126, 200, 100]);
     s.cloud(500.0, 130.0, 1.1);
@@ -796,6 +830,7 @@ fn backyard(s: &mut S<'_, '_>) {
     s.tree(1350.0, FLOOR_Y, 420.0, [80, 160, 80]);
 }
 
+/// Draws a town square.
 fn town_square(s: &mut S<'_, '_>) {
     s.outdoor(mix(s.look.ground, [210, 210, 214], 0.5));
     s.mountains(
@@ -841,6 +876,7 @@ fn town_square(s: &mut S<'_, '_>) {
     s.el(800.0, 190.0, 50.0, 50.0, [250, 250, 245]);
 }
 
+/// Draws a snowy bus stop.
 fn bus_stop(s: &mut S<'_, '_>) {
     s.outdoor([244, 246, 252]);
     s.mountains(
@@ -872,6 +908,7 @@ fn bus_stop(s: &mut S<'_, '_>) {
     s.pen.text(1180.0, 262.0, "BUS", 18.0, s.look.ink);
 }
 
+/// Draws a mountain road.
 fn mountain_road(s: &mut S<'_, '_>) {
     s.outdoor([236, 240, 248]);
     s.mountains(FLOOR_Y - 10.0, [120, 140, 176], true, 8);
@@ -895,6 +932,7 @@ fn mountain_road(s: &mut S<'_, '_>) {
     );
 }
 
+/// Draws a playground with swings and a slide.
 fn playground(s: &mut S<'_, '_>) {
     s.outdoor([130, 200, 110]);
     s.pen.ell(1250.0, 130.0, 70.0, 70.0, [255, 232, 120], 1.0);
@@ -924,6 +962,7 @@ fn playground(s: &mut S<'_, '_>) {
     s.tree(800.0, FLOOR_Y, 360.0, [70, 150, 80]);
 }
 
+/// Draws a meadow with flowers and a butterfly.
 fn meadow(s: &mut S<'_, '_>) {
     s.outdoor([140, 214, 120]);
     s.pen.ell(1300.0, 150.0, 80.0, 80.0, [255, 232, 120], 1.0);
@@ -979,6 +1018,7 @@ fn meadow(s: &mut S<'_, '_>) {
     );
 }
 
+/// Draws a pond with ripples.
 fn pond(s: &mut S<'_, '_>) {
     s.outdoor([140, 206, 120]);
     s.cloud(500.0, 140.0, 1.0);
@@ -1020,6 +1060,7 @@ fn pond(s: &mut S<'_, '_>) {
     s.tree(1250.0, FLOOR_Y - 20.0, 380.0, [80, 160, 90]);
 }
 
+/// Draws a forest with light beams.
 fn forest(s: &mut S<'_, '_>) {
     s.outdoor([110, 170, 90]);
     s.pen.rect(
@@ -1066,6 +1107,7 @@ fn forest(s: &mut S<'_, '_>) {
     }
 }
 
+/// Draws a night city skyline.
 fn skyline(s: &mut S<'_, '_>) {
     let (a, b) = (s.look.sky_top, s.look.sky_bottom);
     s.grad(-200.0, -200.0, WORLD_W + 200.0, WORLD_H + 200.0, a, b);
@@ -1084,6 +1126,7 @@ fn skyline(s: &mut S<'_, '_>) {
     );
 }
 
+/// Draws a rooftop at dusk.
 fn rooftop(s: &mut S<'_, '_>) {
     let (a, b) = (s.look.sky_top, s.look.sky_bottom);
     s.grad(-200.0, -200.0, WORLD_W + 200.0, FLOOR_Y, a, b);
@@ -1110,6 +1153,7 @@ fn rooftop(s: &mut S<'_, '_>) {
     s.ln((1050.0, 340.0), (1150.0, 340.0), 5.0, [60, 60, 70]);
 }
 
+/// Draws an alien planet.
 fn alien_planet(s: &mut S<'_, '_>) {
     let (a, b) = (
         mix(s.look.sky_top, [90, 50, 140], 0.7),
@@ -1164,6 +1208,7 @@ fn alien_planet(s: &mut S<'_, '_>) {
     }
 }
 
+/// Draws an alien city.
 fn alien_city(s: &mut S<'_, '_>) {
     let (a, b) = (
         mix(s.look.sky_top, [20, 20, 70], 0.8),
@@ -1202,6 +1247,7 @@ fn alien_city(s: &mut S<'_, '_>) {
     }
 }
 
+/// Draws an empty starry void.
 fn void(s: &mut S<'_, '_>) {
     s.grad(
         -200.0,
@@ -1243,6 +1289,7 @@ mod tests {
     use crate::show::cast::hex;
     use crate::show::draw::Canvas;
 
+    /// Checks that every set in every style fills the frame.
     #[test]
     fn every_set_in_every_format_fills_the_frame() {
         for (key, fmt) in &shows().formats {

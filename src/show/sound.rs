@@ -65,6 +65,7 @@ pub struct Voiced {
     pub theme_secs: f64,
 }
 
+/// Returns the speaking rate, pitch, intonation and loudness for an emotion.
 fn emotion_voice(e: Emotion) -> (f64, f64, f64, f64) {
     // rate, pitch, intonation depth, loudness
     match e {
@@ -102,11 +103,13 @@ pub fn speaker_for(ch: &Character, emotion: Emotion) -> Speaker {
     }
 }
 
+/// Scales audio so its peak reaches a target level.
 fn normalize(audio: &mut [f64], peak: f64) {
     let max = audio.iter().fold(0.0_f64, |a, s| a.max(s.abs())).max(1e-9);
     audio.iter_mut().for_each(|s| *s *= peak / max);
 }
 
+/// Turns the loudness of audio into mouth opening keys.
 fn envelope_mouth(audio: &[f64], sr: u32) -> Vec<MouthKey> {
     let hop = (f64::from(sr) / 25.0) as usize;
     let peak = audio.iter().fold(0.0_f64, |a, s| a.max(s.abs())).max(1e-9);
@@ -206,6 +209,7 @@ pub fn sing_line(
     }
 }
 
+/// Builds the singing voices used for songs in a style.
 fn song_voices(show: &Show) -> Vec<Speaker> {
     let kids = show.format == "tiny_friends";
     let (a, b) = if kids { (300.0, 262.0) } else { (196.0, 130.0) };
@@ -226,6 +230,7 @@ fn song_voices(show: &Show) -> Vec<Speaker> {
         .collect()
 }
 
+/// A voice line to synthesize.
 struct Job {
     key: (usize, usize),
     text: String,
@@ -233,6 +238,7 @@ struct Job {
     seed: u64,
 }
 
+/// Whether a line is spoken or sung.
 enum JobKind {
     Speech(Speaker, f64),
     Song {
@@ -243,6 +249,7 @@ enum JobKind {
     },
 }
 
+/// Synthesizes one voice line.
 fn run_job(job: &Job, voices: &[Speaker], sr: u32) -> Clip {
     let mut rng = Rand::new(job.seed);
     match &job.kind {
@@ -266,6 +273,7 @@ fn run_job(job: &Job, voices: &[Speaker], sr: u32) -> Clip {
     }
 }
 
+/// Returns the music settings of a show.
 fn music_for(show: &Show) -> Result<&'static ShowMusic, ShowError> {
     shows()
         .formats
@@ -274,6 +282,7 @@ fn music_for(show: &Show) -> Result<&'static ShowMusic, ShowError> {
         .ok_or_else(|| ShowError::Audio(format!("no music settings for {}", show.format)))
 }
 
+/// Renders background music for a show.
 fn compose(
     show: &Show,
     feeling: &str,
@@ -431,6 +440,7 @@ pub fn prepare(show: &Show, with_theme: bool) -> Result<Voiced, ShowError> {
     })
 }
 
+/// Builds the theme tune, with sung lyrics for styles that have them.
 fn theme_tune(
     show: &Show,
     music: &ShowMusic,
@@ -489,6 +499,7 @@ fn theme_tune(
     Ok(bed)
 }
 
+/// Adds mono audio into a stereo buffer at a time, pan and gain.
 fn add_mono(dst: &mut Stereo, audio: &[f64], at: f64, pan: f64, gain: f64) {
     let start = (at.max(0.0) * f64::from(SAMPLE_RATE)) as usize;
     let (gl, gr) = (
@@ -617,6 +628,7 @@ pub fn mix(show: &Show, voiced: &Voiced, timeline: &Timeline) -> Result<Stereo, 
     Ok(master)
 }
 
+/// Returns the sound that goes with a visual effect, if it was made.
 fn visual_fx_sound<'a>(voiced: &'a Voiced, kind: &str) -> Option<&'a Vec<f64>> {
     fx_sound(kind).and_then(|name| voiced.sfx.get(name))
 }
@@ -630,6 +642,7 @@ pub fn fx_duration(kind: &str) -> f64 {
 mod tests {
     use super::*;
 
+    /// Checks that sung lines have pitch and mouth movement.
     #[test]
     fn sung_lines_have_pitch_and_mouth_movement() {
         let voices = song_voices(
@@ -656,6 +669,7 @@ mod tests {
         assert!(clip.audio.iter().any(|s| s.abs() > 0.5));
     }
 
+    /// Checks that emotion changes how a line is spoken.
     #[test]
     fn emotions_change_how_a_line_is_spoken() {
         let show = crate::show::script::generate(&crate::show::script::ShowParams::default())
