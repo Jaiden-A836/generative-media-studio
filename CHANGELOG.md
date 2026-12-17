@@ -5,8 +5,8 @@ All notable changes are listed here. The format follows
 
 ## [0.1.0]
 
-First release. Vespera is a Rust rewrite and merge of two earlier Python
-prototypes, an audio generator and a cinema generator.
+First release. Generative Media Studio is a Rust rewrite and merge of two
+earlier Python prototypes, an audio generator and a cinema generator.
 
 ### Added
 

@@ -1,8 +1,9 @@
-# Vespera
+# Generative Media Studio
 
-Vespera composes music, writes branching stories, renders them with a software
-3D camera, and scores the story with music that follows its tension. It runs
-as a terminal workstation or as a scriptable command line, in one Rust binary.
+Generative Media Studio composes music, writes branching stories, renders them
+with a software 3D camera, and scores the story with music that follows its
+tension. It runs as a terminal workstation or as a scriptable command line, in
+one Rust binary.
 
 - **Audio**: harmony, voice leading, a recurring hook, and an
   intro / verse / build / climax / outro arc, played by six synthesized parts
@@ -41,27 +42,27 @@ fall back to WAV, with a note on stderr.
 ## Quick start
 
 ```sh
-vespera                       # open the terminal UI
-vespera tui --tab cinema      # open it on a specific tab
+generative-media-studio                   # open the terminal UI
+generative-media-studio tui --tab cinema  # open it on a specific tab
 
-vespera audio -m heroic -t cinematic -r global -d 30 -s 42 -o theme.wav
-vespera cinema -m cutscene -g sci_fi_noir -t paranoid -s 42 -f gif -o scene.gif
-vespera studio -m movie -g thriller -t relentless -s 7 -o film
+generative-media-studio audio -m heroic -t cinematic -r global -d 30 -s 42 -o theme.wav
+generative-media-studio cinema -m cutscene -g sci_fi_noir -t paranoid -s 42 -f gif -o scene.gif
+generative-media-studio studio -m movie -g thriller -t relentless -s 7 -o film
 ```
 
 Leave a creative choice out and it is randomized. Every run prints its seed.
 Names that do not match get suggestions:
 
 ```text
-$ vespera audio -m heroik
+$ generative-media-studio audio -m heroik
 error: unknown feeling 'heroik'; did you mean heroic?
 ```
 
 Browse what is available:
 
 ```sh
-vespera list feelings --filter dark
-vespera list genres --json
+generative-media-studio list feelings --filter dark
+generative-media-studio list genres --json
 ```
 
 ## Terminal UI
@@ -94,10 +95,10 @@ Details are in [docs/tui.md](docs/tui.md).
 ## Reproducibility
 
 `-s <seed>` fixes every random choice. A studio run also writes
-`<name>.vespera.json`, which records all settings. Replay it later:
+`<name>.studio.json`, which records all settings. Replay it later:
 
 ```sh
-vespera studio --replay film.vespera.json --emit audio,video -o film_again
+generative-media-studio studio --replay film.studio.json --emit audio,video -o film_again
 ```
 
 Seeds are specific to this program. They do not reproduce output from earlier
@@ -106,8 +107,8 @@ Python prototypes of the audio and cinema generators.
 ## Continuing a series
 
 ```sh
-vespera cinema -m show -s 4 -f md -o ep1.md --save-continuity world.json
-vespera cinema -m show -s 5 -f md -o ep2.md --load-continuity world.json
+generative-media-studio cinema -m show -s 4 -f md -o ep1.md --save-continuity world.json
+generative-media-studio cinema -m show -s 5 -f md -o ep2.md --load-continuity world.json
 ```
 
 The continuity file carries the cast, their relationships, status and
