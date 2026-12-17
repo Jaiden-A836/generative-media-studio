@@ -1,8 +1,8 @@
 # Architecture
 
-Vespera is one crate with a library and a binary. The library holds three
-engines and the code that joins them; the binary is a thin `main` over
-`commands::run`.
+Generative Media Studio is one crate with a library and a binary. The library
+holds three engines and the code that joins them; the binary is a thin `main`
+over `commands::run`.
 
 ```text
             cli ──► commands ──┐

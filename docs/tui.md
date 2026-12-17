@@ -1,14 +1,14 @@
 # Terminal UI
 
-Open it with `vespera` or `vespera tui`. It needs a terminal at least about
-100 columns by 30 rows for comfortable use; smaller sizes still draw, with less
-detail. Truecolor terminals show the picture best; others fall back to the
+Open it with `generative-media-studio` or `generative-media-studio tui`. It
+needs a terminal at least about 100 columns by 30 rows for comfortable use;
+smaller sizes still draw, with less detail. Truecolor terminals show the picture best; others fall back to the
 256-color palette.
 
 ## Layout
 
 ```text
- VESPERA │ 1 STUDIO  2 AUDIO  3 CINEMA
+ GENERATIVE MEDIA STUDIO │ 1 STUDIO  2 AUDIO  3 CINEMA
 ┌ SETTINGS ───────────┐┌ PRODUCTION ─────────────────────────┐
 │ ▸ GENRE  ‹ sci_fi ›  ││           picture preview           │
 │   TONE   ‹ tense ›   ││ EP1 3/12  BARGAIN  OVER_SHOULDER …  │
@@ -42,7 +42,7 @@ detail. Truecolor terminals show the picture best; others fall back to the
 | `space` | Play from the start, or stop. Studio and Audio play sound |
 | `,` `.` | Jump to the previous or next shot (Studio, Cinema) |
 | `f` | Take the next option at the fork at or after the playhead, keep the seed, regenerate |
-| `e` | Export into the folder Vespera was started in |
+| `e` | Export into the folder Generative Media Studio was started in |
 | `tab`, `shift+tab`, `1` `2` `3` | Switch tabs |
 | `?` | Key help |
 | `q`, `ctrl+c` | Quit |
@@ -60,12 +60,12 @@ ends the player process and removes the temporary file.
 
 ## Export names
 
-Files are named `vespera_<tab>_<seed>` in the current folder:
+Files are named `studio_<tab>_<seed>` in the current folder:
 
 | Tab | Files |
 | --- | --- |
 | Audio | `.wav` |
 | Cinema | `.gif` |
-| Studio | `.mp4` or `.gif`, `.wav`, `.md`, `.vespera.json` |
+| Studio | `.mp4` or `.gif`, `.wav`, `.md`, `.studio.json` |
 
 For other formats or quality tiers, use the command line.

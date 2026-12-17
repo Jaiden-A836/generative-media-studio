@@ -48,5 +48,5 @@ names the entry.
 
 1. Copy a nearby entry in the right table and change its name and values.
 2. Keep names lowercase with underscores.
-3. Run `cargo test` and `vespera list <table> --filter <name>`.
+3. Run `cargo test` and `generative-media-studio list <table> --filter <name>`.
 4. Use the new name on the command line or in the UI picker.
