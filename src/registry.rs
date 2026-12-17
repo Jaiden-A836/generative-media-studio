@@ -6,6 +6,10 @@
 
 pub mod audio;
 pub mod cinema;
+pub mod lyrics;
+pub mod shows;
 
 pub use audio::{AudioRegistry, audio};
 pub use cinema::{CinemaRegistry, cinema};
+pub use lyrics::{LyricBook, lyrics};
+pub use shows::{ShowRegistry, shows};

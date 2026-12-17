@@ -4,33 +4,46 @@
 pub mod composer;
 pub mod dsp;
 pub mod export;
+pub mod fx;
 pub mod instruments;
+pub mod kit;
+pub mod lyrics;
 pub mod mastering;
+pub mod osc;
+pub mod palette;
+pub mod patch;
+pub mod pattern;
+pub mod phonetics;
 pub mod playback;
 pub mod render;
 pub mod reverb;
-pub mod synth;
+pub mod score;
+pub mod voice;
 
 use std::fmt;
 use std::str::FromStr;
 
-/// One of the six instrument stems.
+/// One of the eight instrument stems.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Instrument {
     Vocals,
     Drums,
     Beats,
+    Bass,
     Synths,
+    Lead,
     Orchestral,
     Cinematic,
 }
 
 /// Every stem, in mix order.
-pub const ALL_INSTRUMENTS: [Instrument; 6] = [
+pub const ALL_INSTRUMENTS: [Instrument; 8] = [
     Instrument::Vocals,
     Instrument::Drums,
     Instrument::Beats,
+    Instrument::Bass,
     Instrument::Synths,
+    Instrument::Lead,
     Instrument::Orchestral,
     Instrument::Cinematic,
 ];
@@ -42,19 +55,23 @@ impl Instrument {
             Self::Vocals => "vocals",
             Self::Drums => "drums",
             Self::Beats => "beats",
+            Self::Bass => "bass",
             Self::Synths => "synths",
+            Self::Lead => "lead",
             Self::Orchestral => "orchestral",
             Self::Cinematic => "cinematic",
         }
     }
 
-    /// Calibrated headroom weight so dense six-stem mixes stay clean.
+    /// Calibrated headroom weight so dense multi-stem mixes stay clean.
     pub fn mix_weight(self) -> f32 {
         match self {
-            Self::Vocals => 0.88,
+            Self::Vocals => 0.90,
             Self::Drums => 0.96,
-            Self::Beats => 0.72,
-            Self::Synths => 0.78,
+            Self::Beats => 0.70,
+            Self::Bass => 0.92,
+            Self::Synths => 0.74,
+            Self::Lead => 0.82,
             Self::Orchestral => 0.80,
             Self::Cinematic => 0.85,
         }
@@ -64,20 +81,18 @@ impl Instrument {
     pub fn articulation(self) -> &'static str {
         match self {
             Self::Vocals => {
-                "Formant choir with glottal pulse, breath onset, vibrato & octave doubling"
+                "Formant voices singing generated lyrics, with harmonies and a vowel choir"
             }
             Self::Drums => {
-                "Sub-swept punch kick, dual-body snare with noise rattle & ghost accents"
+                "Kit-based kick, snare, toms and cymbals with fills, ghost notes and section dynamics"
             }
-            Self::Beats => {
-                "Velocity-accented hats, pitched tribal/electronic perc & turnaround fills"
-            }
-            Self::Synths => {
-                "Stereo unison pads, sub-bass, Karplus-Strong plucks & melodic hook chimes"
-            }
-            Self::Orchestral => "Vibrato string ensemble, dynamic brass swells & harmonic shimmer",
+            Self::Beats => "Hi-hats, shakers and hand percussion locked to the groove",
+            Self::Bass => "Sub, saw, FM, acid, plucked or 808 bass following the kick pattern",
+            Self::Synths => "Pads, chord comping and arpeggios on a per-song patch palette",
+            Self::Lead => "Hook riffs, doubled melodies and counter-lines on a distinct lead patch",
+            Self::Orchestral => "Strings with ostinatos and sustains, plus brass stabs",
             Self::Cinematic => {
-                "Tectonic sub-booms, reverse-suction risers, impacts & ear-candy sparkles"
+                "Impacts, risers, downlifters, sub-drops and sparkles at section changes"
             }
         }
     }
@@ -90,11 +105,12 @@ impl Instrument {
     /// Whether a stem shares reverb and how strongly (1.0 = baseline wet).
     pub fn reverb_scale(self) -> Option<f64> {
         match self {
-            Self::Vocals => Some(1.15),
+            Self::Vocals => Some(1.1),
             Self::Orchestral => Some(1.20),
             Self::Synths => Some(0.85),
+            Self::Lead => Some(0.8),
             Self::Cinematic => Some(1.05),
-            Self::Drums | Self::Beats => None,
+            Self::Drums | Self::Beats | Self::Bass => None,
         }
     }
 }

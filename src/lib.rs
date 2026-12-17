@@ -19,5 +19,6 @@ pub mod commands;
 pub mod names;
 pub mod registry;
 pub mod rng;
+pub mod show;
 pub mod studio;
 pub mod tui;

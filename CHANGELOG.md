@@ -3,6 +3,22 @@
 All notable changes are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added (shows)
+
+- `show` command: voiced, animated shows in five original styles (portal sitcom, paper town, tiny friends, family sitcom, hero academy) at scene, short, episode or movie length, exported as MP4, GIF, WAV, screenplay, JSON or contact sheet.
+- Show engine with plot-driven scripts, running gags and guests, 27 backgrounds, five art styles, formant-voiced dialogue and songs, effects and an underscore.
+
+### Changed
+
+- `audio`: rewritten around a symbolic score. Song, electronic and cinematic
+  forms; a chorus melody that repeats exactly; a separate instrumental riff;
+  eight parts (bass and lead added); 22 instrument timbres; 8 drum kits;
+  loudness balancing between parts.
+- `audio`: vocals are formant-synthesized singing with rhyming generated
+  lyrics, or a vowel choir. `--lyrics` prints them.
+
 ## [0.1.0]
 
 First release. Generative Media Studio is a Rust rewrite and merge of two

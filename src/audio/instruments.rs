@@ -1,15 +1,23 @@
-//! Bar performance: decides which voices play on which steps and routes the
-//! rendered notes to the six stem buses.
+//! Performance: turns a [`Score`] into audio and routes it to the stems.
+//!
+//! Every note becomes a job with its own seeded generator, jobs are
+//! synthesized in parallel batches, and the results are mixed in score order
+//! so the output is identical from run to run.
 
-use super::composer::Bar;
-use super::synth::{self, DrumKind, FxKind, PadParams};
-use super::{ALL_INSTRUMENTS, Instrument, Stereo};
-use crate::registry::audio::Groove;
+use std::thread;
+
+use super::fx::{self, FxKind};
+use super::kit::{self, Kit, Piece};
+use super::patch::{self, NoteSpec, Patch};
+use super::phonetics::Syllable;
+use super::score::{ChoirNote, Note, Score, Section, SungNote, VocalStyle};
+use super::voice::{self, Speaker};
+use super::{ALL_INSTRUMENTS, Instrument, Stereo, midi_to_hz};
 use crate::rng::Rand;
 
-/// The six stereo stem buffers that notes are mixed into.
+/// The stereo stem buffers that notes are mixed into.
 pub struct StemBus {
-    stems: [Stereo; 6],
+    stems: [Stereo; 8],
     sample_rate: u32,
     total_samples: usize,
     stereo_width: f64,
@@ -47,231 +55,491 @@ impl StemBus {
     }
 
     /// Consumes the bus, returning the stems in [`ALL_INSTRUMENTS`] order.
-    pub fn into_stems(self) -> [Stereo; 6] {
+    pub fn into_stems(self) -> [Stereo; 8] {
         self.stems
     }
 }
 
-/// Fixed inputs for performing one bar.
-pub struct BarContext<'a> {
-    pub bar_idx: usize,
-    pub bar: &'a Bar,
-    pub bar_start_sec: f64,
-    pub beat_sec: f64,
-    pub bar_sec: f64,
+/// Fixed inputs for performing a score.
+pub struct PerformCtx {
     pub sample_rate: u32,
-    pub oversample: usize,
-    pub groove: &'a Groove,
+    pub beat_sec: f64,
     pub swing: f64,
-    pub pluck_damping: f64,
     pub brightness: f64,
-    pub synth_mode: &'a str,
 }
 
-/// Performs every active instrument, hook, fill and effect for one bar.
-pub fn perform_bar(ctx: &BarContext<'_>, bus: &mut StemBus, rng: &mut Rand) {
-    let bar = ctx.bar;
+enum Voice {
+    Patch(Patch, NoteSpec),
+    Hit(Kit, Piece, f64),
+    Sung {
+        syllable: Syllable,
+        hz: f64,
+        from: Option<f64>,
+        dur: f64,
+        vel: f64,
+        speaker: Speaker,
+    },
+    Choir {
+        vowel: &'static str,
+        hz: f64,
+        dur: f64,
+        vel: f64,
+        speaker: Speaker,
+    },
+    Fx(FxKind, f64, f64, [f64; 3]),
+}
+
+struct Job {
+    voice: Voice,
+    stem: Instrument,
+    start: f64,
+    pan: f64,
+    amp: f64,
+    seed: u64,
+}
+
+fn run(job: &Job, sr: u32) -> (Vec<f64>, f64) {
+    let mut rng = Rand::new(job.seed);
+    match &job.voice {
+        Voice::Patch(p, spec) => (patch::render(*p, spec, &mut rng), 0.0),
+        Voice::Hit(kit, piece, vel) => (kit::hit(*kit, *piece, *vel, sr, &mut rng), 0.0),
+        Voice::Sung {
+            syllable,
+            hz,
+            from,
+            dur,
+            vel,
+            speaker,
+        } => {
+            let sung = voice::sing_syllable(
+                syllable,
+                voice::Tone {
+                    hz: *hz,
+                    dur: *dur,
+                    vel: *vel,
+                },
+                *from,
+                speaker,
+                sr,
+                &mut rng,
+            );
+            (sung.audio, sung.lead)
+        }
+        Voice::Choir {
+            vowel,
+            hz,
+            dur,
+            vel,
+            speaker,
+        } => (
+            voice::choir_note(
+                vowel,
+                voice::Tone {
+                    hz: *hz,
+                    dur: *dur,
+                    vel: *vel,
+                },
+                3,
+                speaker,
+                sr,
+                &mut rng,
+            ),
+            0.0,
+        ),
+        Voice::Fx(kind, dur, gain, chord) => {
+            (fx::render(*kind, *dur, sr, *gain, chord, &mut rng), 0.0)
+        }
+    }
+}
+
+fn flush(jobs: &mut Vec<Job>, bus: &mut StemBus, sr: u32) {
+    if jobs.is_empty() {
+        return;
+    }
+    let workers = thread::available_parallelism()
+        .map_or(2, usize::from)
+        .clamp(1, 8);
+    let chunk = jobs.len().div_ceil(workers);
+    let mut results: Vec<(Vec<f64>, f64)> = Vec::with_capacity(jobs.len());
+    thread::scope(|scope| {
+        let handles: Vec<_> = jobs
+            .chunks(chunk)
+            .map(|part| scope.spawn(move || part.iter().map(|j| run(j, sr)).collect::<Vec<_>>()))
+            .collect();
+        for handle in handles {
+            if let Ok(part) = handle.join() {
+                results.extend(part);
+            }
+        }
+    });
+    for (job, (audio, lead)) in jobs.iter().zip(results) {
+        bus.mix(job.stem, &audio, job.start - lead, job.pan, job.amp);
+    }
+    jobs.clear();
+}
+
+/// Performs a whole score into `bus`.
+pub fn perform(score: &Score, ctx: &PerformCtx, bus: &mut StemBus, rng: &mut Rand) {
     let sr = ctx.sample_rate;
-    let mode = ctx.synth_mode;
-    let energy = bar.energy;
-    let sixteenth = ctx.beat_sec / 4.0;
-    let is_climax = bar.section.is_peak();
-    let plays = |inst: Instrument| bar.instruments.contains(&inst);
-    let step_time = |step: usize| {
-        let swing = if step % 2 == 1 {
-            ctx.swing * sixteenth
+    let beat_sec = ctx.beat_sec;
+    let pal = score.palette;
+    let mut jobs: Vec<Job> = Vec::new();
+    const BATCH: usize = 192;
+
+    let scale_at = |beat: f64| -> f64 {
+        let idx = ((beat / 4.0).floor().max(0.0) as usize).min(score.bars.len().saturating_sub(1));
+        score.bars.get(idx).map_or(1.0, |b| b.cue_scale)
+    };
+    let time_of = |beat: f64, rng: &mut Rand, human: f64| -> f64 {
+        let sixteenth = beat * 4.0;
+        let nearest = sixteenth.round();
+        let swung = if (sixteenth - nearest).abs() < 0.02 && (nearest as i64).rem_euclid(2) == 1 {
+            ctx.swing * 0.25
         } else {
             0.0
         };
-        ctx.bar_start_sec + step as f64 * sixteenth + swing
+        (beat + swung) * beat_sec + rng.gaussian(0.0, human)
     };
 
-    if plays(Instrument::Vocals) {
-        for (idx, note) in bar.phrase.iter().enumerate() {
-            let pan = if idx % 2 == 0 { -0.14 } else { 0.14 };
-            let buf = synth::vocal_choir(
-                note.beat_duration * ctx.beat_sec,
-                note.hz,
-                &note.vowel,
-                sr,
-                mode,
-                is_climax,
-                0.66 * energy,
-            );
-            bus.mix(
-                Instrument::Vocals,
-                &buf,
-                ctx.bar_start_sec + note.beat_offset * ctx.beat_sec,
+    let push = |jobs: &mut Vec<Job>, bus: &mut StemBus, job: Job| {
+        jobs.push(job);
+        if jobs.len() >= BATCH {
+            flush(jobs, bus, sr);
+        }
+    };
+
+    let spec_for = |n: &Note, hz_shift: f64| NoteSpec {
+        hz: midi_to_hz(n.midi + hz_shift),
+        hold: (n.len * beat_sec).max(0.04),
+        vel: (n.vel * scale_at(n.beat)).clamp(0.05, 1.0),
+        bright: ctx.brightness,
+        sample_rate: sr,
+    };
+
+    for h in &score.drums {
+        let pan = match h.piece {
+            Piece::Tom(hz) => ((hz - 170.0) / 300.0).clamp(-0.4, 0.4),
+            Piece::Crash => 0.35,
+            Piece::Ride => 0.3,
+            Piece::Snare | Piece::Rim | Piece::Clap => 0.04,
+            _ => 0.0,
+        };
+        let seed = rng.next_u64();
+        let start = time_of(h.beat, rng, pal.human * 0.4);
+        push(
+            &mut jobs,
+            bus,
+            Job {
+                voice: Voice::Hit(
+                    pal.kit,
+                    h.piece,
+                    (h.vel * scale_at(h.beat)).clamp(0.05, 1.0),
+                ),
+                stem: Instrument::Drums,
+                start,
                 pan,
-                1.0,
-            );
-        }
-    }
-
-    if plays(Instrument::Drums) {
-        for step in 0..16 {
-            let fill = bar.is_fill_bar && (12..=15).contains(&step);
-            if ctx.groove.kick[step] != 0 || (fill && matches!(step, 12 | 14)) {
-                let velocity = if matches!(step, 0 | 8) { 1.08 } else { 0.88 };
-                let buf = synth::drum(DrumKind::Kick, 0.40, sr, mode, velocity, 0.88 * energy, rng);
-                bus.mix(Instrument::Drums, &buf, step_time(step), 0.0, 1.0);
-            }
-            if ctx.groove.snare[step] != 0 || (fill && matches!(step, 13 | 15)) {
-                let velocity = if fill && step == 13 { 0.72 } else { 1.05 };
-                let buf = synth::drum(
-                    DrumKind::Snare,
-                    0.28,
-                    sr,
-                    mode,
-                    velocity,
-                    0.80 * energy,
-                    rng,
-                );
-                bus.mix(Instrument::Drums, &buf, step_time(step), 0.06, 1.0);
-            }
-        }
-    }
-
-    if plays(Instrument::Beats) {
-        for step in 0..16 {
-            if ctx.groove.hat[step] != 0 {
-                let open = matches!(step, 2 | 6 | 10 | 14) && is_climax;
-                let velocity = if open {
-                    1.15
-                } else if step % 4 == 0 {
-                    0.95
-                } else {
-                    0.65
-                };
-                let length = if open { 0.16 } else { 0.12 };
-                let buf = synth::drum(
-                    DrumKind::Hat,
-                    length,
-                    sr,
-                    mode,
-                    velocity,
-                    0.62 * energy,
-                    rng,
-                );
-                let pan = if step % 2 == 0 { -0.28 } else { -0.16 };
-                bus.mix(Instrument::Beats, &buf, step_time(step), pan, 1.0);
-            }
-            if ctx.groove.perc[step] != 0 || (bar.is_fill_bar && matches!(step, 11 | 13 | 15)) {
-                let velocity = if step % 4 == 0 { 0.95 } else { 0.75 };
-                let buf = synth::drum(DrumKind::Perc, 0.17, sr, mode, velocity, 0.60 * energy, rng);
-                bus.mix(Instrument::Beats, &buf, step_time(step), 0.30, 1.0);
-            }
-        }
-    }
-
-    if plays(Instrument::Synths) {
-        let pad = synth::pad_and_bass(&PadParams {
-            duration: ctx.bar_sec * 0.98,
-            chord_hz: &bar.chord_hz,
-            bass_hz: bar.bass_hz,
-            sample_rate: sr,
-            brightness: ctx.brightness,
-            synth_mode: mode,
-            oversample: ctx.oversample,
-            gain: 0.45 * energy,
-        });
-        bus.mix(Instrument::Synths, &pad, ctx.bar_start_sec, -0.16, 1.0);
-
-        for step in 0..16 {
-            if ctx.groove.arp_mask[step] == 0 {
-                continue;
-            }
-            let hz = bar.arp_hz[(step + ctx.bar_idx) % bar.arp_hz.len()];
-            let pluck = synth::karplus_strong(
-                sixteenth * 2.8,
-                hz,
-                sr,
-                ctx.pluck_damping,
-                0.42 * energy,
-                ctx.brightness * 0.45,
-                rng,
-            );
-            let pan = if step % 2 == 0 { 0.26 } else { -0.22 };
-            bus.mix(Instrument::Synths, &pluck, step_time(step), pan, 1.0);
-        }
-
-        for (idx, note) in bar.hook.iter().enumerate() {
-            let chime = synth::hook_chime(
-                note.beat_duration * ctx.beat_sec * 1.15,
-                note.hz,
-                sr,
-                mode,
-                0.44 * energy,
-            );
-            let lead_pan = if idx % 2 == 0 { -0.20 } else { 0.20 };
-            let start = ctx.bar_start_sec + note.beat_offset * ctx.beat_sec;
-            bus.mix(Instrument::Synths, &chime, start, lead_pan, 1.0);
-            let echo = start + sixteenth * 3.0;
-            if echo < ctx.bar_start_sec + ctx.bar_sec {
-                bus.mix(Instrument::Synths, &chime, echo, -lead_pan * 1.6, 0.36);
-            }
-        }
-    }
-
-    if plays(Instrument::Orchestral) {
-        let swell =
-            is_climax || bar.section == super::composer::Section::Outro || mode == "imax_brass";
-        let buf = synth::orchestral(
-            ctx.bar_sec * 1.02,
-            &bar.chord_hz,
-            bar.bass_hz,
-            sr,
-            swell,
-            0.58 * energy,
+                amp: 1.0,
+                seed,
+            },
         );
-        bus.mix(Instrument::Orchestral, &buf, ctx.bar_start_sec, 0.14, 1.0);
     }
+    flush(&mut jobs, bus, sr);
 
-    if plays(Instrument::Cinematic) {
-        if bar.is_section_start || bar.accent {
-            let boom = synth::cinematic_fx(
-                FxKind::Boom,
-                (ctx.bar_sec * 1.1).min(2.4),
-                sr,
-                0.84 * energy,
-            );
-            bus.mix(Instrument::Cinematic, &boom, ctx.bar_start_sec, 0.0, 1.0);
-        }
-        let builds = matches!(
-            bar.section,
-            super::composer::Section::Intro | super::composer::Section::Build
-        );
-        if bar.is_section_end && builds {
-            let riser = synth::cinematic_fx(FxKind::Riser, ctx.bar_sec, sr, 0.58);
-            bus.mix(Instrument::Cinematic, &riser, ctx.bar_start_sec, 0.0, 1.0);
-        }
-        if bar.is_section_start || bar.accent || (is_climax && ctx.bar_idx.is_multiple_of(2)) {
-            let sparkle = synth::ear_candy_sparkle(
-                (ctx.bar_sec * 0.75).min(1.6),
-                &bar.chord_hz,
-                sr,
-                bar.is_section_end,
-                0.32 * energy,
-            );
-            let pan = if ctx.bar_idx.is_multiple_of(2) {
-                0.35
-            } else {
-                -0.35
-            };
-            bus.mix(
-                Instrument::Cinematic,
-                &sparkle,
-                ctx.bar_start_sec + ctx.beat_sec * 0.5,
+    for (i, h) in score.perc.iter().enumerate() {
+        let pan = match h.piece {
+            Piece::HatClosed | Piece::HatOpen => -0.25,
+            _ => 0.3 * if i % 2 == 0 { 1.0 } else { -0.6 },
+        };
+        let seed = rng.next_u64();
+        let start = time_of(h.beat, rng, pal.human * 0.4);
+        push(
+            &mut jobs,
+            bus,
+            Job {
+                voice: Voice::Hit(
+                    pal.kit,
+                    h.piece,
+                    (h.vel * scale_at(h.beat)).clamp(0.05, 1.0),
+                ),
+                stem: Instrument::Beats,
+                start,
                 pan,
-                1.0,
+                amp: 0.9,
+                seed,
+            },
+        );
+    }
+    flush(&mut jobs, bus, sr);
+
+    let melodic = |notes: &[Note],
+                   patch: Patch,
+                   stem: Instrument,
+                   pan_of: &dyn Fn(usize, &Note) -> f64,
+                   amp: f64,
+                   echo: f64,
+                   jobs: &mut Vec<Job>,
+                   bus: &mut StemBus,
+                   rng: &mut Rand| {
+        for (i, n) in notes.iter().enumerate() {
+            let spec = spec_for(n, 0.0);
+            let start = time_of(n.beat, rng, pal.human);
+            let pan = pan_of(i, n);
+            let seed = rng.next_u64();
+            push(
+                jobs,
+                bus,
+                Job {
+                    voice: Voice::Patch(patch, spec),
+                    stem,
+                    start,
+                    pan,
+                    amp,
+                    seed,
+                },
+            );
+            if echo > 0.0 {
+                push(
+                    jobs,
+                    bus,
+                    Job {
+                        voice: Voice::Patch(
+                            patch,
+                            NoteSpec {
+                                vel: spec.vel * 0.8,
+                                ..spec
+                            },
+                        ),
+                        stem,
+                        start: start + beat_sec * 0.75,
+                        pan: -pan * 1.5 + 0.2,
+                        amp: amp * echo,
+                        seed,
+                    },
+                );
+            }
+        }
+    };
+
+    melodic(
+        &score.bass,
+        pal.bass,
+        Instrument::Bass,
+        &|_, _| 0.0,
+        0.9,
+        0.0,
+        &mut jobs,
+        bus,
+        rng,
+    );
+    flush(&mut jobs, bus, sr);
+
+    melodic(
+        &score.pad,
+        pal.pad,
+        Instrument::Synths,
+        &|i, _| if i % 2 == 0 { -0.4 } else { 0.4 },
+        0.55,
+        0.0,
+        &mut jobs,
+        bus,
+        rng,
+    );
+    melodic(
+        &score.keys,
+        pal.keys,
+        Instrument::Synths,
+        &|_, n| ((n.midi - 64.0) / 30.0).clamp(-0.4, 0.4),
+        0.75,
+        0.0,
+        &mut jobs,
+        bus,
+        rng,
+    );
+    melodic(
+        &score.arp,
+        pal.arp,
+        Instrument::Synths,
+        &|i, _| if i % 2 == 0 { 0.3 } else { -0.3 },
+        0.6,
+        pal.echo * 0.8,
+        &mut jobs,
+        bus,
+        rng,
+    );
+    flush(&mut jobs, bus, sr);
+
+    melodic(
+        &score.lead,
+        pal.lead,
+        Instrument::Lead,
+        &|_, _| -0.08,
+        0.85,
+        pal.echo,
+        &mut jobs,
+        bus,
+        rng,
+    );
+    melodic(
+        &score.counter,
+        pal.counter,
+        Instrument::Lead,
+        &|_, _| 0.22,
+        0.7,
+        pal.echo,
+        &mut jobs,
+        bus,
+        rng,
+    );
+    flush(&mut jobs, bus, sr);
+
+    melodic(
+        &score.strings,
+        pal.strings,
+        Instrument::Orchestral,
+        &|_, n| if n.midi < 60.0 { -0.35 } else { 0.35 },
+        0.75,
+        0.0,
+        &mut jobs,
+        bus,
+        rng,
+    );
+    melodic(
+        &score.brass,
+        pal.brass,
+        Instrument::Orchestral,
+        &|_, _| 0.12,
+        0.8,
+        0.0,
+        &mut jobs,
+        bus,
+        rng,
+    );
+    flush(&mut jobs, bus, sr);
+
+    for ev in &score.fx {
+        let seed = rng.next_u64();
+        let chord = ev.chord_midi.map(midi_to_hz);
+        push(
+            &mut jobs,
+            bus,
+            Job {
+                voice: Voice::Fx(ev.kind, ev.len * beat_sec, ev.gain, chord),
+                stem: Instrument::Cinematic,
+                start: ev.beat * beat_sec,
+                pan: 0.0,
+                amp: 1.0,
+                seed,
+            },
+        );
+    }
+    for (idx, bar) in score.bars.iter().enumerate() {
+        if bar.accent && bar.instruments.contains(&Instrument::Cinematic) {
+            let seed = rng.next_u64();
+            push(
+                &mut jobs,
+                bus,
+                Job {
+                    voice: Voice::Fx(FxKind::Impact, beat_sec * 4.0, 0.8 * bar.energy, [0.0; 3]),
+                    stem: Instrument::Cinematic,
+                    start: idx as f64 * 4.0 * beat_sec,
+                    pan: 0.0,
+                    amp: 1.0,
+                    seed,
+                },
             );
         }
     }
+    flush(&mut jobs, bus, sr);
+
+    let mut sung: Vec<&SungNote> = score.vocals.iter().collect();
+    sung.sort_by(|a, b| a.note.beat.total_cmp(&b.note.beat));
+    let mut last_main_end: Option<(f64, f64)> = None;
+    for s in sung {
+        let n = &s.note;
+        let from = if s.harmony {
+            None
+        } else {
+            match last_main_end {
+                Some((end, hz)) if n.beat - end < 0.3 && n.beat >= end - 0.01 => Some(hz),
+                _ => None,
+            }
+        };
+        let hz = midi_to_hz(n.midi);
+        if !s.harmony {
+            last_main_end = Some((n.beat + n.len, hz));
+        }
+        let mut speaker = pal.singer;
+        if s.harmony {
+            speaker.formant_scale *= 1.04;
+            speaker.vibrato *= 0.7;
+        }
+        let seed = rng.next_u64();
+        let start = time_of(n.beat, rng, pal.human * 0.5);
+        push(
+            &mut jobs,
+            bus,
+            Job {
+                voice: Voice::Sung {
+                    syllable: s.syllable.clone(),
+                    hz,
+                    from,
+                    dur: (n.len * beat_sec).max(0.1),
+                    vel: (n.vel * scale_at(n.beat)).clamp(0.1, 1.2),
+                    speaker,
+                },
+                stem: Instrument::Vocals,
+                start,
+                pan: if s.harmony { 0.3 } else { -0.02 },
+                amp: 1.0,
+                seed,
+            },
+        );
+    }
+    flush(&mut jobs, bus, sr);
+
+    for (i, c) in score.choir.iter().enumerate() {
+        let ChoirNote { note, vowel } = c;
+        let high = note.midi >= 66.0;
+        let mut speaker = if high {
+            Speaker::soprano()
+        } else {
+            Speaker::alto()
+        };
+        if pal.vocal == VocalStyle::Vocoder {
+            speaker.robot = true;
+            speaker.vibrato = 0.0;
+        }
+        let seed = rng.next_u64();
+        push(
+            &mut jobs,
+            bus,
+            Job {
+                voice: Voice::Choir {
+                    vowel,
+                    hz: midi_to_hz(note.midi),
+                    dur: (note.len * beat_sec).max(0.15),
+                    vel: (note.vel * scale_at(note.beat)).clamp(0.1, 1.0),
+                    speaker,
+                },
+                stem: Instrument::Vocals,
+                start: note.beat * beat_sec,
+                pan: if i % 2 == 0 { -0.3 } else { 0.3 },
+                amp: 0.8,
+                seed,
+            },
+        );
+    }
+    flush(&mut jobs, bus, sr);
 }
 
 /// Instruments in stem order, for iterating alongside [`StemBus::into_stems`].
-pub fn stem_order() -> [Instrument; 6] {
+pub fn stem_order() -> [Instrument; 8] {
     ALL_INSTRUMENTS
+}
+
+/// True when `section` should read as a climax in summaries.
+pub fn is_peak(section: Section) -> bool {
+    section.is_peak()
 }
 
 #[cfg(test)]

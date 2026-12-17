@@ -30,6 +30,8 @@ pub enum Command {
     /// Generate a story and render it
     #[command(visible_alias = "c")]
     Cinema(CinemaArgs),
+    /// Make a voiced, animated show in a chosen style
+    Show(ShowArgs),
     /// Produce a story together with a score that follows it
     #[command(visible_alias = "s", visible_alias = "produce")]
     Studio(StudioArgs),
@@ -72,7 +74,7 @@ pub struct AudioArgs {
     /// Cultural or regional style (randomized if omitted)
     #[arg(short, long)]
     pub region: Option<String>,
-    /// Comma-separated parts: vocals,drums,beats,synths,orchestral,cinematic
+    /// Comma-separated parts: vocals,drums,beats,bass,synths,lead,orchestral,cinematic
     #[arg(short, long)]
     pub instruments: Option<String>,
     /// Target length in seconds
@@ -105,9 +107,44 @@ pub struct AudioArgs {
     /// Also export one file per active part
     #[arg(long)]
     pub stems: bool,
+    /// Print the generated lyrics
+    #[arg(long)]
+    pub lyrics: bool,
     /// Play the result through the system audio player
     #[arg(long)]
     pub play: bool,
+}
+
+/// Options for `generative-media-studio show`.
+#[derive(Debug, Args)]
+pub struct ShowArgs {
+    /// Show style (random if omitted); see `list shows`
+    #[arg(short = 's', long)]
+    pub style: Option<String>,
+    /// Length: scene, short, episode or movie
+    #[arg(short, long, default_value = "short")]
+    pub length: String,
+    /// Episode number
+    #[arg(short, long, default_value_t = 1)]
+    pub episode: u32,
+    /// Random seed for reproducible results
+    #[arg(long)]
+    pub seed: Option<u64>,
+    /// Render quality: draft, standard, cinema or ultra
+    #[arg(short, long, default_value = "draft")]
+    pub quality: String,
+    /// Output: mp4, gif, wav, script, json or sheet
+    #[arg(short, long = "format", default_value = "mp4")]
+    pub format: String,
+    /// Output path (extension follows --format)
+    #[arg(short, long, default_value = "show.mp4")]
+    pub out: PathBuf,
+    /// Leave subtitles off the picture
+    #[arg(long)]
+    pub no_subtitles: bool,
+    /// Print the screenplay instead of writing a file
+    #[arg(long)]
+    pub print_script: bool,
 }
 
 /// Options for `generative-media-studio cinema`.

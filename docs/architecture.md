@@ -32,19 +32,28 @@ grain and weather derive from the frame index.
 
 1. **Direction.** Feeling, theme and region select a scale, a Markov chord
    matrix, a groove, phrase rhythms and melodic contours from the registry.
-2. **Arrangement.** The piece is split into bars along an arc. Normally this is
-   intro, verse, build, climax, outro; very short pieces use fewer sections.
-   Each bar has an energy, a chord voiced to move smoothly from the last, and a
-   set of active parts. A short hook motif returns throughout.
-3. **Performance.** Each part writes into its own stem: Karplus-Strong plucks,
-   FM chimes, a formant vocal choir, drum and percussion voices, oversampled
-   pads, strings and brass, and cinematic booms and risers.
-4. **Space.** Every stem passes through a reverb with pre-delay, allpass
+2. **Form and score.** The theme and groove pick a form: song (intro, verse,
+   pre-chorus, chorus, bridge, outro), electronic (build, drop, break) or
+   cinematic (build, climax). The composer writes a symbolic score in beats:
+   chord progressions, a four-bar chorus melody reused exactly in every chorus,
+   a separate instrumental riff, bass lines, comping, arpeggios, drum patterns
+   with fills and ghost notes, sung syllables and effect cues. Bars carry an
+   energy and a set of active parts.
+3. **Palette.** The feeling, theme, region and quality choose a timbre for each
+   role from 22 patches (subtractive, FM, modal, plucked string, flute, organ,
+   808 and others) and a drum kit from 8, so pieces differ in sound as well as
+   notes.
+4. **Performance.** Every note becomes a seeded job, synthesized in parallel
+   and mixed in score order into one of eight stems. Vocals use a glottal
+   source through time-varying formant filters with fricative and plosive
+   noise. Lyrics are fitted to the melody's syllable count and rhymed from the
+   registry; ARPAbet phonemes come from a rule-based pronouncer.
+5. **Space.** Every stem passes through a reverb with pre-delay, allpass
    diffusers and a cross-coupled feedback delay network with air damping. Stems
    run on parallel threads and are panned with a constant-power law.
-5. **Mastering.** DC block, sub-bass mono, exciter, tilt, optional drive or bit
+6. **Mastering.** DC block, sub-bass mono, exciter, tilt, optional drive or bit
    reduction for the lo-fi tiers, and an anti-alias filter.
-6. **Mix.** Level scaling by active parts, RMS make-up gain and a lookahead
+7. **Mix.** Level scaling by active parts, RMS make-up gain and a lookahead
    limiter (sliding-window peak with a smoothed gain envelope).
 
 `ScoreCues` lets an outside caller steer a composition: an intensity curve

@@ -8,6 +8,10 @@ use serde::Deserialize;
 
 const RAW: &str = include_str!("../../data/audio.json");
 
+fn default_lyric() -> String {
+    "epic".into()
+}
+
 /// A named emotional palette that steers scale, tempo, harmony and timbre.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Feeling {
@@ -23,6 +27,9 @@ pub struct Feeling {
     pub dissonance: f64,
     pub pluck_damping: f64,
     pub vowels: Vec<String>,
+    /// Lyric word bank used for sung words.
+    #[serde(default = "default_lyric")]
+    pub lyric: String,
 }
 
 /// A genre or franchise flavour: which parts play and how they sound.
@@ -32,6 +39,9 @@ pub struct Theme {
     pub parts: Vec<String>,
     pub synth_mode: String,
     pub groove_hint: Option<String>,
+    /// Overrides the feeling's lyric word bank.
+    #[serde(default)]
+    pub lyric: Option<String>,
 }
 
 /// A cultural colouring applied on top of feeling and theme.
@@ -43,6 +53,12 @@ pub struct Region {
     pub swing_offset: f64,
     pub pluck_damping: f64,
     pub vowels: Option<Vec<String>>,
+    /// Preferred lead patch key.
+    #[serde(default)]
+    pub lead: Option<String>,
+    /// Preferred drum kit key.
+    #[serde(default)]
+    pub kit: Option<String>,
 }
 
 /// Sixteen-step drum and arpeggio masks.

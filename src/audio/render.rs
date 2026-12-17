@@ -4,11 +4,14 @@ use std::thread;
 
 use thiserror::Error;
 
-use super::composer::{Bar, Composer};
-use super::instruments::{BarContext, StemBus, perform_bar};
+use super::composer::Composer;
+use super::instruments::{PerformCtx, StemBus, perform};
+use super::kit::Piece;
 use super::mastering::finish_stem;
+use super::score::{Bar, LyricLine, Score};
 use super::{ALL_INSTRUMENTS, Instrument, Stereo};
 use crate::registry::audio;
+use crate::registry::audio::Theme;
 use crate::rng::Rand;
 
 /// Reasons a composition cannot be started.
@@ -94,6 +97,11 @@ pub struct Rendered {
     pub quality: String,
     pub seed: u64,
     pub bar_seconds: f64,
+    pub title: String,
+    pub lyrics: Vec<LyricLine>,
+    /// Role and sound name pairs, such as `("lead", "brass")`.
+    pub sounds: Vec<(&'static str, &'static str)>,
+    pub vocal_style: &'static str,
 }
 
 impl Rendered {
@@ -125,7 +133,7 @@ impl Rendered {
     }
 }
 
-/// Renders all six stems in memory without writing files.
+/// Renders all eight stems in memory without writing files.
 pub fn render_composition(params: &ComposeParams) -> Result<Rendered, ComposeError> {
     let reg = audio();
     let lookup = |kind: &'static str, name: &str| ComposeError::UnknownName {
@@ -172,10 +180,10 @@ pub fn render_composition(params: &ComposeParams) -> Result<Rendered, ComposeErr
     let active: Vec<Instrument> = match &params.instruments {
         Some(list) if !list.is_empty() => list.clone(),
         _ if params.full_random => {
-            let count = rng.int(3, 6) as usize;
+            let count = rng.int(4, 8) as usize;
             rng.sample(&ALL_INSTRUMENTS, count)
         }
-        _ => theme.parts.iter().filter_map(|p| p.parse().ok()).collect(),
+        _ => theme_parts(theme),
     };
 
     let beat_sec = 60.0 / bpm;
@@ -194,6 +202,10 @@ pub fn render_composition(params: &ComposeParams) -> Result<Rendered, ComposeErr
     let total_samples =
         ((total_bars as f64 * bar_sec + tail_sec) * f64::from(sample_rate)) as usize;
 
+    let chip = matches!(
+        params.quality.as_str(),
+        "arcade" | "pocket_chiptune" | "retro_16bit"
+    );
     let mut composer = Composer::new(
         reg,
         feeling,
@@ -201,40 +213,31 @@ pub fn render_composition(params: &ComposeParams) -> Result<Rendered, ComposeErr
         region,
         Rand::new(rng.next_u64()),
         params.full_random,
+        chip,
     );
-    let mut arrangement = composer.build_arrangement(total_bars, &active);
-    apply_cues(&mut arrangement, &params.cues, bar_sec);
-    let groove = composer.groove;
+    let mut score = composer.compose(total_bars, &active);
+    apply_cues(&mut score.bars, &params.cues, bar_sec);
     let swing = composer.swing;
-    let pluck_damping = composer.pluck_damping;
     let scale_name = composer.scale_name.clone();
     let groove_name = composer.groove_name.clone();
 
     let mut bus = StemBus::new(total_samples, sample_rate, quality.stereo_width);
-    for (bar_idx, bar) in arrangement.iter().enumerate() {
-        perform_bar(
-            &BarContext {
-                bar_idx,
-                bar,
-                bar_start_sec: bar_idx as f64 * bar_sec,
-                beat_sec,
-                bar_sec,
-                sample_rate,
-                oversample: quality.oversample,
-                groove,
-                swing,
-                pluck_damping,
-                brightness: feeling.brightness,
-                synth_mode: &theme.synth_mode,
-            },
-            &mut bus,
-            &mut rng,
-        );
-    }
+    perform(
+        &score,
+        &PerformCtx {
+            sample_rate,
+            beat_sec,
+            swing,
+            brightness: feeling.brightness,
+        },
+        &mut bus,
+        &mut rng,
+    );
 
     let reverb_wet = feeling.reverb * quality.reverb_mult;
     let mut stems: Vec<(Instrument, Stereo)> =
         ALL_INSTRUMENTS.into_iter().zip(bus.into_stems()).collect();
+    apply_sidechain(&mut stems, &score, beat_sec, sample_rate);
     thread::scope(|scope| {
         for (instrument, stem) in stems.iter_mut() {
             let instrument = *instrument;
@@ -251,9 +254,24 @@ pub fn render_composition(params: &ComposeParams) -> Result<Rendered, ComposeErr
         }
     });
 
+    balance_stems(&mut stems, sample_rate);
+    let pal = score.palette;
+    let sounds = vec![
+        ("lead", pal.lead.name()),
+        ("counter", pal.counter.name()),
+        ("pad", pal.pad.name()),
+        ("keys", pal.keys.name()),
+        ("arp", pal.arp.name()),
+        ("bass", pal.bass.name()),
+        ("drums", pal.kit.name()),
+    ];
     Ok(Rendered {
         stems,
-        arrangement,
+        arrangement: score.bars,
+        title: score.title,
+        lyrics: score.lyrics,
+        sounds,
+        vocal_style: pal.vocal.label(),
         scale_name,
         groove_name,
         sample_rate,
@@ -265,15 +283,128 @@ pub fn render_composition(params: &ComposeParams) -> Result<Rendered, ComposeErr
     })
 }
 
-/// Scales bar energy by the intensity curve and flags accent bars.
+/// Implicit parts for a theme: a bass line under any rhythm or harmony part
+/// and a lead on top of any melodic part.
+fn theme_parts(theme: &Theme) -> Vec<Instrument> {
+    let mut parts: Vec<Instrument> = theme.parts.iter().filter_map(|p| p.parse().ok()).collect();
+    let has = |parts: &[Instrument], i: Instrument| parts.contains(&i);
+    let rhythmic = [
+        Instrument::Drums,
+        Instrument::Beats,
+        Instrument::Synths,
+        Instrument::Orchestral,
+    ];
+    if rhythmic.iter().any(|i| has(&parts, *i)) && !has(&parts, Instrument::Bass) {
+        parts.push(Instrument::Bass);
+    }
+    let melodic = has(&parts, Instrument::Synths) || has(&parts, Instrument::Orchestral);
+    if (melodic || !has(&parts, Instrument::Vocals)) && !has(&parts, Instrument::Lead) {
+        parts.push(Instrument::Lead);
+    }
+    parts
+}
+
+/// Scales bar intensity by the story curve and flags accent bars.
 fn apply_cues(arrangement: &mut [Bar], cues: &ScoreCues, bar_sec: f64) {
     for (idx, bar) in arrangement.iter_mut().enumerate() {
         let start = idx as f64 * bar_sec;
         let end = start + bar_sec;
         if let Some(intensity) = cues.intensity_at(start + bar_sec * 0.5) {
-            bar.energy *= 0.55 + 0.45 * intensity.clamp(0.0, 1.0);
+            let scale = 0.55 + 0.45 * intensity.clamp(0.0, 1.0);
+            bar.energy *= scale;
+            bar.cue_scale = scale;
         }
         bar.accent = cues.accents.iter().any(|t| *t >= start && *t < end);
+    }
+}
+
+/// Loudness each stem should have while it is playing, as RMS.
+fn target_rms(instrument: Instrument) -> f64 {
+    match instrument {
+        Instrument::Vocals => 0.085,
+        Instrument::Drums => 0.09,
+        Instrument::Beats => 0.04,
+        Instrument::Bass => 0.085,
+        Instrument::Synths => 0.065,
+        Instrument::Lead => 0.06,
+        Instrument::Orchestral => 0.06,
+        Instrument::Cinematic => 0.045,
+    }
+}
+
+/// Brings every stem to its target loudness, measured only where it plays,
+/// so a sparse part is as present as a constant one.
+fn balance_stems(stems: &mut [(Instrument, Stereo)], sample_rate: u32) {
+    let block = (f64::from(sample_rate) * 0.25) as usize;
+    for (instrument, stem) in stems.iter_mut() {
+        if stem.is_silent() || block == 0 {
+            continue;
+        }
+        let mut sum = 0.0_f64;
+        let mut count = 0usize;
+        for start in (0..stem.len()).step_by(block) {
+            let end = (start + block).min(stem.len());
+            let ms: f64 = (start..end)
+                .map(|i| {
+                    let (l, r) = (f64::from(stem.left[i]), f64::from(stem.right[i]));
+                    0.5 * (l * l + r * r)
+                })
+                .sum::<f64>()
+                / (end - start) as f64;
+            if ms > 1e-7 {
+                sum += ms;
+                count += 1;
+            }
+        }
+        if count == 0 {
+            continue;
+        }
+        let rms = (sum / count as f64).sqrt();
+        let gain = (target_rms(*instrument) / rms).clamp(0.15, 6.0) as f32;
+        stem.left.iter_mut().for_each(|s| *s *= gain);
+        stem.right.iter_mut().for_each(|s| *s *= gain);
+    }
+}
+
+/// Ducks the harmonic stems on every kick so the low end stays clear.
+fn apply_sidechain(
+    stems: &mut [(Instrument, Stereo)],
+    score: &Score,
+    beat_sec: f64,
+    sample_rate: u32,
+) {
+    let depth = score.palette.duck;
+    if depth <= 0.01 {
+        return;
+    }
+    let frames = stems.first().map_or(0, |(_, s)| s.len());
+    let rate = f64::from(sample_rate);
+    let span = (0.26 * rate) as usize;
+    let mut envelope = vec![1.0_f32; frames];
+    for h in score.drums.iter().filter(|h| h.piece == Piece::Kick) {
+        let start = (h.beat * beat_sec * rate) as usize;
+        for k in 0..span {
+            let Some(slot) = envelope.get_mut(start + k) else {
+                break;
+            };
+            let x = k as f64 / span as f64;
+            let gain = 1.0 - depth * h.vel.min(1.0) * (1.0 - x).powi(2) * (1.0 - 0.3 * x);
+            *slot = slot.min(gain as f32);
+        }
+    }
+    for (instrument, stem) in stems.iter_mut() {
+        let amount = match instrument {
+            Instrument::Synths => 1.0,
+            Instrument::Lead => 0.5,
+            Instrument::Orchestral => 0.6,
+            Instrument::Bass => 0.55,
+            _ => continue,
+        };
+        for (i, e) in envelope.iter().enumerate() {
+            let g = 1.0 - (1.0 - e) * amount;
+            stem.left[i] *= g;
+            stem.right[i] *= g;
+        }
     }
 }
 
@@ -292,9 +423,9 @@ mod tests {
     }
 
     #[test]
-    fn renders_six_stems_of_equal_length() {
+    fn renders_eight_stems_of_equal_length() {
         let out = render_composition(&quick(11)).expect("render");
-        assert_eq!(out.stems.len(), 6);
+        assert_eq!(out.stems.len(), 8);
         let len = out.stems[0].1.len();
         assert!(out.stems.iter().all(|(_, s)| s.len() == len));
         assert!(out.stems.iter().any(|(_, s)| s.peak() > 0.01));

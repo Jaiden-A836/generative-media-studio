@@ -3,6 +3,7 @@
 mod audio;
 mod catalog;
 mod cinema;
+mod show;
 mod studio;
 
 use std::io::{IsTerminal, Write};
@@ -28,6 +29,7 @@ pub fn run(cli: Cli) -> Result<()> {
         Some(Command::Tui(args)) => tui::run(args.tab.into()),
         Some(Command::Audio(args)) => audio::run(args),
         Some(Command::Cinema(args)) => cinema::run(args),
+        Some(Command::Show(args)) => show::run(args),
         Some(Command::Studio(args)) => studio::run(args),
         Some(Command::List(args)) => catalog::run(args),
         Some(Command::Completions { shell }) => {
