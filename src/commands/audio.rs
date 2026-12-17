@@ -57,7 +57,7 @@ pub fn run(args: AudioArgs) -> Result<()> {
     let instruments = if let Some(list) = &args.instruments {
         Some(parse_instruments(list).map_err(anyhow::Error::msg)?)
     } else if args.rand || args.theme.is_none() {
-        let count = rng.int(3, 6) as usize;
+        let count = rng.int(4, 8) as usize;
         Some(rng.sample(&ALL_INSTRUMENTS, count))
     } else {
         None
@@ -103,6 +103,30 @@ pub fn run(args: AudioArgs) -> Result<()> {
         q.bits,
         rendered.arc_summary()
     );
+
+    println!(
+        "  TITLE: {}  |  VOCALS: {}",
+        rendered.title.to_uppercase(),
+        rendered.vocal_style.to_uppercase()
+    );
+    let sounds: Vec<String> = rendered
+        .sounds
+        .iter()
+        .map(|(role, sound)| format!("{role}={sound}"))
+        .collect();
+    println!("  SOUNDS: {}", sounds.join(", "));
+    if args.lyrics {
+        println!("\n  LYRICS");
+        let mut section = None;
+        for line in &rendered.lyrics {
+            if section != Some(line.section) {
+                println!("  [{}]", line.section.label());
+                section = Some(line.section);
+            }
+            println!("    {}", line.text);
+        }
+        println!();
+    }
 
     for (instrument, stem) in &rendered.stems {
         let peak = stem.peak();
