@@ -26,7 +26,7 @@ Composes music and exports it.
 | `-m, --feeling` | Feeling (`--mood` also works) | random |
 | `-t, --theme` | Theme | random |
 | `-r, --region` | Regional style | random |
-| `-i, --instruments` | Comma list of `vocals,drums,beats,synths,orchestral,cinematic` | from the theme |
+| `-i, --instruments` | Comma list of `vocals,drums,beats,bass,synths,lead,orchestral,cinematic` | from the theme |
 | `-d, --duration` | Length in seconds | 24 |
 | `-b, --bpm` | Tempo | from the feeling |
 | `-v, --volume` | Master gain, 0.0 to 2.0 | 1 |
@@ -35,6 +35,7 @@ Composes music and exports it.
 | `-o, --out` | Output path | `studio_score.wav` |
 | `-s, --seed` | Seed | random |
 | `--rand` | Randomize every musical choice, including parts | off |
+| `--lyrics` | Print the generated lyrics | off |
 | `--stems` | Also write one file per active part | off |
 | `--no-export` | Render and report only | off |
 | `--play` | Play through the system player when done | off |
